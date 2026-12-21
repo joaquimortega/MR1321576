@@ -340,18 +340,13 @@ theorem sq_eq_one_add_eight_fourth {w v : ℤ} (h : w ^ 2 = 1 + 8 * v ^ 4) :
 /-- Proposition 4.2(a): `Z_2 = {(t, t(t-1)/2)}`. -/
 theorem Z_two : Z 2 = {x | 2 * x.2 = x.1 * (x.1 - 1)} := by
   ext ⟨t, d⟩
-  have h : P 2 t d = 2 * d - t * (t - 1) := by
-    rw [P_prime Nat.prime_two]
-    simp [tau]
-    ring
-  simp only [Z, Set.mem_ofPred_eq, h, sub_eq_zero]
+  simp only [Z, Set.mem_ofPred_eq, P_two, sub_eq_zero]
 
 /-- The expression of `P_4` in the proof of Proposition 4.8. -/
 theorem P_four (t d : ℤ) :
     P 4 t d = -(2 * d ^ 2 + (2 - 4 * t ^ 2) * d + t ^ 4 - t ^ 2) := by
-  rw [show (4 : ℕ) = 2 ^ 2 from rfl, P_prime_pow Nat.prime_two two_ne_zero,
-    P_prime Nat.prime_two]
-  simp [tau]
+  rw [show (4 : ℕ) = 2 ^ 2 from rfl, P_prime_pow Nat.prime_two two_ne_zero, P_two]
+  simp only [Nat.add_one_sub_one, pow_one, tau]
   ring
 
 /-! The four cases of `x(x-1) = 2d²` in Proposition 4.8, where `x = t² - 2d` and `d = ab`. -/
@@ -523,23 +518,19 @@ theorem Z_four : Z 4 = {(1, 1), (-1, 1), (1, 0), (-1, 0), (0, -1), (0, 0), (2, 1
     rcases hc with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
     · obtain ⟨hb, ht⟩ := Z_four_case_one (t := t) (a := a) (b := b) (by omega)
         (by linear_combination h1)
-      have := hsq 1 ht
       rw [hb, mul_zero]
-      omega
+      rcases hsq 1 ht with rfl | rfl <;> simp
     · rcases Z_four_case_two (t := t) (a := a) (b := b) (by omega)
-        (by linear_combination h1) with ⟨ht, hd⟩ | ⟨ht, hd⟩
-      · omega
-      · have := hsq 2 ht
-        omega
+        (by linear_combination h1) with ⟨rfl, hd⟩ | ⟨ht, hd⟩
+      · simp [hd]
+      · rcases hsq 2 ht with rfl | rfl <;> simp [hd]
     · obtain ⟨ht, hd⟩ := Z_four_case_three (t := t) (a := a) (b := b) (by omega)
         (by linear_combination h1)
-      have := hsq 1 ht
-      omega
+      rcases hsq 1 ht with rfl | rfl <;> simp [hd]
     · rcases Z_four_case_four (t := t) (a := a) (b := b) (by omega)
-        (by linear_combination h1) with ⟨ht, hd⟩ | ⟨ht, hd⟩
-      · omega
-      · have := hsq 2 ht
-        omega
+        (by linear_combination h1) with ⟨rfl, hd⟩ | ⟨ht, hd⟩
+      · simp [hd]
+      · rcases hsq 2 ht with rfl | rfl <;> simp [hd]
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> norm_num
 
@@ -549,12 +540,10 @@ private lemma abs_le_one_of_P_two_pow {n : ℕ} (hn : 3 ≤ n) {t d : ℤ} (h : 
   have hk : 2 ^ (n - 1) = 2 ^ (n - 3) * 4 := by
     rw [show n - 1 = (n - 3) + 2 by omega, pow_add]
     norm_num
-  rw [P_prime_pow Nat.prime_two (by omega), P_prime Nat.prime_two] at h
+  rw [P_prime_pow Nat.prime_two (by omega), P_two] at h
   generalize tau (2 ^ (n - 1)) t d = x at h
   rw [hk, pow_mul] at h
-  have h1 : x * (x - 1) = 2 * (d ^ 2 ^ (n - 3)) ^ 4 := by
-    simp [tau] at h
-    linear_combination -h
+  have h1 : x * (x - 1) = 2 * (d ^ 2 ^ (n - 3)) ^ 4 := by linear_combination -h
   rcases sq_le_one_of_mul_pred_eq_two_fourth h1 with h2 | h2
   · exact Or.inl (pow_eq_zero_iff (pow_ne_zero _ two_ne_zero) |>.1 h2)
   · right
@@ -575,8 +564,8 @@ theorem Z_two_pow {n : ℕ} (hn : 3 ≤ n) : Z (2 ^ n) = {(1, 1), (-1, 1), (1, 0
   · intro h
     by_cases hd : 4 * d ≤ t ^ 2
     · have := (P_eq_zero_iff_of_even hev h2 hd).1 h
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at this ⊢
-      omega
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at this ⊢
+      tauto
     · have hd1 : d = 1 := by
         have := sq_nonneg t
         have := abs_le_one_of_P_two_pow hn h

@@ -16,13 +16,10 @@ namespace TP
 /-- If `4d ≤ t²`, then `t = a + b` and `d = a b` with `a, b` real and `|b| ≤ |a|`. -/
 theorem exists_real_roots {t d : ℤ} (h : 4 * d ≤ t ^ 2) :
     ∃ a b : ℝ, |b| ≤ |a| ∧ (t : ℝ) = a + b ∧ (d : ℝ) = a * b := by
-  obtain ⟨a, b, ht, hd⟩ : ∃ a b : ℝ, (t : ℝ) = a + b ∧ (d : ℝ) = a * b := by
-    have h' : (0 : ℝ) ≤ (t : ℝ) ^ 2 - 4 * d := by
-      have : (4 : ℝ) * d ≤ (t : ℝ) ^ 2 := by exact_mod_cast h
-      linarith
-    have hs := Real.sq_sqrt h'
-    refine ⟨(t + √((t : ℝ) ^ 2 - 4 * d)) / 2, (t - √((t : ℝ) ^ 2 - 4 * d)) / 2, by ring, ?_⟩
-    linear_combination (1 / 4 : ℝ) * hs
+  have h' : (0 : ℝ) ≤ (t : ℝ) ^ 2 - 4 * d := by
+    have : (4 : ℝ) * d ≤ (t : ℝ) ^ 2 := by exact_mod_cast h
+    linarith
+  obtain ⟨a, b, ht, hd⟩ := exists_add_mul_eq (Real.sq_sqrt h')
   rcases le_total |b| |a| with hab | hab
   · exact ⟨a, b, hab, ht, hd⟩
   · exact ⟨b, a, hab, by rw [ht, add_comm], by rw [hd, mul_comm]⟩
@@ -181,13 +178,12 @@ theorem P_eq_zero_iff_of_odd {m : ℕ} (hm : Odd m) (h1 : m ≠ 1) {t d : ℤ} (
         rw [hd]
         nlinarith [sq_nonneg a]
       exact_mod_cast this
-    · have := mem_of_small_roots ha hb ht hd
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at this ⊢
-      omega
+    · rcases mem_of_small_roots ha hb ht hd with h | h | h | h | h | h <;>
+        obtain ⟨rfl, rfl⟩ := Prod.mk.inj h <;> simp
   · rintro (hmem | ⟨ht, -⟩)
     · refine P_eq_zero_of_mem hm2 ?_
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hmem ⊢
-      omega
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hmem ⊢
+      tauto
     · exact T_subset_Z hm h1 (show (t, d) ∈ T from ht)
 
 /-- Theorem B(c), arithmetic form. -/
@@ -204,11 +200,7 @@ theorem P_eq_zero_iff_of_even {m : ℕ} (hm : Even m) (h2 : 2 < m) {t d : ℤ}
 /-- Theorem B(d), arithmetic form. -/
 theorem P_two_eq_zero_iff {t d : ℤ} (h : 4 * d ≤ t ^ 2) :
     P 2 t d = 0 ↔ (t, d) ∈ ({(1, 0), (2, 1), (0, 0)} : Set (ℤ × ℤ)) := by
-  have hP : P 2 t d = 2 * d - t * (t - 1) := by
-    rw [P_prime Nat.prime_two]
-    simp [tau]
-    ring
-  rw [hP, sub_eq_zero]
+  rw [P_two, sub_eq_zero]
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq]
   constructor
   · intro h2
@@ -236,13 +228,7 @@ private lemma Q_int_ne_zero {m : ℕ} (hm : m ≠ 0) {D : ℤ} (hD : 2 ≤ D ∨
 private lemma sum_moebius_one_sub_pow (m : ℕ) (D : ℤ) :
     ∑ r ∈ m.divisors, ArithmeticFunction.moebius (m / r) * (1 - D ^ r)
       = Q m 1 - Q m D := by
-  have h : ∀ x : ℤ, ∑ r ∈ m.divisors, ArithmeticFunction.moebius (m / r) * x ^ r = Q m x := by
-    intro x
-    rw [Q, ← Nat.sum_div_divisors m]
-    refine Finset.sum_congr rfl fun r hr => ?_
-    rw [Nat.div_div_self (Nat.dvd_of_mem_divisors hr) (Nat.ne_zero_of_lt
-      (Nat.pos_of_mem_divisors hr |>.trans_le (Nat.divisor_le hr))), Int.cast_id]
-  simp only [mul_sub, Finset.sum_sub_distrib, ← h, one_pow]
+  simp only [Q_eq_sum_moebius_div, Int.cast_id, one_pow, mul_sub, Finset.sum_sub_distrib]
 
 /-- The Lefschetz numbers of period `m` for a map of degree `D` of the circle:
 `l(g^m) = ∑_{r ∣ m} μ(m/r) (1 - D^r)`.  They vanish exactly for `D = 1`, for `D = 0` and `m > 1`,

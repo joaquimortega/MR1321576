@@ -92,15 +92,15 @@ theorem exists_lucas_of_pell {X Y : ℤ} (hX : 0 < X) (hY : 0 < Y) (h : X ^ 2 - 
 theorem lucas_add_two_mul {k : ℕ} (hk : Even k) (m : ℕ) :
     tau k (1 : ℤ) (-1) ∣ tau (m + 2 * k) 1 (-1) + tau m 1 (-1) := by
   refine ⟨tau (m + k) 1 (-1), ?_⟩
-  obtain ⟨a, b, hs, hp⟩ : ∃ a b : ℝ, a + b = 1 ∧ a * b = -1 := by
-    refine ⟨(1 + √5) / 2, (1 - √5) / 2, by ring, ?_⟩
-    have h5 : √5 ^ 2 = (5 : ℝ) := Real.sq_sqrt (by norm_num)
-    linear_combination (-1 / 4 : ℝ) * h5
+  have h5 : √5 ^ 2 = (1 : ℝ) ^ 2 - 4 * -1 := by
+    rw [Real.sq_sqrt (by norm_num)]
+    norm_num
+  obtain ⟨a, b, hs, hp⟩ := exists_add_mul_eq h5
   have hc : ∀ n, ((tau n (1 : ℤ) (-1) : ℤ) : ℝ) = a ^ n + b ^ n := fun n => by
     have := map_tau (Int.castRingHom ℝ) n 1 (-1)
     simp only [eq_intCast, Int.cast_one, Int.cast_neg] at this
-    rw [this, ← hp, ← hs, tau_add_mul]
-  have hk1 : a ^ k * b ^ k = 1 := by rw [← mul_pow, hp, hk.neg_one_pow]
+    rw [this, hp, hs, tau_add_mul]
+  have hk1 : a ^ k * b ^ k = 1 := by rw [← mul_pow, ← hp, hk.neg_one_pow]
   have key : ((tau (m + 2 * k) (1 : ℤ) (-1) + tau m 1 (-1) : ℤ) : ℝ)
       = ((tau k (1 : ℤ) (-1) * tau (m + k) 1 (-1) : ℤ) : ℝ) := by
     rw [Int.cast_add, Int.cast_mul, hc, hc, hc, hc]
@@ -216,7 +216,7 @@ theorem sq_of_fourth_add_four {t b : ℤ} (h : t ^ 4 + 4 = 5 * b ^ 2) : t ^ 2 = 
 /-- `P_5(t, d) = -t (t⁴ - 5dt² + 5d² - 1)`. -/
 theorem P_five (t d : ℤ) : P 5 t d = -(t * (t ^ 4 - 5 * d * t ^ 2 + 5 * d ^ 2 - 1)) := by
   rw [P_prime Nat.prime_five]
-  simp [tau]
+  simp only [tau]
   ring
 
 /-- Proposition 4.2(c), second part. -/
@@ -229,19 +229,17 @@ theorem Z_five :
   · rintro ⟨h | h, ht⟩
     · exact absurd h ht
     have he : t ^ 4 + 4 = 5 * (2 * d - t ^ 2) ^ 2 := by linear_combination (-4 : ℤ) * h
-    rcases sq_of_fourth_add_four he with ht2 | ht2
-    · have he2 : (2 * d - t ^ 2) ^ 2 = 1 := by
-        rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, ht2] at he
-        rw [ht2]; omega
-      rw [ht2, sq_eq_one_iff] at he2
-      rw [sq_eq_one_iff] at ht2
-      omega
-    · have he2 : (2 * d - t ^ 2) ^ 2 = 2 ^ 2 := by
-        rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, ht2] at he
-        rw [ht2]; omega
-      rw [ht2, sq_eq_sq_iff_eq_or_eq_neg] at he2
+    rcases sq_of_fourth_add_four he with ht2 | ht2 <;>
+      rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, ht2] at he
+    · have he2 : (2 * d - 1) ^ 2 = 1 := by omega
+      have hd : d = 1 ∨ d = 0 := by
+        rcases sq_eq_one_iff.1 he2 with h1 | h1 <;> omega
+      rcases sq_eq_one_iff.1 ht2 with rfl | rfl <;> rcases hd with rfl | rfl <;> simp
+    · have he2 : (2 * d - 4) ^ 2 = 2 ^ 2 := by omega
+      have hd : d = 3 ∨ d = 1 := by
+        rcases sq_eq_sq_iff_eq_or_eq_neg.1 he2 with h1 | h1 <;> omega
       rw [show (4 : ℤ) = 2 ^ 2 by norm_num, sq_eq_sq_iff_eq_or_eq_neg] at ht2
-      omega
+      rcases ht2 with rfl | rfl <;> rcases hd with rfl | rfl <;> simp
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> norm_num
 

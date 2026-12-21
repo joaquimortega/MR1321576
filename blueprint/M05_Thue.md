@@ -1,5 +1,8 @@
 # M05 `ThueApprox.lean`, `Thue.lean` — Thue's theorem
 
+> **Quality pass.** `Thue.lean` now also holds `homEval_zero_right` and `cast_homEval`
+> (`H(x, y) = y^n h(x / y)`), moved from `OddPrimePowers.lean`, and uses them in `homEval_eq_prod`.
+
 Quoted by the paper as [Mo, p. 278] (p. 4798) and through Lemma 4.6 [Mo, p. 265]. **Depends on** Defs
 (`homEval`). **Provides** `thue`, `thue_cubic`; used by M07.
 

@@ -593,18 +593,8 @@ constant along an orbit of period `p`. -/
 theorem charpoly_derivAt_apply {f : M → M} (hf : ContMDiff I I 1 f) {p : ℕ} {x : M}
     (hx : f^[p] x = x) :
     (derivAt I f^[p] (f x)).charpoly = (derivAt I f^[p] x).charpoly := by
-  cases p with
-  | zero =>
-    have h : ∀ y : M, derivAt I f^[0] y = 1 := fun y =>
-      (derivAt_iterate_mul hf (p := 0) (x := y) rfl 0).trans (pow_zero _)
-    rw [h, h]
-  | succ q =>
-    have hq : f^[q] (f x) = x := hx
-    have h1 : derivAt I f^[q + 1] x = derivAt I f^[q] (f x) * derivAt I f x := by
-      rw [iterate_succ, derivAt_comp (hf.iterate _) hf]
-    have h2 : derivAt I f^[q + 1] (f x) = derivAt I f x * derivAt I f^[q] (f x) := by
-      rw [iterate_succ', derivAt_comp hf (hf.iterate _), hq]
-    rw [h1, h2, charpoly_mul_comm']
+  obtain ⟨B, C, h1, h2⟩ := exists_derivAt_iterate_comm (I := I) hf hx
+  rw [h1, h2, charpoly_mul_comm']
 
 /-- A point of a periodic orbit is periodic, generates the orbit, and its minimal period is the
 cardinality of the orbit. -/

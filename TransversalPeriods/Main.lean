@@ -36,7 +36,7 @@ The Lefschetz–Hopf formula for the iterates of `f` is assumed. -/
 theorem theoremA {f : C(M, M)} (hf : IsTransversal I f)
     (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m)
     (h : lefschetzPeriod f m ≠ 0) :
-    (Odd m → m ∈ periods f) ∧ (Even m → (({m / 2, m} : Set ℕ) ∩ periods f).Nonempty) := 
+    (Odd m → m ∈ periods f) ∧ (Even m → (({m / 2, m} : Set ℕ) ∩ periods f).Nonempty) :=
   mem_periods_of_lefschetzPeriod_ne_zero hf hLH hm h
 
 /-- For a transversal map of a manifold with the homology (1), the trace and the determinant of
@@ -45,7 +45,7 @@ restriction. -/
 theorem trace_det_integers {f : C(M, M)} (hM : HasHomologyOne M) (hf : IsTransversal I f)
     (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) :
     ∃ t d : ℤ, LinearMap.trace ℚ (Homology M 1) (homologyMap f 1) = t ∧
-      LinearMap.det (homologyMap f 1) = d := 
+      LinearMap.det (homologyMap f 1) = d :=
   exists_int_trace_det hM f fun _ hm => exists_int_lefschetzNumber hf hLH hm
 
 end TheoremA
@@ -266,13 +266,13 @@ theorem corollaryC {t d : ℤ} (hreal : 4 * d ≤ t ^ 2) :
 
 /-- **Theorem D(a)**, corrected: the third part needs `m` odd. -/
 theorem theoremD_a : (∀ m, 1 < m → Odd m → T ⊆ Z m) ∧ Z 1 = {x | x.1 = 1} ∧
-    (∀ m, 9 ∣ m → Odd m → V ⊆ Z m) := 
+    (∀ m, 9 ∣ m → Odd m → V ⊆ Z m) :=
   ⟨fun _ hm ho => T_subset_Z ho (by omega), Z_one, fun _ h9 ho => V_subset_Z h9 ho⟩
 
 /-- The third part of **Theorem D(a)** as printed ("if `m` is a multiple of `9`, then `V ⊆ Z_m`") is
 false; it fails for every even `m`. -/
 theorem theoremD_a_printed_false : (¬ ∀ m, 0 < m → 9 ∣ m → V ⊆ Z m) ∧
-    ∀ m, 0 < m → Even m → ¬ V ⊆ Z m := 
+    ∀ m, 0 < m → Even m → ¬ V ⊆ Z m :=
   ⟨fun h => V_not_subset_Z_of_even (m := 18) (by decide) (by decide)
       (h 18 (by decide) (by decide)),
     fun _ hm he => V_not_subset_Z_of_even he hm.ne'⟩
@@ -281,23 +281,23 @@ theorem theoremD_a_printed_false : (¬ ∀ m, 0 < m → 9 ∣ m → V ⊆ Z m) �
 theorem theoremD_b : Z 2 = {x | 2 * x.2 = x.1 * (x.1 - 1)} ∧
     Z 4 = {(1, 1), (-1, 1), (1, 0), (-1, 0), (0, -1), (0, 0), (2, 1), (-2, 1), (2, 6), (-2, 6)} ∧
     ∀ n, 3 ≤ n → Z (2 ^ n) = {(1, 1), (-1, 1), (1, 0), (-1, 0), (0, -1), (0, 0), (0, 1), (2, 1),
-      (-2, 1)} := 
+      (-2, 1)} :=
   ⟨Z_two, Z_four, fun _ hn => Z_two_pow hn⟩
 
 /-- **Theorem D(c).** -/
 theorem theoremD_c : Z 3 = T ∪ {x | 3 * x.2 = x.1 ^ 2 - 1} ∧
-    ∀ n, 2 ≤ n → (Z (3 ^ n) \ (T ∪ V)).Finite := 
+    ∀ n, 2 ≤ n → (Z (3 ^ n) \ (T ∪ V)).Finite :=
   ⟨Z_three, fun _ hn => finite_Z_three_pow hn⟩
 
 /-- **Theorem D(d).** -/
 theorem theoremD_d : (∀ p, p.Prime → 5 ≤ p → ∀ n, 1 ≤ n → (Z (p ^ n) \ T).Finite) ∧
     Z 5 \ T = {(1, 1), (-1, 1), (1, 0), (-1, 0), (2, 1), (-2, 1), (2, 3), (-2, 3)} ∧
-    ∀ n, 1 < n → Z (5 ^ n) \ T = {(1, 1), (-1, 1), (1, 0), (-1, 0), (2, 1), (-2, 1)} := 
+    ∀ n, 1 < n → Z (5 ^ n) \ T = {(1, 1), (-1, 1), (1, 0), (-1, 0), (2, 1), (-2, 1)} :=
   ⟨fun _ hp h5 _ hn => finite_Z_prime_pow hp h5 (by omega), Z_five, fun _ hn => Z_five_pow hn⟩
 
 /-- **Theorem D(e).** -/
 theorem theoremD_e {p : ℕ} (hp : p.Prime) (h5 : 5 < p) : ∃ n₀ : ℕ, ∀ n, n₀ ≤ n →
-    Z (p ^ n) \ T = {(1, 1), (-1, 1), (1, 0), (-1, 0), (2, 1), (-2, 1)} := 
+    Z (p ^ n) \ T = {(1, 1), (-1, 1), (1, 0), (-1, 0), (2, 1), (-2, 1)} :=
   exists_Z_prime_pow hp h5
 
 /-- **Theorem D(f)**, with the converses. -/
@@ -325,7 +325,7 @@ theorem corollaryE :
       (t, d) ∉ S → ForcesPeriod t d {p ^ n}) ∧
     (∀ p, p.Prime → 5 < p → ∃ n₀ : ℕ, ∀ n, n₀ ≤ n → ∀ t d : ℤ,
       (t, d) ∉ T ∪ ({(1, 1), (-1, 1), (1, 0), (-1, 0), (2, 1), (-2, 1)} : Set (ℤ × ℤ)) →
-      ForcesPeriod t d {p ^ n}) := 
+      ForcesPeriod t d {p ^ n}) :=
   ⟨fun _ _ h => forcesPeriod_one_two h, fun _ _ h => forcesPeriod_three h,
     fun _ _ h => forcesPeriod_two_four h, fun _ hn => exists_forcesPeriod_two_pow hn,
     fun _ hn => exists_forcesPeriod_three_pow hn,

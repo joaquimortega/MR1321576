@@ -1,5 +1,9 @@
 # M09 `TheoremA.lean` — Theorem A from the Lefschetz–Hopf formula
 
+> **Quality pass.** The identity `d(f^p)(x) = BC`, `d(f^p)(f x) = CB` is the public lemma
+> `exists_derivAt_iterate_comm`, used here and in `Zeta.lean` (`charpoly_derivAt_apply`).
+> `perPts`, `mem_periods_iff` and `dvd_finsum_perPts` come before the manifold variables.
+
 Paper pp. 4780, 4784–4785. **Depends on** Defs, M02 (`sum_moebius_dvd`). **Provides** the formula for `l(f^m)`, Theorem A, Dold's
 congruence, finiteness of `Fix(f^m)`.
 

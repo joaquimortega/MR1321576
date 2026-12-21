@@ -59,24 +59,17 @@ theorem tau_odd_one {R : Type*} [CommRing R] (t : R) (k : ℕ) :
     tau (2 * k + 1) t 1 = t * aeval (t ^ 2) (G k) := by
   induction k using Nat.twoStepInduction with
   | zero => simp [tau, G]
-  | one => simp [tau, G, map_ofNat]; ring
+  | one => simp only [tau, one_mul, G, aeval_sub, aeval_X, map_ofNat]; ring
   | more k h1 h2 =>
     have e : tau (2 * (k + 2) + 1) t (1 : R) =
         (t ^ 2 - 2) * tau (2 * (k + 1) + 1) t 1 - tau (2 * k + 1) t 1 := by
       change tau (2 * k + 3 + 2) t (1 : R) = (t ^ 2 - 2) * tau (2 * k + 1 + 2) t 1 - _
       simp only [tau]; ring
-    rw [e, h1, h2]; simp [G, map_ofNat]; ring
-
-/-- `τ_r` is homogeneous of weight `r` when `d` has weight `2`. -/
-private theorem tau_homogeneous {R : Type*} [CommRing R] (s t d : R) (r : ℕ) :
-    tau r (s * t) (s ^ 2 * d) = s ^ r * tau r t d := by
-  induction r using Nat.twoStepInduction with
-  | zero => simp [tau]
-  | one => simp [tau]
-  | more r h1 h2 => simp only [tau, h1, h2]; ring
+    rw [e, h1, h2]; simp only [G, aeval_sub, map_mul, aeval_X, map_ofNat]; ring
 
 /-- `τ_r(t, 0) = t^r` for `r ≠ 0`. -/
-private theorem tau_zero_right (t : ℤ) {r : ℕ} (hr : r ≠ 0) : tau r t 0 = t ^ r := by
+private theorem tau_zero_right {R : Type*} [CommRing R] (t : R) {r : ℕ} (hr : r ≠ 0) :
+    tau r t 0 = t ^ r := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hr
   clear hr
   induction n with
@@ -84,33 +77,6 @@ private theorem tau_zero_right (t : ℤ) {r : ℕ} (hr : r ≠ 0) : tau r t 0 = 
   | succ n ih =>
     change tau (n + 2) t 0 = t ^ (n + 2)
     rw [tau, ih, zero_mul, sub_zero, ← pow_succ']
-
-/-- `homEval h x 0 = x^{deg h}` for monic `h`. -/
-private theorem homEval_zero_right {h : ℤ[X]} (hm : h.Monic) (x : ℤ) :
-    homEval h x 0 = x ^ h.natDegree := by
-  rw [homEval, Finset.sum_eq_single_of_mem h.natDegree (by simp)]
-  · simp [hm.coeff_natDegree]
-  · intro i hi hne
-    have : h.natDegree - i ≠ 0 := by
-      have := Finset.mem_range.1 hi
-      omega
-    simp [zero_pow this]
-
-/-- `H(x, y) = y^n h(x / y)` for `y ≠ 0`. -/
-private theorem cast_homEval {K : Type*} [Field K] [CharZero K] (h : ℤ[X]) (x : ℤ) {y : ℤ}
-    (hy : y ≠ 0) :
-    ((homEval h x y : ℤ) : K) = (y : K) ^ h.natDegree * aeval ((x : K) / y) h := by
-  have hy' : (y : K) ≠ 0 := by exact_mod_cast hy
-  rw [homEval, aeval_eq_sum_range, Finset.mul_sum, Int.cast_sum]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  have hi' : i ≤ h.natDegree := by
-    have := Finset.mem_range.1 hi
-    omega
-  rw [zsmul_eq_mul, div_pow, pow_sub₀ _ hy' hi' |> fun e =>
-    show ((h.coeff i * x ^ i * y ^ (h.natDegree - i) : ℤ) : K) =
-      h.coeff i * x ^ i * ((y : K) ^ h.natDegree * ((y : K) ^ i)⁻¹) by
-        push_cast; rw [e]]
-  ring
 
 /-- `τ_{2k+1}(t, d) = t · H_k(t², d)`, `H_k` the homogenization of `G_k`. -/
 theorem tau_two_mul_add_one (k : ℕ) (t d : ℤ) :
@@ -130,7 +96,7 @@ theorem tau_two_mul_add_one (k : ℕ) (t d : ℤ) :
   have h2 : tau (2 * k + 1) (t : ℂ) (d : ℂ) =
       s ^ (2 * k + 1) * tau (2 * k + 1) ((t : ℂ) / s) 1 := by
     rw [← tau_homogeneous, mul_one, mul_div_cancel₀ _ hs0, hs]
-  rw [h1, h2, tau_odd_one, Int.cast_mul, cast_homEval (K := ℂ) _ _ hd, hm.2]
+  rw [h1, h2, tau_odd_one, Int.cast_mul, cast_homEval (K := ℂ) _ _ hd', hm.2]
   have h3 : ((t : ℂ) / s) ^ 2 = ((t ^ 2 : ℤ) : ℂ) / (d : ℂ) := by
     rw [div_pow, hs, Int.cast_pow]
   rw [h3, pow_succ, pow_mul, hs]
@@ -212,9 +178,9 @@ theorem eq_zero_of_homEval_eq_zero {h : ℤ[X]} (hm : h.Monic) (hirr : Irreducib
   · rw [homEval_zero_right hm] at h0
     exact ⟨eq_zero_of_pow_eq_zero h0, rfl⟩
   exfalso
-  have h1 := cast_homEval (K := ℚ) h x hy
-  rw [h0, Int.cast_zero, eq_comm, mul_eq_zero] at h1
   have hy' : (y : ℚ) ≠ 0 := by exact_mod_cast hy
+  have h1 := cast_homEval (K := ℚ) h x hy'
+  rw [h0, Int.cast_zero, eq_comm, mul_eq_zero] at h1
   have h2 : aeval ((x : ℚ) / y) h = 0 := h1.resolve_left (pow_ne_zero _ hy')
   have hirr' := (hm.irreducible_iff_irreducible_map_fraction_map (K := ℚ)).1 hirr
   have h3 := degree_eq_one_of_irreducible_of_root hirr' (x := (x : ℚ) / y)
@@ -240,7 +206,7 @@ theorem eq_zero_of_tau_prime_pow {p : ℕ} (hp : p.Prime) (h3 : 3 < p) (j : ℕ)
     exact ih (eq_zero_of_pow_eq_zero this)
 
 /-- `τ_3(t, d) = t³ - 3td`. -/
-private theorem tau_three (t d : ℤ) : tau 3 t d = t ^ 3 - 3 * t * d := by
+private theorem tau_three {R : Type*} [CommRing R] (t d : R) : tau 3 t d = t ^ 3 - 3 * t * d := by
   change tau (1 + 2) t d = _
   simp only [tau]
   ring

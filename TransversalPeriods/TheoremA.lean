@@ -18,8 +18,8 @@ The proof goes directly from the Lefschetz–Hopf formula for the iterates to a 
   `(A - b)² + c²` needs no separate case `c = 0`.
 * `sign_det_one_sub_pow_of_even` needs no special case `k = 0`.
 * `finite_fixedPoints_iterate` uses a finite subcover of isolating neighbourhoods.
-* `mem_periods_iff` and `dvd_finsum_perPts` use no topology on `M`; `omit` removes the unused
-  instance of the section.
+* `mem_periods_iff` and `dvd_finsum_perPts` use no topology on `M`; they come before the
+  manifold variables.
 -/
 
 namespace TP
@@ -183,14 +183,13 @@ theorem sign_det_one_sub_pow_of_even (A : E →ₗ[ℝ] E) {k : ℕ} (hk : Even 
 
 end LinearAlgebra
 
-variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type} [TopologicalSpace M] [ChartedSpace H M]
+section PeriodicPoints
+
+variable {M : Type}
 
 /-- The points of minimal period `m`. -/
 def perPts (f : M → M) (m : ℕ) : Set M := {x | minimalPeriod f x = m}
 
-omit [TopologicalSpace M] in
 /-- `Per(f)` in terms of `minimalPeriod`. -/
 theorem mem_periods_iff {f : M → M} {m : ℕ} : m ∈ periods f ↔ 0 < m ∧ (perPts f m).Nonempty := by
   refine and_congr_right fun hm => exists_congr fun x => ?_
@@ -202,6 +201,71 @@ theorem mem_periods_iff {f : M → M} {m : ℕ} : m ∈ periods f ↔ 0 < m ∧ 
   · rintro (rfl : minimalPeriod f x = m)
     exact ⟨isPeriodicPt_minimalPeriod f x, fun k hk hlt =>
       not_isPeriodicPt_of_pos_of_lt_minimalPeriod hk.ne' hlt⟩
+
+/-- The sum over the points of period `p` of a function that is constant along the orbits is
+divisible by `p`. -/
+theorem dvd_finsum_perPts {f : M → M} {p : ℕ} (hp : 0 < p) (hfin : (perPts f p).Finite)
+    {s : M → ℤ} (hs : ∀ x ∈ perPts f p, s (f x) = s x) : (p : ℤ) ∣ ∑ᶠ x ∈ perPts f p, s x := by
+  classical
+  have key : ∀ T : Finset M, (∀ x ∈ T, x ∈ perPts f p) → (∀ x ∈ T, f x ∈ T) →
+      (p : ℤ) ∣ ∑ x ∈ T, s x := by
+    intro T
+    induction T using Finset.strongInduction with
+    | _ T ih =>
+      intro hT hfT
+      rcases T.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
+      · simp
+      have hxp : minimalPeriod f x = p := hT x hx
+      have hper : IsPeriodicPt f p x := hxp ▸ isPeriodicPt_minimalPeriod f x
+      set O := (Finset.range p).image fun k => f^[k] x with hO
+      have hmemO : ∀ k, f^[k] x ∈ O := fun k => Finset.mem_image.mpr
+        ⟨k % p, Finset.mem_range.mpr (Nat.mod_lt _ hp), hper.iterate_mod_apply k⟩
+      have hiT : ∀ k, f^[k] x ∈ T := by
+        intro k
+        induction k with
+        | zero => exact hx
+        | succ k ihk => rw [iterate_succ_apply']; exact hfT _ ihk
+      have hOT : O ⊆ T := Finset.image_subset_iff.mpr fun k _ => hiT k
+      have hcard : O.card = p := by
+        rw [hO, Finset.card_image_of_injOn, Finset.card_range]
+        rw [Finset.coe_range, ← hxp]
+        exact iterate_injOn_Iio_minimalPeriod
+      have hsO : ∀ y ∈ O, s y = s x := by
+        intro y hy
+        obtain ⟨k, -, rfl⟩ := Finset.mem_image.mp hy
+        clear hy
+        induction k with
+        | zero => rfl
+        | succ k ihk => rw [iterate_succ_apply', hs _ (hT _ (hiT k)), ihk]
+      have hrest : (p : ℤ) ∣ ∑ y ∈ T \ O, s y := by
+        refine ih _ (Finset.sdiff_ssubset hOT ⟨x, hmemO 0⟩)
+          (fun y hy => hT y (Finset.mem_sdiff.mp hy).1) fun y hy => ?_
+        obtain ⟨hyT, hyO⟩ := Finset.mem_sdiff.mp hy
+        refine Finset.mem_sdiff.mpr ⟨hfT y hyT, fun hfy => hyO ?_⟩
+        obtain ⟨k, -, hk⟩ := Finset.mem_image.mp hfy
+        have hy' : f^[p] y = y := by
+          have h := isPeriodicPt_minimalPeriod f y
+          rwa [show minimalPeriod f y = p from hT y hyT] at h
+        have : y = f^[p - 1 + k] x := by
+          rw [iterate_add_apply, hk, ← iterate_succ_apply, Nat.succ_eq_add_one,
+            Nat.sub_add_cancel hp, hy']
+        rw [this]
+        exact hmemO _
+      rw [← Finset.sum_sdiff hOT, Finset.sum_congr rfl hsO, Finset.sum_const, hcard,
+        nsmul_eq_mul]
+      exact dvd_add hrest (dvd_mul_right _ _)
+  rw [finsum_mem_eq_finite_toFinset_sum _ hfin]
+  refine key _ (fun x hx => hfin.mem_toFinset.mp hx) fun x hx => hfin.mem_toFinset.mpr ?_
+  have hx' : minimalPeriod f x = p := hfin.mem_toFinset.mp hx
+  have hxper : x ∈ periodicPts f :=
+    minimalPeriod_pos_iff_mem_periodicPts.mp (by rw [hx']; exact hp)
+  exact (minimalPeriod_apply hxper).trans hx'
+
+end PeriodicPoints
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type} [TopologicalSpace M] [ChartedSpace H M]
 
 /-- Chain rule for `derivAt`; it holds at every point, fixed or not. -/
 theorem derivAt_comp {g f : M → M} (hg : ContMDiff I I 1 g) (hf : ContMDiff I I 1 f) (x : M) :
@@ -234,20 +298,25 @@ private theorem det_one_sub_mul_comm' [FiniteDimensional ℝ E] (B C : E →ₗ[
     Module.End.mul_eq_comp, LinearMap.toMatrix_comp bas bas bas]
   exact Matrix.det_one_sub_mul_comm _ _
 
+/-- At a point of period `p`, the derivatives of `f^p` at `x` and at `f x` are the two products
+`B C` and `C B` of the same pair of linear maps. -/
+theorem exists_derivAt_iterate_comm {f : M → M} (hf : ContMDiff I I 1 f) {p : ℕ} {x : M}
+    (hx : f^[p] x = x) :
+    ∃ B C : E →ₗ[ℝ] E, derivAt I f^[p] x = B * C ∧ derivAt I f^[p] (f x) = C * B := by
+  cases p with
+  | zero => exact ⟨1, 1, by simp [derivAt_id], by simp [derivAt_id]⟩
+  | succ q =>
+    have hq : f^[q] (f x) = x := hx
+    refine ⟨derivAt I f^[q] (f x), derivAt I f x, ?_, ?_⟩
+    · rw [iterate_succ, derivAt_comp (hf.iterate _) hf]
+    · rw [iterate_succ', derivAt_comp hf (hf.iterate _), hq]
+
 /-- `det (1 - d(f^p))` is constant along a periodic orbit. -/
 theorem detOneSub_apply [FiniteDimensional ℝ E] {f : M → M}
     (hf : ContMDiff I I 1 f) {p : ℕ} {x : M} (hx : f^[p] x = x) :
     detOneSub I f^[p] (f x) = detOneSub I f^[p] x := by
-  unfold detOneSub
-  cases p with
-  | zero => rw [iterate_zero, derivAt_id, derivAt_id]
-  | succ q =>
-    have hq : f^[q] (f x) = x := hx
-    have h1 : derivAt I f^[q + 1] x = derivAt I f^[q] (f x) * derivAt I f x := by
-      rw [iterate_succ, derivAt_comp (hf.iterate _) hf]
-    have h2 : derivAt I f^[q + 1] (f x) = derivAt I f x * derivAt I f^[q] (f x) := by
-      rw [iterate_succ', derivAt_comp hf (hf.iterate _), hq]
-    rw [h1, h2, det_one_sub_mul_comm']
+  obtain ⟨B, C, h1, h2⟩ := exists_derivAt_iterate_comm (I := I) hf hx
+  rw [detOneSub, detOneSub, h1, h2, det_one_sub_mul_comm']
 
 /-- A nondegenerate fixed point is isolated in the set of fixed points. -/
 theorem eventually_ne_of_detOneSub_ne_zero [FiniteDimensional ℝ E]
@@ -425,67 +494,6 @@ theorem lefschetzPeriod_eq_sum [FiniteDimensional ℝ E] [CompactSpace M]
       rw [detOneSub, detOneSub, hpow x 2 h', h]
     · refine Finset.sum_eq_zero fun x _ => ?_
       rw [ite_eq_right (fun h => he (by rw [h]; exact even_two_mul _)), mul_zero]
-
-omit [TopologicalSpace M] in
-/-- The sum over the points of period `p` of a function that is constant along the orbits is
-divisible by `p`. -/
-theorem dvd_finsum_perPts {f : M → M} {p : ℕ} (hp : 0 < p) (hfin : (perPts f p).Finite)
-    {s : M → ℤ} (hs : ∀ x ∈ perPts f p, s (f x) = s x) : (p : ℤ) ∣ ∑ᶠ x ∈ perPts f p, s x := by
-  classical
-  have key : ∀ T : Finset M, (∀ x ∈ T, x ∈ perPts f p) → (∀ x ∈ T, f x ∈ T) →
-      (p : ℤ) ∣ ∑ x ∈ T, s x := by
-    intro T
-    induction T using Finset.strongInduction with
-    | _ T ih =>
-      intro hT hfT
-      rcases T.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
-      · simp
-      have hxp : minimalPeriod f x = p := hT x hx
-      have hper : IsPeriodicPt f p x := hxp ▸ isPeriodicPt_minimalPeriod f x
-      set O := (Finset.range p).image fun k => f^[k] x with hO
-      have hmemO : ∀ k, f^[k] x ∈ O := fun k => Finset.mem_image.mpr
-        ⟨k % p, Finset.mem_range.mpr (Nat.mod_lt _ hp), hper.iterate_mod_apply k⟩
-      have hiT : ∀ k, f^[k] x ∈ T := by
-        intro k
-        induction k with
-        | zero => exact hx
-        | succ k ihk => rw [iterate_succ_apply']; exact hfT _ ihk
-      have hOT : O ⊆ T := Finset.image_subset_iff.mpr fun k _ => hiT k
-      have hcard : O.card = p := by
-        rw [hO, Finset.card_image_of_injOn, Finset.card_range]
-        rw [Finset.coe_range, ← hxp]
-        exact iterate_injOn_Iio_minimalPeriod
-      have hsO : ∀ y ∈ O, s y = s x := by
-        intro y hy
-        obtain ⟨k, -, rfl⟩ := Finset.mem_image.mp hy
-        clear hy
-        induction k with
-        | zero => rfl
-        | succ k ihk => rw [iterate_succ_apply', hs _ (hT _ (hiT k)), ihk]
-      have hrest : (p : ℤ) ∣ ∑ y ∈ T \ O, s y := by
-        refine ih _ (Finset.sdiff_ssubset hOT ⟨x, hmemO 0⟩)
-          (fun y hy => hT y (Finset.mem_sdiff.mp hy).1) fun y hy => ?_
-        obtain ⟨hyT, hyO⟩ := Finset.mem_sdiff.mp hy
-        refine Finset.mem_sdiff.mpr ⟨hfT y hyT, fun hfy => hyO ?_⟩
-        obtain ⟨k, -, hk⟩ := Finset.mem_image.mp hfy
-        have hy' : f^[p] y = y := by
-          have h := isPeriodicPt_minimalPeriod f y
-          rwa [show minimalPeriod f y = p from hT y hyT] at h
-        have : y = f^[p - 1 + k] x := by
-          rw [iterate_add_apply, hk, ← iterate_succ_apply, Nat.succ_eq_add_one,
-            Nat.sub_add_cancel hp, hy']
-        rw [this]
-        exact hmemO _
-      rw [← Finset.sum_sdiff hOT, Finset.sum_congr rfl hsO, Finset.sum_const, hcard,
-        nsmul_eq_mul]
-      exact dvd_add hrest (dvd_mul_right _ _)
-  rw [finsum_mem_eq_finite_toFinset_sum _ hfin]
-  refine key _ (fun x hx => hfin.mem_toFinset.mp hx) fun x hx => hfin.mem_toFinset.mpr ?_
-  have hx' : minimalPeriod f x = p := hfin.mem_toFinset.mp hx
-  have hxper : x ∈ periodicPts f :=
-    minimalPeriod_pos_iff_mem_periodicPts.mp (by rw [hx']; exact hp)
-  exact (minimalPeriod_apply hxper).trans hx'
-
 
 /-- **Theorem A**, both parts. -/
 theorem mem_periods_of_lefschetzPeriod_ne_zero [FiniteDimensional ℝ E]

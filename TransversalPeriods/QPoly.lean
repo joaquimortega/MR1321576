@@ -36,6 +36,14 @@ theorem map_Q {S : Type*} [CommRing S] (φ : R →+* S) (m : ℕ) (x : R) :
     φ (Q m x) = Q m (φ x) := by
   simp [Q, map_sum]
 
+/-- `Q_m(x) = ∑_{r ∣ m} μ(m/r) x^r`. -/
+theorem Q_eq_sum_moebius_div (m : ℕ) (x : R) :
+    Q m x = ∑ r ∈ m.divisors, ((ArithmeticFunction.moebius (m / r) : ℤ) : R) * x ^ r := by
+  rw [Q, ← Nat.sum_div_divisors m
+    (fun r => ((ArithmeticFunction.moebius (m / r) : ℤ) : R) * x ^ r)]
+  refine Finset.sum_congr rfl fun r hr => ?_
+  rw [Nat.div_div_self (Nat.dvd_of_mem_divisors hr) (Nat.mem_divisors.1 hr).2]
+
 /-- The divisors of `p n` for `p` prime. -/
 private lemma divisors_prime_mul {p : ℕ} (hp : p.Prime) (n : ℕ) :
     (p * n).divisors = n.divisors ∪ n.divisors.image (p * ·) := by

@@ -1,5 +1,7 @@
 # M03 `RealCase.lean` — real eigenvalues (proof of Theorem B, pp. 4790–4795; circle maps, p. 4781)
 
+> **Quality pass.** The roots in `exists_real_roots` come from `exists_add_mul_eq` (`Tau.lean`).
+
 **Depends on** M01, M02. **Provides** `P_eq_zero_iff_of_odd`, `P_eq_zero_iff_of_even`,
 `P_two_eq_zero_iff`, `circle_eq_zero_iff`, `exists_real_roots`; used by M04, M07, M08 (roots), M11.
 

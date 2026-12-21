@@ -10,6 +10,7 @@ import TransversalPeriods.ThueApprox
 
 The equation `H(x, y) = m`, `H` the homogenization of a monic irreducible `h ∈ ℤ[X]` of degree at
 least `3` and `m ≠ 0`, has finitely many integer solutions.  See `blueprint/M05_Thue.md`.
+The file starts with the basic properties of `TP.homEval`, the homogenization `H`.
 -/
 
 namespace TP
@@ -28,6 +29,29 @@ theorem homEval_mul (h : ℤ[X]) (g x y : ℤ) :
   rw [e, mul_pow, mul_pow]
   ring
 
+/-- `H(x, 0) = x^{deg h}` for monic `h`. -/
+theorem homEval_zero_right {h : ℤ[X]} (hm : h.Monic) (x : ℤ) :
+    homEval h x 0 = x ^ h.natDegree := by
+  rw [homEval, Finset.sum_eq_single_of_mem h.natDegree (Finset.self_mem_range_succ _)]
+  · simp [hm.coeff_natDegree]
+  · intro i hi hne
+    have : h.natDegree - i ≠ 0 := by
+      have := Finset.mem_range.1 hi
+      omega
+    simp [zero_pow this]
+
+/-- `H(x, y) = y^n h(x / y)` for `y ≠ 0`, `n = deg h`. -/
+theorem cast_homEval {K : Type*} [Field K] (h : ℤ[X]) (x : ℤ) {y : ℤ} (hy : (y : K) ≠ 0) :
+    ((homEval h x y : ℤ) : K) = (y : K) ^ h.natDegree * aeval ((x : K) / y) h := by
+  rw [homEval, aeval_eq_sum_range, Finset.mul_sum, Int.cast_sum]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  rw [Finset.mem_range, Nat.lt_succ_iff] at hi
+  have e : (y : K) ^ h.natDegree = y ^ i * y ^ (h.natDegree - i) := by
+    rw [← pow_add, Nat.add_sub_cancel' hi]
+  rw [e, zsmul_eq_mul, div_pow]
+  push_cast
+  field_simp
+
 /-- Factorization over `ℂ`: `H(x, y) = ∏ (x - α y)`, `α` running over the roots of `h`. -/
 theorem homEval_eq_prod {h : ℤ[X]} (hm : h.Monic) (x y : ℤ) :
     ((homEval h x y : ℤ) : ℂ) =
@@ -39,26 +63,10 @@ theorem homEval_eq_prod {h : ℤ[X]} (hm : h.Monic) (x y : ℤ) :
   have hcard : p.roots.card = h.natDegree := by rw [← hdeg, hsp.natDegree_eq_card_roots]
   by_cases hy : y = 0
   · subst hy
-    have h1 : homEval h x 0 = x ^ h.natDegree := by
-      unfold homEval
-      rw [Finset.sum_eq_single h.natDegree]
-      · simp [hm.coeff_natDegree]
-      · intro i hi hne
-        rw [Finset.mem_range] at hi
-        rw [zero_pow (by omega), mul_zero]
-      · simp
-    simp [h1, hcard]
+    simp [homEval_zero_right hm, hcard]
   · have hy' : (y : ℂ) ≠ 0 := Int.cast_ne_zero.mpr hy
     have h1 : ((homEval h x y : ℤ) : ℂ) = (y : ℂ) ^ h.natDegree * p.eval ((x : ℂ) / y) := by
-      rw [eval_eq_sum_range, hdeg, Finset.mul_sum]
-      unfold homEval
-      push_cast
-      refine Finset.sum_congr rfl fun i hi => ?_
-      rw [Finset.mem_range, Nat.lt_succ_iff] at hi
-      have e : (y : ℂ) ^ h.natDegree = y ^ i * y ^ (h.natDegree - i) := by
-        rw [← pow_add, Nat.add_sub_cancel' hi]
-      rw [e, hp, coeff_map, eq_intCast, div_pow]
-      field_simp
+      rw [cast_homEval h x hy', hp, eval_map, aeval_def, algebraMap_int_eq]
     have h2 : (p.roots.map fun α => (x : ℂ) - α * y) =
         p.roots.map fun α => (y : ℂ) * ((x : ℂ) / y - α) :=
       Multiset.map_congr rfl fun α _ => by field_simp
@@ -90,16 +98,6 @@ theorem finite_homEval_left {h : ℤ[X]} (hm : h.Monic) (h0 : h.natDegree ≠ 0)
   change (P - C m).eval x = 0
   rw [eval_sub, eval_C, he, show homEval h x y = m from hx, sub_self]
 
-/-- The complex roots of a monic irreducible integer polynomial are simple. -/
-private lemma nodup_roots_of_irreducible {h : ℤ[X]} (hm : h.Monic) (hirr : Irreducible h) :
-    (h.map (Int.castRingHom ℂ)).roots.Nodup := by
-  have hq : Irreducible (h.map (Int.castRingHom ℚ)) :=
-    (hm.irreducible_iff_irreducible_map_fraction_map (K := ℚ)).mp hirr
-  have hsep : ((h.map (Int.castRingHom ℚ)).map (algebraMap ℚ ℂ)).Separable := hq.separable.map
-  rw [map_map, RingHom.ext_int ((algebraMap ℚ ℂ).comp (Int.castRingHom ℚ))
-    (Int.castRingHom ℂ)] at hsep
-  exact nodup_roots hsep
-
 /-- Finitely many distinct points of `ℂ` are uniformly separated. -/
 private lemma exists_separation (R : Finset ℂ) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ a ∈ R, ∀ b ∈ R, a ≠ b → 2 * δ ≤ ‖a - b‖ := by
@@ -125,7 +123,7 @@ theorem exists_root_near {h : ℤ[X]} (hm : h.Monic) (hirr : Irreducible h) (m :
       ∃ α ∈ (h.map (Int.castRingHom ℂ)).roots,
         ‖(x : ℂ) - α * y‖ ≤ C / |(y : ℝ)| ^ (h.natDegree - 1) := by
   set p := h.map (Int.castRingHom ℂ) with hp
-  have hnd : p.roots.Nodup := nodup_roots_of_irreducible hm hirr
+  have hnd : p.roots.Nodup := nodup_roots_of_monic_irreducible hm hirr
   set R : Finset ℂ := ⟨p.roots, hnd⟩
   have hcard : R.card = h.natDegree := by
     change p.roots.card = _

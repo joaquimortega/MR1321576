@@ -58,12 +58,7 @@ theorem P_one (t d : R) : P 1 t d = 1 - t := by
 
 /-- (4): `-l(f^m) = Q_m(λ₁) + Q_m(λ₂)` for `m ≠ 1`. -/
 theorem P_add_mul {m : ℕ} (hm : m ≠ 1) (a b : R) : P m (a + b) (a * b) = -(Q m a + Q m b) := by
-  have h : ∀ x : R, Q m x = ∑ r ∈ m.divisors, ((moebius (m / r) : ℤ) : R) * x ^ r := by
-    intro x
-    rw [Q, ← Nat.sum_div_divisors m (fun r => ((moebius (m / r) : ℤ) : R) * x ^ r)]
-    refine Finset.sum_congr rfl fun r hr => ?_
-    rw [Nat.div_div_self (Nat.dvd_of_mem_divisors hr) (Nat.mem_divisors.1 hr).2]
-  rw [P_eq_neg_sum hm, h, h, ← Finset.sum_add_distrib]
+  rw [P_eq_neg_sum hm, Q_eq_sum_moebius_div, Q_eq_sum_moebius_div, ← Finset.sum_add_distrib]
   simp only [tau_add_mul, mul_add]
 
 /-- `P_p = τ_1 - τ_p` for a prime `p`. -/
@@ -72,6 +67,20 @@ theorem P_prime {p : ℕ} (hp : p.Prime) (t d : R) : P p t d = t - tau p t d := 
     moebius_apply_prime hp, moebius_apply_one, tau]
   push_cast
   ring
+
+/-- `P_2(t, d) = 2d - t(t - 1)`. -/
+theorem P_two (t d : R) : P 2 t d = 2 * d - t * (t - 1) := by
+  rw [P_prime Nat.prime_two]
+  simp only [tau]
+  ring
+
+/-- `τ_r` is homogeneous: `t` has weight `1` and `d` weight `2`. -/
+theorem tau_homogeneous (r : ℕ) (c t d : R) :
+    tau r (c * t) (c ^ 2 * d) = c ^ r * tau r t d := by
+  induction r using Nat.twoStepInduction with
+  | zero => simp [tau]
+  | one => simp [tau]
+  | more r ih₀ ih₁ => rw [tau, tau, ih₀, ih₁]; ring
 
 /-- `τ_r(-t, d) = (-1)^r τ_r(t, d)`. -/
 theorem tau_neg (r : ℕ) (t d : R) : tau r (-t) d = (-1) ^ r * tau r t d := by
@@ -91,19 +100,21 @@ theorem dvd_tau_of_odd {r : ℕ} (hr : Odd r) (t d : R) : t ∣ tau r t d := by
 
 end Algebra
 
-/-- The roots `a`, `b` of `z² - t z + d` over `ℂ`. -/
-private theorem exists_complex_roots (t d : ℤ) :
-    ∃ a b : ℂ, (t : ℂ) = a + b ∧ (d : ℂ) = a * b := by
-  obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq ((t : ℂ) ^ 2 - 4 * d) two_pos
-  refine ⟨(t + s) / 2, (t - s) / 2, by ring, ?_⟩
-  linear_combination (1 / 4 : ℂ) * hs
+/-- The roots `a`, `b` of `z² - t z + d`, given a square root `s` of the discriminant. -/
+theorem exists_add_mul_eq {K : Type*} [Field K] [NeZero (2 : K)] {t d s : K}
+    (hs : s ^ 2 = t ^ 2 - 4 * d) : ∃ a b : K, t = a + b ∧ d = a * b := by
+  have h2 : (2 : K) ≠ 0 := two_ne_zero
+  refine ⟨(t + s) / 2, (t - s) / 2, by field_simp; ring, ?_⟩
+  field_simp
+  linear_combination hs
 
 /-- `τ_{kr}(t, d) = τ_r(τ_k(t, d), d^k)`. -/
 theorem tau_mul (k r : ℕ) (t d : ℤ) : tau (k * r) t d = tau r (tau k t d) (d ^ k) := by
   apply Int.cast_injective (α := ℂ)
   have h : ∀ (r : ℕ) (t d : ℤ), ((tau r t d : ℤ) : ℂ) = tau r (t : ℂ) (d : ℂ) :=
     fun r t d => map_tau (Int.castRingHom ℂ) r t d
-  obtain ⟨a, b, ht, hd⟩ := exists_complex_roots t d
+  obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq ((t : ℂ) ^ 2 - 4 * d) two_pos
+  obtain ⟨a, b, ht, hd⟩ := exists_add_mul_eq hs
   rw [h, h, h, Int.cast_pow, ht, hd, tau_add_mul, tau_add_mul, mul_pow, tau_add_mul,
     pow_mul, pow_mul]
 
@@ -316,7 +327,8 @@ theorem P_zero_one_eq_zero_iff {m : ℕ} (hm : m ≠ 0) :
   rcases eq_or_ne m 1 with rfl | h1
   · simp [P_one]
   rw [P_eq_neg_sum_indicator hm h1 0 1 _ _ (by decide) tau_zero_one]
-  simp
+  simp only [Int.reduceNeg, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_insert,
+    Finset.mem_singleton, neg_eq_zero, ite_eq_right_iff, ne_eq]
   split_ifs <;> lia
 
 /-- Theorem D(f), first part, with the converse: `P_m(1, 1) = 0` exactly for `m ∉ {2, 3, 6}`. -/
@@ -325,7 +337,8 @@ theorem P_one_one_eq_zero_iff {m : ℕ} (hm : m ≠ 0) :
   rcases eq_or_ne m 1 with rfl | h1
   · simp [P_one]
   rw [P_eq_neg_sum_indicator hm h1 1 1 _ _ (by decide) tau_one_one]
-  simp [h1]
+  simp only [Int.reduceNeg, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_insert, h1,
+    Finset.mem_singleton, false_or, ↓reduceIte, neg_eq_zero, ite_eq_right_iff, ne_eq]
   split_ifs <;> lia
 
 /-- Theorem D(f), second part, with the converse: `P_m(-1, 1) = 0` exactly for `m ∉ {1, 3}`. -/
@@ -390,14 +403,6 @@ theorem V_not_subset_Z_eighteen : ¬ V ⊆ Z 18 := by
   have h1 : P 18 (3 : ℤ) 3 = 39312 := by decide +kernel
   rw [h1] at h0
   exact absurd h0 (by norm_num)
-
-/-- `τ_r(t, d)` is homogeneous: `t` has weight `1` and `d` weight `2`. -/
-private theorem tau_homogeneous {R : Type*} [CommRing R] (r : ℕ) (c t d : R) :
-    tau r (c * t) (c ^ 2 * d) = c ^ r * tau r t d := by
-  induction r using Nat.twoStepInduction with
-  | zero => simp [tau]
-  | one => simp [tau]
-  | more r ih₀ ih₁ => rw [tau, tau, ih₀, ih₁]; ring
 
 /-- `τ_r(3, 3) ≠ 0` for `r` even. -/
 private theorem tau_three_three_ne_zero {r : ℕ} (hr : Even r) : tau r (3 : ℤ) 3 ≠ 0 := by

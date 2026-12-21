@@ -177,15 +177,9 @@ private theorem splits_quadratic_iff (t d : ℚ) :
   · intro hle
     set s := Real.sqrt ((t : ℝ) ^ 2 - 4 * d)
     have hs2 : s ^ 2 = (t : ℝ) ^ 2 - 4 * d := Real.sq_sqrt (by linarith)
-    have hfac : p = (Polynomial.X - Polynomial.C (((t : ℝ) + s) / 2)) *
-        (Polynomial.X - Polynomial.C (((t : ℝ) - s) / 2)) := by
-      have h1 : (t : ℝ) = ((t : ℝ) + s) / 2 + ((t : ℝ) - s) / 2 := by ring
-      have h2 : (d : ℝ) = ((t : ℝ) + s) / 2 * (((t : ℝ) - s) / 2) := by
-        linear_combination (1 / 4 : ℝ) * hs2
-      rw [hp]
-      conv_lhs => rw [h2]
-      conv_lhs => arg 1; arg 2; arg 1; rw [h1]
-      rw [map_add, map_mul]
+    obtain ⟨a, b, hab, hab'⟩ := exists_add_mul_eq hs2
+    have hfac : p = (Polynomial.X - Polynomial.C a) * (Polynomial.X - Polynomial.C b) := by
+      rw [hp, hab, hab', map_add, map_mul]
       ring
     rw [hfac]
     exact (Polynomial.Splits.X_sub_C _).mul (Polynomial.Splits.X_sub_C _)

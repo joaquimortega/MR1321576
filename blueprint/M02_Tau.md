@@ -1,5 +1,9 @@
 # M02 `Tau.lean` — `τ_r`, `P_m`, reduction of `P_{p^n}` to `P_p`; Theorem D(a), (f)
 
+> **Quality pass.** `exists_complex_roots` below is now `exists_add_mul_eq` (public, over any field
+> with `2 ≠ 0`, given a square root of the discriminant). `tau_homogeneous` and `P_two` are public in
+> `Tau.lean`; `Q_eq_sum_moebius_div` is public in `QPoly.lean`.
+
 Paper pp. 4796–4804 (Lemma 4.1, Lemma 4.3, Cor. 4.4, Lemma 4.5(c), Theorem D(a), (f)).
 **Depends on** M01. **Provides** all names; used by every later arithmetic module.
 
