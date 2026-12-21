@@ -3,62 +3,35 @@
 verbatim from TransversalPeriods/, with the proof replaced by `by sorry`.
 
 The list MAIN below is the list of main results (README, table "Main results").  The output is
-then turned into the self-contained SMChallenge.lean by scripts/make_challenge.py, which checks
+then turned into the self-contained TPChallenge.lean by scripts/make_challenge.py, which checks
 again that every block occurs verbatim in the project.
 Run from the repository root:  python3 scripts/extract_statements.py
 """
 import pathlib, re, sys
 
 MAIN = [
-    ("Theorem 1.1, Proposition 5.1, Corollary 5.8 in the paper's terms (orthonormal polynomials, obstacle\n    function and droplet defined from Q; hypotheses: (14)-(15), (17) on the bulk); Ginibre instance",
-     ["prop51_droplet", "theorem11_droplet", "theorem11_hausdorff_droplet", "cor58_droplet",
-      "ginibre_kernelEstimates_droplet", "theorem11_droplet_ginibre"]),
-    ("The random normal matrix model (1): its eigenvalues have the law (3); the number variance",
-     ["normalMatrixVolume_eq_restrict_separable", "lintegral_charpoly_roots_matrixModel",
-      "isProbabilityMeasure_matrixModel", "numberVariance_eq_evariance_eigenvalueCount"]),
-    ("The eigenvalues: kernel and the variance formulas (8), (9)",
-     ["isReproducingFamily_corrKernel", "variance_linearStatistic",
-      "numberVariance_eq_kernelVariance"]),
-    ("Weighted perimeter: (24) (De Giorgi, Federer)", ["weightedVariation_indicator_eq_lintegral"]),
-    ("Proposition 5.1 (corrected constant, NOTEBOOK N-01, N-03, N-04)",
-     ["prop51", "prop51_printed_false"]),
-    ("Theorem 1.1 and Corollary 5.8", ["theorem11", "theorem11_hausdorff", "cor58"]),
-    ("The obstacle function Q̌ (p. 11): the greatest admissible subharmonic minorant; it fills Qc",
-     ["isGreatest_obstacle", "isGreatest_obstacle_twoSided", "bulkPotential_obstacle"]),
-    ("The equilibrium measure and the droplet (pp. 3, 11)",
-     ["eq_equilibriumMeasure_of_isMinOn", "eq_equilibriumMeasure_of_isMinOn_compactSupport",
-      "isCompact_droplet", "droplet_ginibreQ"]),
-    ("The orthonormal polynomials exist and are unique; 0 < Z_n < ∞; the main results without p",
-     ["isOrthonormalPolys_orthoPolys", "eq_of_isOrthonormalPolys",
-      "isProbabilityMeasure_eigenvalueLaw_of_growth", "prop51_canonical", "theorem11_canonical",
-      "theorem11_hausdorff_canonical", "cor58_canonical"]),
-    ("The Ginibre ensemble: the hypotheses hold, Theorem 1.1 unconditionally",
-     ["qLap_ginibreQ", "ginibre_isOrthonormalPolys", "ginibre_bulkPotential",
-      "ginibre_kernelEstimates",
-      "theorem11_ginibre", "prop51_printed_false_ginibre", "obstacle_ginibreQ"]),
-    ("Section 4: the closed form of p. 17, Lemma 4.2",
-     ["integral_exp_quadratic_eq_erfc", "integral_exp_quadratic_eq_erfc_printed_false", "lemma42", "lemma42_printed_endpoint_false",
-      "lemma42_printed_false"]),
-    ("Lemmas 1.3, 1.4 as printed are false (N-05, N-07)",
-     ["lemma13_printed_false", "lemma14_printed_false", "lemma14_integral",
-      "lemma14_integral_not_isBigO"]),
-    ("Section 6: (31), Lemma 6.2, f(δ), the constant of Theorem 1.2, Lemma 6.3's integral",
-     ["integral_exp_mul_norm_erfc_sq", "lemma62", "edgeProfile_zero", "tendsto_edgeProfile_atBot",
-      "tendsto_edgeProfile_atTop", "edge_constant", "lemma63_integral"]),
-    ("Theorem 1.2 as printed is false (N-08)", ["theorem12_printed_false"]),
-    ("Theorem 1.2 corrected (arc length) for the dilated Ginibre ensembles Q_R = |z|²/R²",
-     ["theorem12_ginibre", "theorem12_ginibre_uniform", "theorem12_ginibre_uniform_arcLength"]),
-    ("Theorem 1.2 corrected for general Q, conditional on the corrected Lemmas 1.3, 1.4, the near-edge\n    localization and the droplet geometry (hypotheses in Defs.lean)",
-     ["theorem12_corrected", "theorem12_corrected_uniform", "theorem12_corrected_tendstoUniformlyOn",
-      "theorem12_corrected_szego"]),
+    ("Theorem A and the integrality of trace and determinant (Lefschetz-Hopf assumed)",
+     ["theoremA", "trace_det_integers"]),
+    ("Theorem B and Corollary C: real eigenvalues", ["theoremB", "corollaryC"]),
+    ("Theorem D (parts (a)-(f)) and its link with maps; the printed form of (a) is false (N-01)",
+     ["lefschetzPeriod_eq_zero_iff", "theoremD_a", "theoremD_a_printed_false", "theoremD_b",
+      "theoremD_c", "theoremD_d", "theoremD_e", "theoremD_f"]),
+    ("Corollary E", ["corollaryE"]),
+    ("The conjecture of p. 4784 (N-02)", ["conjecture_printed_false", "conjecture_two_pow"]),
+    ("Section 2: the inversion formula, Dold's congruence, the relation (2), the rational form of Z_f,\n    Franks' Proposition 2.1",
+     ["lefschetzNumber_eq_sum", "dold_dvd", "hasProd_zetaSeries", "lefschetzZeta_mul_prod",
+      "hasProd_lefschetzZeta"]),
+    ("Circle maps (p. 4781, corrected, N-04)", ["circle_eq_zero_iff"]),
+    ("Thue's theorem for monic forms (quoted in the paper, proved here)", ["thue"]),
 ]
 
 root = pathlib.Path(__file__).resolve().parent.parent
 files = {p: p.read_text() for p in sorted((root / "TransversalPeriods").rglob("*.lean"))}
-out = ["/-! Main results of the formalization of Marzo–Molag–Ortega-Cerdà, *Universality for",
-       "fluctuations of counting statistics of random normal matrices*, J. London Math. Soc. 2026.  Generated by scripts/extract_statements.py: docstrings and statements are",
-       "verbatim copies of the project's declarations (namespace `TP`), proofs replaced by `sorry`. -/",
-       "", "open Complex", ""]
+out = ["/-! Main results of the formalization of Guillamon-Jarque-Llibre-Ortega-Torregrosa, *Periods for",
+       "transversal maps via Lefschetz numbers for periodic points*, Trans. Amer. Math. Soc. 347 (1995).",
+       "Generated by scripts/extract_statements.py: docstrings and statements are verbatim copies of the",
+       "project's declarations (namespace `TP`), proofs replaced by `sorry`. -/",
+       "", "open Function Manifold PowerSeries", "open scoped PowerSeries.WithPiTopology", ""]
 missing = []
 for title, names in MAIN:
     out += [f"/-! ### {title} -/", ""]
@@ -70,8 +43,19 @@ for title, names in MAIN:
             missing.append(f"{n}: {len(hits)} matches")
             continue
         p, stmt, pos = hits[0]
-        # the file's top-level `variable` lines before the theorem (auto-bound section variables)
-        vs = [l for l in files[p][:pos].splitlines() if l.startswith("variable ")]
+        # the last `variable` command before the theorem, with its continuation lines, unless the
+        # section containing it has been closed; plus `open Polynomial` where the file has it
+        ls = files[p][:pos].splitlines()
+        vs, k = [], len(ls) - 1
+        while k >= 0 and not ls[k].startswith(("variable ", "end ")):
+            k -= 1
+        if k >= 0 and ls[k].startswith("variable "):
+            vs = [ls[k]]
+            while ls[k + 1].startswith("  ") and ls[k + 1].strip():
+                k += 1
+                vs.append(ls[k])
+        if "open Polynomial" in ls:
+            vs = ["open Polynomial", *vs]
         if vs:
             out += ["section", *vs, "", stmt + " := by sorry", "", "end", ""]
         else:
