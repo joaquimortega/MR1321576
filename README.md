@@ -67,6 +67,16 @@ true, but not proved in Lean.
   projective plane needs 2 holes, not 3 (N-05).
 - Gaps in proofs, all repaired: N-06 to N-12, N-25 to N-29, N-33, N-34.
 
+## Status
+
+- No `sorry`, `axiom`, `native_decide`, `set_option` or `nolint`; the 22 main theorems depend only on `propext`,
+  `Classical.choice`, `Quot.sound`.
+- `lake build` gives 0 warnings with the Mathlib standard linter set; `#lint` gives 0 errors in 366 declarations.
+- The main theorems are checked by [comparator](https://github.com/leanprover/comparator) against the
+  self-contained `TPChallenge.lean` (log: `comparator/last_run.log`).
+- Quality pass with the Tau Ceti filters: `blueprint/QUALITY_PASS.md`. As in the companion projects, only
+  `Defs.lean` is a `module`.
+
 ## Building and checking
 
 ```sh

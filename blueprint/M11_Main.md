@@ -39,6 +39,21 @@ theorem trace_det_integers {f : C(M, M)} (hM : HasHomologyOne M) (hf : IsTransve
     ∃ t d : ℤ, LinearMap.trace ℚ (Homology M 1) (homologyMap f 1) = t ∧
       LinearMap.det (homologyMap f 1) = d
 
+/-- `P_m` is the Lefschetz number of period `m`: for `M` with the homology (1),
+`l(f^m) = 0 ↔ (t, d) ∈ Z_m`.  This connects Theorem D with maps. -/
+theorem lefschetzPeriod_eq_zero_iff {M : Type} [TopologicalSpace M] (hM : HasHomologyOne M)
+    (f : C(M, M)) {t d : ℤ} (ht : LinearMap.trace ℚ (Homology M 1) (homologyMap f 1) = t)
+    (hd : LinearMap.det (homologyMap f 1) = d) (m : ℕ) :
+    lefschetzPeriod f m = 0 ↔ (t, d) ∈ Z m
+
+/-- A larger set of periods is forced too. -/
+theorem ForcesPeriod.mono {t d : ℤ} {A B : Set ℕ} (h : ForcesPeriod t d A) (hAB : A ⊆ B) :
+    ForcesPeriod t d B
+
+/-- Theorem A for a manifold with the homology (1): `P_m(t, d) ≠ 0` forces `m` or `m/2`. -/
+theorem forcesPeriod_of_not_mem_Z {t d : ℤ} {m : ℕ} (hm : 0 < m) (h : (t, d) ∉ Z m) :
+    (Odd m → ForcesPeriod t d {m}) ∧ (Even m → ForcesPeriod t d {m / 2, m})
+
 /-- **Theorem B.** Let `M` have the rational homology (1) and let `t`, `d` be the trace and the
 determinant of `f_{*1}`, whose eigenvalues are assumed real.  (Neither the manifold structure nor
 transversality is needed.  The finiteness of `H_1` follows from `hM.one`; it is an instance argument
@@ -63,13 +78,6 @@ theorem corollaryC {t d : ℤ} (hreal : 4 * d ≤ t ^ 2) :
     (t ≠ 1 → ForcesPeriod t d {1}) ∧
     ((t, d) ∉ ({(1, 0), (-1, 0), (2, 1), (-2, 1), (0, 0), (0, -1)} : Set (ℤ × ℤ)) →
       ∀ q, Odd q → ∀ k : ℕ, ForcesPeriod t d {2 ^ k * q, 2 ^ (k + 1) * q})
-
-/-- `P_m` is the Lefschetz number of period `m`: for `M` with the homology (1),
-`l(f^m) = 0 ↔ (t, d) ∈ Z_m`.  This connects Theorem D with maps. -/
-theorem lefschetzPeriod_eq_zero_iff {M : Type} [TopologicalSpace M] (hM : HasHomologyOne M)
-    (f : C(M, M)) {t d : ℤ} (ht : LinearMap.trace ℚ (Homology M 1) (homologyMap f 1) = t)
-    (hd : LinearMap.det (homologyMap f 1) = d) (m : ℕ) :
-    lefschetzPeriod f m = 0 ↔ (t, d) ∈ Z m
 
 /-- **Theorem D(a)**, corrected: the third part needs `m` odd. -/
 theorem theoremD_a : (∀ m, 1 < m → Odd m → T ⊆ Z m) ∧ Z 1 = {x | x.1 = 1} ∧

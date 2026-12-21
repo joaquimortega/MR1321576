@@ -108,11 +108,22 @@ theorem P_add_mul {m : ℕ} (hm : m ≠ 1) (a b : R) : P m (a + b) (a * b) = -(Q
 /-- `P_p = τ_1 - τ_p` for a prime `p`. -/
 theorem P_prime {p : ℕ} (hp : p.Prime) (t d : R) : P p t d = t - tau p t d
 
+/-- `P_2(t, d) = 2d - t(t - 1)`. -/
+theorem P_two (t d : R) : P 2 t d = 2 * d - t * (t - 1)
+
+/-- `τ_r` is homogeneous: `t` has weight `1` and `d` weight `2`. -/
+theorem tau_homogeneous (r : ℕ) (c t d : R) :
+    tau r (c * t) (c ^ 2 * d) = c ^ r * tau r t d
+
 /-- `τ_r(-t, d) = (-1)^r τ_r(t, d)`. -/
 theorem tau_neg (r : ℕ) (t d : R) : tau r (-t) d = (-1) ^ r * tau r t d
 
 /-- `t ∣ τ_r(t, d)` for `r` odd (proof of Lemma 4.1(b)). -/
 theorem dvd_tau_of_odd {r : ℕ} (hr : Odd r) (t d : R) : t ∣ tau r t d
+
+/-- The roots `a`, `b` of `z² - t z + d`, given a square root `s` of the discriminant. -/
+theorem exists_add_mul_eq {K : Type*} [Field K] [NeZero (2 : K)] {t d s : K}
+    (hs : s ^ 2 = t ^ 2 - 4 * d) : ∃ a b : K, t = a + b ∧ d = a * b
 
 /-- `τ_{kr}(t, d) = τ_r(τ_k(t, d), d^k)`. -/
 theorem tau_mul (k r : ℕ) (t d : ℤ) : tau (k * r) t d = tau r (tau k t d) (d ^ k)

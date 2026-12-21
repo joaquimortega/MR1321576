@@ -79,7 +79,15 @@ classification:
 
 status:
   scope: >-
-    STATUS_PLACEHOLDER
+    Theorems A, B, D, Corollaries C, E and the results of Sections 2–4 they rest on. No sorry, no axiom, no
+    native_decide. Theorems B and D, the relation (2), the rational form of the zeta function, Thue's
+    theorem and the refutations of the printed statements have no literature hypothesis. Theorem A,
+    Corollaries C and E, Proposition 2.1, Dold's congruence and the integrality of t, d have the
+    Lefschetz–Hopf formula for the iterates of f as an explicit hypothesis. Not formalized: the
+    Appendix, the list of surfaces on p. 4781, the realization of circle maps with a given set of
+    periods, Lemma 4.6 in full generality, and the existence of a transversal map for every (t,d).
+    About 6,300 lines (13 files, 366 declarations); warning-free build with the Mathlib standard linter
+    set; #lint: 0 errors; 22 main theorems checked by lake comparator.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -245,6 +253,7 @@ automation:
         statement had changed (scripts/check_statements.py). No Lean-specific plugins or retrieval
         tools were used.
       cost:
+        wall_time: "2026-12-21/22, one evening"
         hardware: "API-only models; local workstation (31 GB RAM) for Lean builds"
       prompting_notes: >-
         Instructions of the author: separate the material into modules; for each module a file with a
@@ -257,7 +266,12 @@ automation:
         Rules for the implementation agents: blueprint/GUIDE_impl.md.
   spend_usd: "not tracked (subscription usage)"
   notes: >-
-    NOTES_PLACEHOLDER
+    Phases: definitions, scaffold and blueprint; three independent referee reports (no false Lean
+    statement found; the statements were then frozen under the tag scaffold-reviewed); eight Sonnet
+    agents for the proofs; one agent for the corrected paper; one agent for the Tau Ceti quality pass
+    (blueprint/QUALITY_PASS.md). No implementation agent reported a wrong statement or a wrong step of
+    the blueprint. Afterwards check_statements.py confirmed that no reviewed statement had changed.
+    Only the PDF of the corrected paper is in the repository.
 
 fidelity:
   divergences: >-
@@ -287,7 +301,12 @@ review:
   reviewers:
     - "Independent Claude agents: three adversarial referee reports on blueprint and scaffold (reviews/rv1–rv3)"
   notes: >-
-    REVIEW_PLACEHOLDER
+    Before the implementation three referee agents checked the blueprint and the Lean statements against
+    the printed paper (reviews/), with numerical tests of the arithmetic statements. After it, the axioms
+    of the 22 main results were checked with #print axioms and the statements with comparator
+    (comparator/last_run.log). p. 4798 is missing from the scan used; it was read in the authors' TeX
+    file. A human line-by-line review of the statements in TPChallenge.lean is recommended before the
+    formalization is cited.
 
 alignment:
   namespace: "TP"

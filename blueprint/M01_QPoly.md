@@ -129,6 +129,10 @@ theorem Q_one (x : R) : Q 1 x = x
 theorem map_Q {S : Type*} [CommRing S] (φ : R →+* S) (m : ℕ) (x : R) :
     φ (Q m x) = Q m (φ x)
 
+/-- `Q_m(x) = ∑_{r ∣ m} μ(m/r) x^r`. -/
+theorem Q_eq_sum_moebius_div (m : ℕ) (x : R) :
+    Q m x = ∑ r ∈ m.divisors, ((ArithmeticFunction.moebius (m / r) : ℤ) : R) * x ^ r
+
 /-- Lemma 3.1(a): `Q_m(x) = Q_{p₁⋯p_n}(x^{m/(p₁⋯p_n)})`, `p₁, …, p_n` the prime factors of `m`. -/
 theorem Q_eq_Q_prod_primeFactors {m : ℕ} (hm : m ≠ 0) (x : R) :
     Q m x = Q (∏ p ∈ m.primeFactors, p) (x ^ (m / ∏ p ∈ m.primeFactors, p))

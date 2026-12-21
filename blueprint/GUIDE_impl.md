@@ -4,7 +4,7 @@ You replace `sorry`s by proofs in the files assigned to you, following `blueprin
 
 1. **Work only in your worktree** and on your assigned files. Commit there often (also partial progress, every hour at least), by file name (`git add <file>`, never `-A`),
    message ending with `Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>`. Do not push or merge. Never commit `literature`, `fixed/`.
-   Scratch files: a private subdirectory (named after your task) of `/tmp/claude-1000/s/570013147904/scratchpad/`.
+   Scratch files: a private temporary directory outside the repository.
 2. **Do not change any existing statement** (name, hypotheses, conclusion). `python3 scripts/check_statements.py scaffold-reviewed .` must report no change. You may add helper
    lemmas (in your files; docstring or `private`) and split files. If a statement is false, unprovable, or has a hypothesis the linter calls unused, stop on it and report
    precisely. Never weaken it.

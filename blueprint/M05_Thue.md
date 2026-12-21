@@ -212,6 +212,14 @@ theorem thue_approx {h : ℤ[X]} (hm : h.Monic) (hirr : Irreducible h) (h3 : 3 �
 theorem homEval_mul (h : ℤ[X]) (g x y : ℤ) :
     homEval h (g * x) (g * y) = g ^ h.natDegree * homEval h x y
 
+/-- `H(x, 0) = x^{deg h}` for monic `h`. -/
+theorem homEval_zero_right {h : ℤ[X]} (hm : h.Monic) (x : ℤ) :
+    homEval h x 0 = x ^ h.natDegree
+
+/-- `H(x, y) = y^n h(x / y)` for `y ≠ 0`, `n = deg h`. -/
+theorem cast_homEval {K : Type*} [Field K] (h : ℤ[X]) (x : ℤ) {y : ℤ} (hy : (y : K) ≠ 0) :
+    ((homEval h x y : ℤ) : K) = (y : K) ^ h.natDegree * aeval ((x : K) / y) h
+
 /-- Factorization over `ℂ`: `H(x, y) = ∏ (x - α y)`, `α` running over the roots of `h`. -/
 theorem homEval_eq_prod {h : ℤ[X]} (hm : h.Monic) (x y : ℤ) :
     ((homEval h x y : ℤ) : ℂ) =

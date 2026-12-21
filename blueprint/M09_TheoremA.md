@@ -109,6 +109,11 @@ def perPts (f : M → M) (m : ℕ) : Set M := {x | minimalPeriod f x = m}
 /-- `Per(f)` in terms of `minimalPeriod`. -/
 theorem mem_periods_iff {f : M → M} {m : ℕ} : m ∈ periods f ↔ 0 < m ∧ (perPts f m).Nonempty
 
+/-- The sum over the points of period `p` of a function that is constant along the orbits is
+divisible by `p`. -/
+theorem dvd_finsum_perPts {f : M → M} {p : ℕ} (hp : 0 < p) (hfin : (perPts f p).Finite)
+    {s : M → ℤ} (hs : ∀ x ∈ perPts f p, s (f x) = s x) : (p : ℤ) ∣ ∑ᶠ x ∈ perPts f p, s x
+
 /-- Chain rule for `derivAt`; it holds at every point, fixed or not. -/
 theorem derivAt_comp {g f : M → M} (hg : ContMDiff I I 1 g) (hf : ContMDiff I I 1 f) (x : M) :
     derivAt I (g ∘ f) x = derivAt I g (f x) * derivAt I f x
@@ -117,6 +122,12 @@ theorem derivAt_comp {g f : M → M} (hg : ContMDiff I I 1 g) (hf : ContMDiff I 
 theorem derivAt_iterate_mul {f : M → M} (hf : ContMDiff I I 1 f) {p : ℕ}
     {x : M} (hx : f^[p] x = x) (j : ℕ) :
     derivAt I f^[p * j] x = derivAt I f^[p] x ^ j
+
+/-- At a point of period `p`, the derivatives of `f^p` at `x` and at `f x` are the two products
+`B C` and `C B` of the same pair of linear maps. -/
+theorem exists_derivAt_iterate_comm {f : M → M} (hf : ContMDiff I I 1 f) {p : ℕ} {x : M}
+    (hx : f^[p] x = x) :
+    ∃ B C : E →ₗ[ℝ] E, derivAt I f^[p] x = B * C ∧ derivAt I f^[p] (f x) = C * B
 
 /-- `det (1 - d(f^p))` is constant along a periodic orbit. -/
 theorem detOneSub_apply [FiniteDimensional ℝ E] {f : M → M}
@@ -142,11 +153,6 @@ theorem lefschetzPeriod_eq_sum [FiniteDimensional ℝ E] [CompactSpace M]
       ((∑ᶠ x ∈ perPts f m, (SignType.sign (detOneSub I f^[m] x) : ℤ) +
         if Even m then ∑ᶠ x ∈ perPts f (m / 2), ((SignType.sign (detOneSub I f^[m] x) : ℤ) -
           (SignType.sign (detOneSub I f^[m / 2] x) : ℤ)) else 0 : ℤ) : ℚ)
-
-/-- The sum over the points of period `p` of a function that is constant along the orbits is
-divisible by `p`. -/
-theorem dvd_finsum_perPts {f : M → M} {p : ℕ} (hp : 0 < p) (hfin : (perPts f p).Finite)
-    {s : M → ℤ} (hs : ∀ x ∈ perPts f p, s (f x) = s x) : (p : ℤ) ∣ ∑ᶠ x ∈ perPts f p, s x
 
 /-- **Theorem A**, both parts. -/
 theorem mem_periods_of_lefschetzPeriod_ne_zero [FiniteDimensional ℝ E]

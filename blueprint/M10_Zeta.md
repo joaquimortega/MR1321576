@@ -51,6 +51,9 @@ coefficient of `S_L` is `0`, `PowerSeries.HasSubst S_L` holds (`HasSubst.of_cons
 ### `Zeta.lean`
 
 ```lean
+/-- The constant term of `zetaSeries L` is `1`. -/
+theorem constantCoeff_zetaSeries (L : ℕ → ℚ) : constantCoeff (zetaSeries L) = 1
+
 /-- `zetaSeries` turns sums into products. -/
 theorem zetaSeries_add (L L' : ℕ → ℚ) :
     zetaSeries (fun m => L m + L' m) = zetaSeries L * zetaSeries L'
