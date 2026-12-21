@@ -18,7 +18,9 @@
   `τ_p(t,1) = a^p + b^p = (a+b)^p = t^p` (`add_pow_char`), so `t G_k(t²) = t^p = t · (t²)^k`, so `G_k(z) = z^k` for
   every `z ≠ 0` in the infinite field `F` (`z = t²`), so `G_k = X^k` in `F[X]`
   (`Polynomial.eq_of_infinite_eval_eq`), hence in `ZMod p`.
-  Alternative: the explicit formula `coeff`.
+  The identity `τ_p(t,1) = t G_k(t²)` is needed for `t ∈ F`, not only for integers: lemma `tau_odd_one`, valid over every commutative ring; proof (checked by the referee): pattern
+  matching on `k` (`0`: `simp [tau, G]`; `1`: `simp [tau, G, map_ofNat]; ring`; `k+2`: `tau (2(k+2)+1) t 1 = (t^2-2) * tau (2(k+1)+1) t 1 - tau (2k+1) t 1` by
+  `show tau (2*k+3+2) t (1:R) = (t^2-2) * tau (2*k+1+2) t 1 - _; simp only [tau]; ring`, then `rw` the two previous cases, `simp [G, map_ofNat]; ring`).
   (ii) `p² ∤ coeff (G k) 0`: `G_k(0) = (-1)^k (2k+1)`: induction from `g_{k+2} = -2 g_{k+1} - g_k`.
 * `eq_zero_of_homEval_eq_zero`: if `y ≠ 0`: `h(x/y) = 0` with `x/y ∈ ℚ` (`homEval = y^n h(x/y)`), so `h`
   irreducible over `ℚ` (Gauss) has degree 1: contradiction. If `y = 0`: `x^n = 0` (monic).
@@ -42,8 +44,8 @@
   `Set.Finite.subset` of `Set.Finite.biUnion`).
 * `finite_sq_sub_one_eq_three_cube`: `(t-1)(t+1) = 3D³`.
   * `t` even: `t-1`, `t+1` coprime (odd, difference 2). One is divisible by 3. `3 ∣ t-1`: `((t-1)/3)(t+1) = D³`,
-    coprime, so both are cubes (`Int.eq_pow_of_mul_eq_pow…`, `exists_associated_pow_of_mul_eq_pow'`, `Int.isUnit`:
-    `±1` are cubes): `t+1 = a³`, `t-1 = 3b³`: `a³ - 3b³ = 2`. `3 ∣ t+1`: `a³ - 3b³ = -2`.
+    coprime, so both are cubes (`Int.eq_pow_of_mul_eq_pow…`, or best `Int.eq_pow_of_mul_eq_pow_odd`, which gives both cubes at once, units
+    included): `t+1 = a³`, `t-1 = 3b³`: `a³ - 3b³ = 2`. `3 ∣ t+1`: `a³ - 3b³ = -2`.
   * `t` odd: `t - 1 = 2u`, `4u(u+1) = 3D³`, `D = 2E`, `u(u+1) = 6E³`, `u`, `u+1` coprime. The factors `2` and `3` each divide
     exactly one of them: `{u, u+1} = {a³, 6b³}`: `a³ - 6b³ = ±1`; or `{2a³, 3b³}`: `2a³ - 3b³ = ±1`, so
     `(2a)³ - 12 b³ = ±4`.
@@ -84,6 +86,10 @@ theorem monic_G (k : ℕ) : (G k).Monic ∧ (G k).natDegree = k
 /-- `τ_{2k+1}(t, d) = t · H_k(t², d)`, `H_k` the homogenization of `G_k`. -/
 theorem tau_two_mul_add_one (k : ℕ) (t d : ℤ) :
     tau (2 * k + 1) t d = t * homEval (G k) (t ^ 2) d
+
+/-- `τ_{2k+1}(t, 1) = t G_k(t²)` over any commutative ring. -/
+theorem tau_odd_one {R : Type*} [CommRing R] (t : R) (k : ℕ) :
+    tau (2 * k + 1) t 1 = t * aeval (t ^ 2) (G k)
 
 /-- For `p = 2k + 1` prime, `G_k` is irreducible (Eisenstein at `p`). -/
 theorem irreducible_G {k : ℕ} (hp : (2 * k + 1).Prime) : Irreducible (G k)

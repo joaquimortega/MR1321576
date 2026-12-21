@@ -50,13 +50,19 @@ theorem pow_dvd_leadingCoeff_wronskian {A B : ℤ[X]} {p₁ q₁ p₂ q₂ : ℤ
     q₁ ^ J ∣ (wronskian A B).leadingCoeff := by sorry
 
 /-- Upper bound for the divided derivatives of `A - r B` at `x₁` close to `α`, `r` close to `α`. -/
-theorem norm_eval_hasseDeriv_le {α : ℂ} {N k : ℕ} {K : ℝ} (hK : 1 ≤ K) {A B : ℤ[X]}
+theorem norm_eval_hasseDeriv_le {α : ℂ} {N k : ℕ} {K : ℝ} {A B : ℤ[X]}
     (hA : A.natDegree < N) (hB : B.natDegree < N) (hcA : ∀ i, |(A.coeff i : ℝ)| ≤ K)
     (hcB : ∀ i, |(B.coeff i : ℝ)| ≤ K)
     (hdvd : (X - C α) ^ k ∣ A.map (Int.castRingHom ℂ) - C α * B.map (Int.castRingHom ℂ))
     (j : ℕ) {x r : ℂ} (hx : ‖x - α‖ ≤ 1) :
     ‖(hasseDeriv j (A.map (Int.castRingHom ℂ) - C r * B.map (Int.castRingHom ℂ))).eval x‖ ≤
       K * (8 * (‖α‖ + 2)) ^ (N + 1) * (‖x - α‖ ^ (k - j) + ‖r - α‖) := by sorry
+
+/-- The numerical contradiction at the end of the proof of Thue's theorem. -/
+theorem numeric_contradiction {n l j : ℕ} (hn : 3 ≤ n) (hl : 20 ≤ l) (hj : 20 * j ≤ l)
+    {c₂ C q₁ q₂ : ℝ} (hc : 1 ≤ c₂) (hC : 1 ≤ C) (hq : (2 * c₂ * C ^ 5) ^ 2 ≤ q₁) (hq₂ : 0 < q₂)
+    (h1 : q₁ ^ (8 * n * l) ≤ q₂ ^ 5) (h2 : q₂ ^ 5 < q₁ ^ (8 * n * (l + 1))) :
+    c₂ ^ l * ((C / q₁ ^ n) ^ (5 * l - j) + C / q₂ ^ n) * (q₁ ^ (3 * n * l) * q₂) < 1 := by sorry
 
 /-- **Thue's theorem**: rational approximations of an algebraic integer of degree `n ≥ 3`. -/
 theorem thue_approx {h : ℤ[X]} (hm : h.Monic) (hirr : Irreducible h) (h3 : 3 ≤ h.natDegree)

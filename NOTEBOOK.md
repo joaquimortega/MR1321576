@@ -42,12 +42,18 @@ surfaces). Not formalized.
 **N-09 (P, p. 4799, Corollary 4.4).** The proof uses Theorem B for `T² - 4D > 0` and omits `T² = 4D`; for odd `m` the zero set in Theorem B is infinite (`t = 0`), so "a finite number of elements" needs the extra remark that `D`
 is fixed. Simpler: for fixed `D`, `x = τ_k(T, D)` is a monic polynomial equation in `T` of degree `k`.
 
-**N-10 (P, p. 4800, proof of Lemma 4.5).** `cos α₁ + cos α₂ = ± 2 cos((π+2lπ)/(2p^{n-1}))`: the factor 2 is missing in the display (it is present in the next one). The list of admissible values of `(1+2l)/p^{n-1}` is meant modulo 2. The condition
-`cos(…) ∈ ℚ` requires `s ≠ 0`. For `d < 0` the proof is "the same".
+**N-10 (P, p. 4800, proof of Lemma 4.5).** (i) `cos α₁ + cos α₂ = ± 2 cos((π+2lπ)/(2p^{n-1}))`: the factor 2 is missing in the display (it is present in the next one). (ii) The list of admissible values of `(1+2l)/p^{n-1}` is meant
+modulo 2, and `cos(…) ∈ ℚ` requires `s ≠ 0`. (iii) "For `d < 0`, one gets the same condition" is wrong: that condition would admit `(±3q, -3q²)` for `p = 3`, but `τ_3(3,-3) = 54 ≠ 0`. For `d < 0` the angles are `2kπ/N` and
+`(π+2kπ+2lπ)/N`, `N = p^{n-1}` odd, and reality forces `t = 0`; or: the eigenvalues are real and Theorem B applies. The conclusion of the lemma is right. See N-20 for a proof without angles.
 
 **N-11 (P, p. 4793, 4794, case `2 ∣ m`, `4 ∤ m`).** For `λ₁ < -1.6` the inequality `Q_m(λ₁) > 2^n` needs Lemma 3.5(b); in `R_2`, Prop. 3.4(c) is needed besides (a).
 
-**N-12 (P, p. 4803, proof of D(e)).** "It is sure that `d > 1`": the points with `d ≤ 1` are excluded by Theorem B when `d ≤ 0`, or `d = 1` and `|t| ≥ 2`, and for `d = 1`, `|t| = 1` they are in the list. "The complex modulus of `d₀^{1/p^{n-1}}` is in `(1,2)`" then excludes integer `D`.
+**N-12 (C, p. 4803, proof of D(e)).** "It is sure that `d > 1`": the points with `d ≤ 1` are excluded by Theorem B when `d ≤ 0`, or `d = 1` and `|t| ≥ 2`, and for `d = 1`, `|t| = 1` they are in the list. "The complex modulus of `d₀^{1/p^{n-1}}` is in `(1,2)`" then excludes integer `D`.
+
+**N-25 (P, pp. 4797–4798, proof of Prop. 4.2(c)).** The finiteness of the solutions of `H(t,d) = 2^{p-1}` is quoted from [Mo, p. 278] "if `p ≥ 5`". For `p = 5` the form has degree `(p-1)/2 = 2` in `(t², d)` and Thue's
+theorem does not apply: `x² - 5xy + 5y² = 1` has infinitely many solutions (`(1,1), (4,1), (4,3), (11,3), …`). For `p = 5` finiteness follows only from the explicit solution (Cohn), given afterwards. For `p ≥ 7` the argument is right.
+
+**N-26 (P, p. 4798, same proof; TeX only).** `h(z)` is written as a monic polynomial. Its leading coefficient is `∑_s C(p, 2s) = 2^{p-1}`: all the terms `k = s` contribute, not only `s = 0`. Eisenstein's criterion still applies, as `p ∤ 2^{p-1}`.
 
 ## Typos
 
@@ -79,4 +85,4 @@ p. 4788: "As the next theorem states": lemma; "with with". p. 4780: "tranversal"
 
 **N-23 (S, Theorem B(d)).** `2d = t(t-1)` and `4d ≤ t²` give `0 ≤ t ≤ 2`.
 
-**N-24 (S, Prop. 4.2(c), `Z_p`).** Lemma 4.6 is used only for `t(t-1) = 2D^s` (elementary for `4 ∣ s`) and `t² - 1 = 3D^s`, `3 ∣ s`, which reduces to the cubic forms `a³ - 3b³`, `a³ - 6b³`, `a³ - 12b³`.
+**N-24 (S, p. 4801, Lemma 4.6 and Prop. 4.7).** Lemma 4.6 is used only for `t(t-1) = 2D^s` (elementary for `4 ∣ s`) and `t² - 1 = 3D^s`, `3 ∣ s`, which reduces to the cubic forms `a³ - 3b³`, `a³ - 6b³`, `a³ - 12b³`.

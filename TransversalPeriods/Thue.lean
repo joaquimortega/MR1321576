@@ -30,8 +30,8 @@ theorem finite_homEval_left {h : ℤ[X]} (hm : h.Monic) (h0 : h.natDegree ≠ 0)
     {x : ℤ | homEval h x y = m}.Finite := by sorry
 
 /-- Every solution of `H(x, y) = m`, `y ≠ 0`, is a good approximation of some root of `h`. -/
-theorem exists_root_near {h : ℤ[X]} (hm : h.Monic) (hirr : Irreducible h) (h0 : 2 ≤ h.natDegree)
-    (m : ℤ) : ∃ C : ℝ, ∀ x y : ℤ, y ≠ 0 → homEval h x y = m →
+theorem exists_root_near {h : ℤ[X]} (hm : h.Monic) (hirr : Irreducible h) (m : ℤ) :
+    ∃ C : ℝ, ∀ x y : ℤ, y ≠ 0 → homEval h x y = m →
       ∃ α ∈ (h.map (Int.castRingHom ℂ)).roots,
         ‖(x : ℂ) - α * y‖ ≤ C / |(y : ℝ)| ^ (h.natDegree - 1) := by sorry
 

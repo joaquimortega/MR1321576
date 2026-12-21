@@ -84,9 +84,23 @@ occur (`|p - αq| ≤ C`), so `q` is unbounded on `S`. Let `c` be the constant o
    `q₁ ≥ D^{40}` is far more than enough.
    (2) `c₂^l C q₁^{3nl} q₂^{1-n}`: `q₂^{5(n-1)} ≥ q₁^{8nl(n-1)} ≥ q₁^{16nl}`, so `q₂^{1-n} ≤ q₁^{-3.2nl}` and the term
    is `≤ c₂^l C q₁^{-0.2nl} ≤ (c₂ C q₁^{-0.6})^l < 1/2`.
-   Suggestion for Lean: work with real powers: `s := Real.logb q₁ q₂`, `q₂ = q₁^s`, `1.6nl ≤ s < 1.6n(l+1)`,
-   `Real.rpow_le_rpow_of_exponent_le`; and `D ≤ q₁^{1/40}`.
- Split this into lemmas: `exists_good_pair`, `lower_bound`, `upper_bound`, `numeric_contradiction`.
+   In Lean avoid real powers: take fifth powers (lemma `numeric_contradiction`). With `20j ≤ l`, `20 ≤ l`, `3 ≤ n`:
+   `T₁⁵ < (c₂C⁵)^{5l} q₁^{8n(l+1)+15nl-5n(5l-j)}` and `8n(l+1) + 15nl + 4l ≤ 5n(5l-j)` (`zify`, `nlinarith`), so `T₁⁵ ≤ (c₂C⁵)^{5l}/q₁^{4l}`;
+   `T₂⁵ ≤ (c₂C)^{5l}/q₁^{3l}`, as `8nl(n-1) - 15nl ≥ nl ≥ 3l`. Both are `≤ 2^{-5l}` once `q₁ ≥ (2c₂C⁵)²`, so `T₁, T₂ ≤ 2^{-l} < 1/2`.
+ Split this into lemmas, all in `ThueApprox.lean`: `exists_good_pair` (an infinite `S` contains elements with `q` larger than any bound),
+ `exists_l` (given `2 ≤ q₁`, `q₁^{32n} ≤ q₂`: there is `l ≥ 20` with `q₁^{8nl} ≤ q₂⁵ < q₁^{8n(l+1)}`),
+ `exists_nonvanishing` (the `j ≤ l/20` above), `lower_bound` (`F ∈ ℤ[X]`, `deg F ≤ N`, `F(p/q) ≠ 0` ⟹ `1 ≤ |F(p/q)| q^N`), `upper_bound` (from
+ `norm_eval_hasseDeriv_le`), `numeric_contradiction` (in the scaffold).
+
+**Remarks on Mathlib** (from the review rv2).
+ * The sup norm of a matrix is not a global instance: `attribute [local instance] Matrix.seminormedAddCommGroup` (or `Matrix.linftyOpNorm…` is *not* what Siegel's lemma uses; look
+   at the file). Entries: `Matrix.norm_le_iff`. The exponent in Siegel's lemma is a real number `5nl/(6nl-5nl)`: show it equals `((5:ℕ):ℝ)`, then `Real.rpow_natCast`.
+ * `α^e = ∑ r_{e,v} α^v`: `Polynomial.aeval_modByMonic_eq_self_of_root`.
+ * `Polynomial.IsPrimitive.pow` does not exist: induction with `isPrimitive_one`, `IsPrimitive.mul`.
+ * `hasseDeriv` commutes with `map`: `Polynomial.hasseDeriv_map`.
+ * Splitting over `ℂ`: `Polynomial.Splits.eq_prod_roots_of_monic` with `IsAlgClosed.splits`.
+ * `18n²l² ≤ (36n²)^l`: for `l = 1` directly, for `l ≥ 2` from `(36n²)^l ≥ 36^{l-1}·36 n⁴ …` or simply `l² ≤ 2·36^{l-1}` and `n² ≤ n^{2l}`.
+ * `norm_eval_hasseDeriv_le` has no hypothesis on the sign of `K`: `0 ≤ K` follows from `hcA 0`.
 
 ## `Thue.lean`
 
@@ -150,13 +164,19 @@ theorem pow_dvd_leadingCoeff_wronskian {A B : ℤ[X]} {p₁ q₁ p₂ q₂ : ℤ
     q₁ ^ J ∣ (wronskian A B).leadingCoeff
 
 /-- Upper bound for the divided derivatives of `A - r B` at `x₁` close to `α`, `r` close to `α`. -/
-theorem norm_eval_hasseDeriv_le {α : ℂ} {N k : ℕ} {K : ℝ} (hK : 1 ≤ K) {A B : ℤ[X]}
+theorem norm_eval_hasseDeriv_le {α : ℂ} {N k : ℕ} {K : ℝ} {A B : ℤ[X]}
     (hA : A.natDegree < N) (hB : B.natDegree < N) (hcA : ∀ i, |(A.coeff i : ℝ)| ≤ K)
     (hcB : ∀ i, |(B.coeff i : ℝ)| ≤ K)
     (hdvd : (X - C α) ^ k ∣ A.map (Int.castRingHom ℂ) - C α * B.map (Int.castRingHom ℂ))
     (j : ℕ) {x r : ℂ} (hx : ‖x - α‖ ≤ 1) :
     ‖(hasseDeriv j (A.map (Int.castRingHom ℂ) - C r * B.map (Int.castRingHom ℂ))).eval x‖ ≤
       K * (8 * (‖α‖ + 2)) ^ (N + 1) * (‖x - α‖ ^ (k - j) + ‖r - α‖)
+
+/-- The numerical contradiction at the end of the proof of Thue's theorem. -/
+theorem numeric_contradiction {n l j : ℕ} (hn : 3 ≤ n) (hl : 20 ≤ l) (hj : 20 * j ≤ l)
+    {c₂ C q₁ q₂ : ℝ} (hc : 1 ≤ c₂) (hC : 1 ≤ C) (hq : (2 * c₂ * C ^ 5) ^ 2 ≤ q₁) (hq₂ : 0 < q₂)
+    (h1 : q₁ ^ (8 * n * l) ≤ q₂ ^ 5) (h2 : q₂ ^ 5 < q₁ ^ (8 * n * (l + 1))) :
+    c₂ ^ l * ((C / q₁ ^ n) ^ (5 * l - j) + C / q₂ ^ n) * (q₁ ^ (3 * n * l) * q₂) < 1
 
 /-- **Thue's theorem**: rational approximations of an algebraic integer of degree `n ≥ 3`. -/
 theorem thue_approx {h : ℤ[X]} (hm : h.Monic) (hirr : Irreducible h) (h3 : 3 ≤ h.natDegree)
@@ -183,8 +203,8 @@ theorem finite_homEval_left {h : ℤ[X]} (hm : h.Monic) (h0 : h.natDegree ≠ 0)
     {x : ℤ | homEval h x y = m}.Finite
 
 /-- Every solution of `H(x, y) = m`, `y ≠ 0`, is a good approximation of some root of `h`. -/
-theorem exists_root_near {h : ℤ[X]} (hm : h.Monic) (hirr : Irreducible h) (h0 : 2 ≤ h.natDegree)
-    (m : ℤ) : ∃ C : ℝ, ∀ x y : ℤ, y ≠ 0 → homEval h x y = m →
+theorem exists_root_near {h : ℤ[X]} (hm : h.Monic) (hirr : Irreducible h) (m : ℤ) :
+    ∃ C : ℝ, ∀ x y : ℤ, y ≠ 0 → homEval h x y = m →
       ∃ α ∈ (h.map (Int.castRingHom ℂ)).roots,
         ‖(x : ℂ) - α * y‖ ≤ C / |(y : ℝ)| ^ (h.natDegree - 1)
 
