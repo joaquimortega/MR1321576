@@ -4,4 +4,4 @@
 - [x] fix findings, tag `scaffold-reviewed`
 - [x] implementation (Sonnet agents, worktrees ../wt-tp/*)
 - [x] corrected paper `fixed/` (paper.tex, paper_red.tex; only paper.pdf committed)
-- [x] comparator, formalization.yaml, README, quality pass
+- [x] comparator, formalization.yaml, README, quality pass, private GitHub repo

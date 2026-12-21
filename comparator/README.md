@@ -37,3 +37,11 @@ COMPARATOR_BWRAP=$PWD/scripts/bwrap-pkgs lake comparator --config comparator/con
 symlink to a shared prebuilt package directory outside the project, which would dangle inside the
 sandbox; `scripts/bwrap-pkgs` is a wrapper for `bwrap` that adds a read-only bind of the symlink
 target. Without such a symlink, plain `lake comparator --config comparator/config.json` suffices.
+
+**Result (2026-12-22, final tree after the quality pass): all 22 theorems accepted.** `last_run.log` ends with:
+
+```
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+```
