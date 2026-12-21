@@ -1,0 +1,13 @@
+.lake
+*.olean
+*.ilean
+/build
+# Source papers are kept locally only (copyright).
+/literature
+*.pdf
+# Only the PDF of the corrected paper is committed; sources and red-marked version stay local.
+fixed/*
+!fixed/paper.pdf
+scratch/
+__pycache__/
+.claude/

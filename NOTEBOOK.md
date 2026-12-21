@@ -1,0 +1,82 @@
+# Notebook: mistakes, gaps, clarifications and simplifications
+
+Source: A. Guillamon, X. Jarque, J. Llibre, J. Ortega, J. Torregrosa, *Periods for transversal maps via Lefschetz numbers for periodic points*,
+Trans. Amer. Math. Soc. 347 (1995), 4779–4806. Page numbers are those of the journal.
+**Type**: E = error in a statement, P = gap or error in a proof, T = typo, C = clarification, S = simplification.
+
+## Errors in statements
+
+**N-01 (E, p. 4783, Theorem D(a); p. 4799, Lemma 4.5(c)).** "If `m` is a multiple of 9, then `V ⊂ Z_m`" is false for even `m`: `(3,3) ∈ V` but `P_18(3,3) = 39312`. The source of the error is (10)
+on p. 4801: `λ₁^{3j} + λ₂^{3j} = 2(√3q)^{3j} cos(πj/2)` vanishes only for *odd* `j`. Correct: `V ⊂ Z_m` for `m` an **odd** multiple of 9. For even `m` it always fails.
+Theorems B, D(b)–(f) and Corollaries C, E are not affected (they use `V` only for `m = 3^n`). Lean: `V_subset_Z`, `theoremD_a_printed_false`.
+
+**N-02 (E, p. 4784, the conjecture).** The conjectured value of `Z_m` for `m > 6` is false in three ways.
+(i) `(0,1) ∈ Z_m` for every even `m > 4` (eigenvalues `±i`), and `(0,1)` is missing from the list for even `m`.
+(ii) For even `m` with `9 ∣ m` the set `V` must be removed (N-01).
+(iii) `(±1, 2) ∈ Z_9`: `τ_3(1,2) = -5` and `(-5)² - 1 = 3·2³`. So `Z_9 ∖ (T ∪ V)` is larger than conjectured, against the remark that the finite exceptional set is
+"empty". The printed value of `Z_6` omits `(0,1)` and `(-1,1)`; the latter contradicts Theorem D(f) of the paper itself.
+A computation for `m ≤ 30`, `|t| ≤ 30`, `-60 ≤ d ≤ 300` is consistent with the corrected conjecture: for `m > 6`, `m ≠ 9`, `Z_m = {(±1,1), (±1,0), (0,0), (0,±1), (±2,1)}` for `m` even;
+`T ∪ {(±1,1),(±1,0),(±2,1)}`, together with `V` if `9 ∣ m`, for `m` odd. For `m = 2^n` this is proved (`Z_two_pow`). Lean: `conjecture_printed_false`, `conjecture_two_pow`.
+
+**N-03 (E, p. 4796, Lemma 4.1(b)).** "`t ∣ l(f^m)` iff `m` is odd" fails for `m = 1`: `l(f) = 1 - t`. The proof uses (8), which holds only for `m > 1`. Correct: iff `m` is odd and `m > 1`.
+Lean: `X_dvd_P_iff`.
+
+**N-04 (E, p. 4781, the sets `L_D` for circle maps).** With `L(g^m) = 1 - D^m`: for `D = -1`, `l(g²) = L(g²) - L(g) = 0 - 2 ≠ 0`, so `{m : l(g^m) ≠ 0} = {1, 2}`, not `{1}`;
+for `D = -2`, `l(g²) = -3 - 3 = -6 ≠ 0`, so the set is `ℕ`, not `ℕ ∖ {2}`. The printed sets are the minimal sets of periods in degree `D`, which for these two degrees differ from
+`{m : l(g^m) ≠ 0}`. (Theorem A is still optimal: for even `m` it gives only `{m/2, m} ∩ Per ≠ ∅`.) Lean: `circle_eq_zero_iff`.
+
+**N-05 (E, p. 4781, the list of surfaces).** "The real projective plane with 3 holes" has `H_1 ≈ ℚ³` (Euler characteristic `1 - 3 = -2`). It should be **2 holes** (`χ = -1`, as for the other four
+surfaces). Not formalized.
+
+## Gaps and errors in proofs
+
+**N-06 (P, p. 4785, (8) and p. 4803, proof of D(f)).** (8) `l(f^m) = -∑ μ(m/r) τ_r` holds only for `m > 1`; for `m = 1` there is an additional term `1`. So in the proof of D(f) the values "`l(f^m) = 1` if `m = 1`" (case (i)) is wrong: for `(t,d) = (-1,1)`,
+`l(f) = 1 - t = 2`. In case (ii) `m = 1` does not occur, as `9 ∣ m`. The conclusion is not affected.
+
+**N-07 (P, p. 4803–4804, proof of D(f), `(1,1)`).** Left to the reader ("more cases"). The uniform argument: `τ_r(1,1) = 1 - 2[2∣r] - 3[3∣r] + 6[6∣r]`, and `∑_{r∣m} μ(m/r)[e∣r] = [m=e]`. It also gives the converse:
+`(1,1) ∉ Z_m` for `m = 2, 3, 6` and `(-1,1) ∉ Z_m` for `m = 1, 3`.
+
+**N-08 (P, p. 4790, Lemma 3.6(c)).** The reduction to `Q_{p₁⋯p_n}(1.6) ≥ 2^n` fails when `m = 2^k`, `k ≥ 2`: `Q_2(1.6) = 0.96 < 2`. The cases `p₁ > 3` and `p₁ = 3` are treated, `p₁ = 2` is not. Direct proof:
+`Q_{2^k}(1.6) = Q_2(1.6^{2^{k-1}}) ≥ Q_2(2.56) = 3.99 > 2`.
+
+**N-09 (P, p. 4799, Corollary 4.4).** The proof uses Theorem B for `T² - 4D > 0` and omits `T² = 4D`; for odd `m` the zero set in Theorem B is infinite (`t = 0`), so "a finite number of elements" needs the extra remark that `D`
+is fixed. Simpler: for fixed `D`, `x = τ_k(T, D)` is a monic polynomial equation in `T` of degree `k`.
+
+**N-10 (P, p. 4800, proof of Lemma 4.5).** `cos α₁ + cos α₂ = ± 2 cos((π+2lπ)/(2p^{n-1}))`: the factor 2 is missing in the display (it is present in the next one). The list of admissible values of `(1+2l)/p^{n-1}` is meant modulo 2. The condition
+`cos(…) ∈ ℚ` requires `s ≠ 0`. For `d < 0` the proof is "the same".
+
+**N-11 (P, p. 4793, 4794, case `2 ∣ m`, `4 ∤ m`).** For `λ₁ < -1.6` the inequality `Q_m(λ₁) > 2^n` needs Lemma 3.5(b); in `R_2`, Prop. 3.4(c) is needed besides (a).
+
+**N-12 (P, p. 4803, proof of D(e)).** "It is sure that `d > 1`": the points with `d ≤ 1` are excluded by Theorem B when `d ≤ 0`, or `d = 1` and `|t| ≥ 2`, and for `d = 1`, `|t| = 1` they are in the list. "The complex modulus of `d₀^{1/p^{n-1}}` is in `(1,2)`" then excludes integer `D`.
+
+## Typos
+
+**N-13 (T).** p. 4783: "Theorem D will be proved in Section 3": Section 4. p. 4801, Prop. 4.7(b): `(t, t(t²-1)/3)`, `t ≡ 0,1 (mod 3)` should be `(t, (t²-1)/3)`, `t ≡ 1,2 (mod 3)` (compare its proof). p. 4794: "as in the above case for `2∣m`, `4∤m`": the above case is `4 ∣ m`.
+p. 4788: "As the next theorem states": lemma; "with with". p. 4780: "tranversal". p. 4802: "one integer solution, which is `(ū, b₂) = (1,1)`": the unknowns of (13⁻) are `(a₃, v)`.
+
+**N-14 (C).** The offprint in `literature/` lacks p. 4798 (its place is taken by a second copy of p. 4788). That page (end of the proof of Prop. 4.2, Lemma 4.3) was read in the TeX file.
+
+## Clarifications
+
+**N-15 (C, pp. 4782–4783).** "Corresponding to some `2×2` integral matrix": `t, d ∈ ℤ` follows from the Lefschetz–Hopf formula: `τ_1, τ_2, τ_4 ∈ ℤ` imply `t, d ∈ ℤ`. Lean: `trace_det_integers`.
+
+**N-16 (C).** Theorem B needs neither the manifold structure nor transversality: it holds for every continuous self-map of a space with the homology (1).
+
+**N-17 (C, p. 4798, Lemma 4.3(b)).** The roots in the formula for `z` may be chosen independently; then `w` is the product of the two chosen roots, one of the `p^{n-1}`-th roots of `y`.
+
+## Simplifications
+
+**N-18 (S, Prop. 4.8).** `Z_4` has an elementary proof: `P_4(t,d) = P_2(x, d²)`, `x = t² - 2d`, so `x(x-1) = 2d²`, `d = ab` with `a² - 2b² = ±1`, and `t² = x + 2d` factors in each of four cases. Everything reduces to Fermat's
+`x⁴ - y⁴ = z²`. The theorems of Ljunggren (`x² - 2y⁴ = -1`), Cohn and Mordell are not needed.
+
+**N-19 (S, Prop. 4.7(a), Theorem D(b)).** The same method determines `Z_{2^n}` for all `n ≥ 3`: nine points. No finiteness theorem is needed.
+
+**N-20 (S, Lemma 4.5(a), (b)).** The trigonometric argument and Niven's theorem can be replaced by: `τ_p(x,y) = x H(x²,y)` with `H` an irreducible form (Eisenstein, already used in Prop. 4.2(c)), so `τ_p(x,y) = 0` implies `x = 0` for `p > 3`, and `x = 0` or `x² = 3y` for `p = 3`.
+
+**N-21 (S, Theorem A).** Theorem A follows from the Lefschetz–Hopf formula by Möbius inversion, without zeta functions: `l(f^m)` is a sum over the points of period `m` and, for `m` even, `m/2`. This also gives Dold's congruence `m ∣ l(f^m)`.
+
+**N-22 (S, Lemma 3.3).** The polynomial `Q_m(1+X)` has nonnegative coefficients, by a direct induction on the primes.
+
+**N-23 (S, Theorem B(d)).** `2d = t(t-1)` and `4d ≤ t²` give `0 ≤ t ≤ 2`.
+
+**N-24 (S, Prop. 4.2(c), `Z_p`).** Lemma 4.6 is used only for `t(t-1) = 2D^s` (elementary for `4 ∣ s`) and `t² - 1 = 3D^s`, `3 ∣ s`, which reduces to the cubic forms `a³ - 3b³`, `a³ - 6b³`, `a³ - 12b³`.
