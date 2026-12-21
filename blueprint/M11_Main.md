@@ -41,7 +41,8 @@ theorem trace_det_integers {f : C(M, M)} (hM : HasHomologyOne M) (hf : IsTransve
 
 /-- **Theorem B.** Let `M` have the rational homology (1) and let `t`, `d` be the trace and the
 determinant of `f_{*1}`, whose eigenvalues are assumed real.  (Neither the manifold structure nor
-transversality is needed.) -/
+transversality is needed.  The finiteness of `H_1` follows from `hM.one`; it is an instance argument
+only because `RealEigenvalues` uses it.) -/
 theorem theoremB {M : Type} [TopologicalSpace M] [Module.Finite ℚ (Homology M 1)]
     (hM : HasHomologyOne M) (f : C(M, M)) (hreal : RealEigenvalues (homologyMap f 1)) {t d : ℤ}
     (ht : LinearMap.trace ℚ (Homology M 1) (homologyMap f 1) = t)

@@ -115,7 +115,8 @@ structure IsTransversal (f : M → M) : Prop where
 /-- The **Lefschetz–Hopf trace formula** for one map `g`: `L(g) = ∑_{g x = x} sign det (1 - dg(x))`.
 It holds for every `C¹` map `g` of a compact manifold into its interior with
 `det (1 - dg(x)) ≠ 0` at all fixed points.  Mathlib has no fixed point theory; this is the only
-result that the formalization assumes. -/
+result that the formalization assumes.  (That the charts of `M` are `C¹` compatible is needed for
+the truth of the formula, not for the deductions from it; see NOTEBOOK N-30.) -/
 def LefschetzHopf (g : C(M, M)) : Prop :=
   lefschetzNumber g = ∑ᶠ x ∈ fixedPoints g, ((SignType.sign (detOneSub I g x) : ℤ) : ℚ)
 

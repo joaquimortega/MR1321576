@@ -15,7 +15,7 @@ You replace `sorry`s by proofs in the files assigned to you, following `blueprin
 6. **Mathlib first**: `grep -rn` in `.lake/packages/mathlib/Mathlib`, `exact?`, `simp?`. Names in the blueprint may be slightly wrong; check them.
 7. Proofs ≤ 80 lines each (split into named lemmas); files ≤ 1200 lines; lines ≤ 100 characters.
 8. **Build** with `scripts/lbuild TransversalPeriods.File` only (caps memory, limits parallel builds). Never `lake update`, `lake exe cache get`, `lake clean`. For
-   experiments use a small scratch module in your worktree (not committed) or `lake env lean <file>` sparingly. Work on one lemma at a time in a scratch file
+   experiments use a small scratch module in your worktree (not committed) or `lake env lean <file>`, never more than one at a time (memory is shared by several agents). Work on one lemma at a time in a scratch file
    importing the finished part, so that each check takes seconds.
 9. Independent long commands run in parallel in one tool call; keep every measuring script under about a minute.
 

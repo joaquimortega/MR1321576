@@ -14,6 +14,7 @@ coefficient of `S_L` is `0`, `PowerSeries.HasSubst S_L` holds (`HasSubst.of_cons
   `∑_{j≥1} p ε^j X^{pj} = pεX^p (1-εX^p)⁻¹`.
 * `lefschetzNumber_eq_sum`: Möbius inversion: `ArithmeticFunction.sum_eq_iff_sum_smul_moebius_eq` (over additive groups), definition of
   `lefschetzPeriod` as `∑_{r∣m} μ(r) L(m/r)` = sum over the antidiagonal. (`L 0` is not involved.)
+* `constantCoeff_zetaSeries`: the constant term is `1` (needed for `powInt`).
 * `powInt`: for `a` with constant term `≠ 0`: `powInt a (-1) = a⁻¹`, `powInt a 1 = a`, `powInt a (z)` is `z`-th power in the units: prove
   `powInt a (-z) * powInt a z = 1` and `zetaSeries (fun m => z * L m) = powInt (zetaSeries L) z` for `z ∈ ℤ` (`zetaSeries_add`).
 * **Infinite products.** Let `u_i` (`i ∈ ι`) be integer-valued sequences such that for every `m ≥ 1` only finitely many `i` have `u_i(r) ≠ 0` for some
@@ -22,12 +23,12 @@ coefficient of `S_L` is `0`, `PowerSeries.HasSubst S_L` holds (`HasSubst.of_cons
   constant (`tendsto_pi_nhds`-type criterion: `PowerSeries.WithPiTopology.tendsto_iff_coeff_tendsto`). State as lemma `hasProd_zetaSeries_family`.
 * `hasProd_zetaSeries`: factor `m` (`M = m+1`): `(1 - X^M)^{-l_M/M} = zetaSeries(r ↦ (l_M/M) · M [M ∣ r]) = zetaSeries(r ↦ l_M [M∣r])` by
   `zetaSeries_basic` (`ε = 1`), `l_M/M` an exact integer division. Sum over `M`: `∑_{M ∣ r} l_M = L r`.
-* `zetaSeries_trace_mul`: with `R = det(1 - Xφ)` (`charpoly.reverse`, `Matrix.charpolyRev`, `Matrix.reverse_charpoly`). Base change to `ℂ` (or any splitting
-  field): `trace(φ^m) = ∑_i λ_i^m` (`Matrix.trace_pow_eq_sum_roots…`; search `trace_eq_sum_roots_charpoly`, `roots_charpoly_pow`), `R = ∏ (1 - λ_i X)`. But `zetaSeries` is defined over
-  `ℚ`: work instead with the equation of `eq_zetaSeries_of_deriv`: to show `X R' = -(∑_{m≥1} tr(φ^m) X^m) R` over `ℚ`; map to `ℂ⟦X⟧`
-  injectively. In `ℂ⟦X⟧`: `R = ∏_i(1-λ_iX)`, `X R'/R = -∑_i λ_i X/(1-λ_i X) = -∑_i∑_{m≥1} λ_i^m X^m`. Alternatively Jacobi's formula
-  (Mathlib: `Matrix.derivative_det…`, Newton identities `MvPolynomial.psum`).
-  Then `R⁻¹` satisfies the equation of `zetaSeries`.
+* `zetaSeries_trace_mul`. Do **not** use eigenvalues (`trace(φ^m) = ∑ λ_i^m` is not in Mathlib). Let `A` be the matrix of `φ` in a basis, over `S = ℚ⟦X⟧`:
+  `B = 1 - X A`, `R = det B` (`= charpolyRev`, `Matrix.charpolyRev`, `Matrix.reverse_charpoly`, `LinearMap.charpoly_toMatrix`), `N = ∑_k A^k X^k` (matrix of power series with entries `mk fun k => (A^k) i j`), so `B N = 1`
+  (coefficientwise). Claim: `X R' = -(∑_{m≥1} tr(A^m) X^m) R`. Proof: in `S[h]`, `det(1 - (X+h)A) = det B · det(1 - h N A)`; take the derivative at `h = 0`:
+  `R' = -R · tr(N A)` (`Matrix.derivative_det_one_add_X_smul`; the left side is the substitution of `X + h` in the polynomial `charpolyRev`, i.e. Taylor expansion:
+  its derivative at `h = 0` is `R'`). And `X · tr(N A) = ∑_{m ≥ 1} tr(A^m) X^m`. Alternatively Jacobi's formula for the derivative of a determinant, if Mathlib has it.
+  Then `R⁻¹` (constant term `1`) satisfies the equation of `eq_zetaSeries_of_deriv`, so `R⁻¹ = zetaSeries (tr φ^m)`.
 * `lefschetzZeta_mul_prod`: `L(f^m) = ∑_{k<N} (-1)^k tr(f_{*k}^m)` (`finsum` with support in `range N`, `homologyMap_iter`). Split into even and odd `k`;
   `zetaSeries_add`, `zetaSeries_trace_mul`.
 * `sign_det_one_sub`: `det(1 - A) = χ_A(1)` (`LinearMap.eval_charpoly` / `Matrix.eval_charpoly`) and `χ_A = ∏_{a real roots}(X - a) · q`, `q` monic without real roots,
@@ -35,6 +36,8 @@ coefficient of `S_L` is `0`, `PowerSeries.HasSubst S_L` holds (`HasSubst.of_cons
 * `sign_det_one_sub_sq`: `det(1-A²) = det(1-A) det(1+A)`, `det(1+A) = det(1 - (-A))`, `uPlus(-A) = uMinus(A)`: `charpoly(-A)(X) = (-1)^n χ_A(-X)`. Or directly:
   `det(1+A) = (-1)^n χ_A(-1)`, `sign χ_A(-1) = (-1)^{#(a > -1)} · sign q(-1)`, `n = #roots + deg q`, `deg q` even, so sign `= (-1)^{#roots - #(a > -1)} = (-1)^{#(a<-1)}`.
 * `charpoly_derivAt_apply`: `A = CB`, `A' = BC` as in `detOneSub_apply`; `Matrix.charpoly_mul_comm`. `p = 0`: both are the charpoly of `1`.
+* Orbits. Helpers: for `γ ∈ orbits f`, `x ∈ γ`: `γ.ncard = minimalPeriod f x`; `γ = {f^[k] x}` for every `x ∈ γ`; for `m > 0`, `Fix(f^m)` is the disjoint union of the `γ` with
+  `γ.ncard ∣ m`; `{γ | γ.ncard = p}` is finite. So the sum over `Fix(f^m)` of a function constant on orbits is `∑_{γ : ncard γ ∣ m} ncard γ · s(γ)`.
 * `hasProd_lefschetzZeta`. For an orbit `γ` with period `p = ncard γ`, `A_γ = derivAt I f^[p] (x γ)`, let `σ = (-1)^{u₊+u₋}`, `ε = (-1)^{u₋}`. The contribution of `γ` to
   `L(f^m)` (Lefschetz–Hopf) is `0` if `p ∤ m`, and for `m = pj` it is `p · sign det(1 - A_γ^j)`, which is `p(-1)^{u₊} = pσε^j` for `j` odd and `p(-1)^{u₊+u₋} = pσε^j`
   for `j` even (M09 `sign_det_one_sub_pow_of_*`, the two sign lemmas above, `charpoly_derivAt_apply` for the independence of the point). So `L(f^m) = ∑_γ σ_γ [p∣m] p ε^{m/p}`, and
@@ -98,7 +101,9 @@ theorem charpoly_derivAt_apply {f : M → M} (hf : ContMDiff I I 1 f) {p : ℕ} 
     (derivAt I f^[p] (f x)).charpoly = (derivAt I f^[p] x).charpoly
 
 /-- **Proposition 2.1** (Franks): `Z_f(t) = ∏_γ (1 - (-1)^{u₋(γ)} t^{p(γ)})^{(-1)^{u₊(γ)+u₋(γ)+1}}`,
-the product over the periodic orbits `γ`, with `x γ` any choice of a point in each orbit. -/
+the product over the periodic orbits `γ`, with `x γ` any choice of a point in each orbit.
+The convergence is that of the product topology; as the coefficients are integers, every coefficient
+of the partial products is eventually constant. -/
 theorem hasProd_lefschetzZeta [CompactSpace M] [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
     (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) (x : orbits f → M) (hx : ∀ γ, x γ ∈ γ.1) :
     HasProd (fun γ : orbits f =>

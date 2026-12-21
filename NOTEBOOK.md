@@ -57,11 +57,20 @@ theorem does not apply: `x² - 5xy + 5y² = 1` has infinitely many solutions (`(
 
 **N-27 (P, p. 4801, proof of Lemma 4.5).** "`P_{3^n}(3q,3q²) = 0` for all `q ∈ ℤ` and `n ∈ ℕ`" fails for `n = 1`: `P_3(3q,3q²) = 3q`. (10) covers the term `λ₁^{3^{n-1}} + λ₂^{3^{n-1}}` only for `n ≥ 2`, which is the range of Lemma 4.5(a).
 
-**N-28 (P, p. 4802, end of the proof of Prop. 4.8).** System (13⁻) has no solution: `a₃² = 1`, `v = ±1` give `a₃² + 2v ∈ {3, -1}`, not squares. The printed "it implies `(X,Y) = (4,3)`" is impossible in case (ii), where `Y = t²`. The conclusion is the same.
+**N-28 (P, p. 4802, end of the proof of Prop. 4.8).** System (13⁻) has no solution: `a₃² = 1`, `v = ±1` give `a₃² + 2v ∈ {3, -1}`, not squares. The printed "it implies `(X,Y) = (4,3)`" is impossible in case (ii), where `Y = t²`. Systems (12⁺) and (13⁺) have the trivial solutions `(ū,b₂,a₂) = (1,0,1)`, `(a₃,v,b₃) = (1,0,1)`, which correspond to
+`t² = 0, 1`, treated before: "nontrivial" is missing. The conclusion is the same.
+
+**N-29 (P, pp. 4792–4793, proof of Theorem B(c), case `4 ∣ m`).** The proof replaces `(λ₁, λ₂)` by `(|λ₁|, -|λ₂|)` and then lists the *integer* points `(t,d)` of the region `R_1`. But this symmetry does not preserve the integrality of `t`:
+`(t,d) = (3,1)` goes to `t' = √5`. So the integer points of `R_1` do not account for all integer pairs. Repair: list the integer points of the whole region `|λ₁| ≤ 1.6`, `|λ₂| ≤ 1`, exactly as in the case `4 ∤ m`: `(±1,0), (±2,1), (0,0), (0,-1)`.
+Lean: `mem_of_small_roots`. The conclusion is right.
 
 ## Typos
 
-**N-13 (T).** p. 4783: "Theorem D will be proved in Section 3": Section 4. p. 4801, Prop. 4.7(b): `(t, t(t²-1)/3)`, `t ≡ 0,1 (mod 3)` should be `(t, (t²-1)/3)`, `t ≡ 1,2 (mod 3)` (compare its proof). p. 4794: "as in the above case for `2∣m`, `4∤m`": the above case is `4 ∣ m`.
+**N-13 (T).** p. 4783: "Theorem D will be proved in Section 3": Section 4. p. 4801, Prop. 4.7(b): `(t, t(t²-1)/3)`, `t ≡ 0,1 (mod 3)` should be `(t, (t²-1)/3)`, `t ≡ 1,2 (mod 3)` (compare its proof). p. 4788, (6): the argument should be `x^{p₁}`: `P(x) = ∑ A_j(x) Q^{(j)}(x^{p₁})` (harmless at `x = 1`). p. 4793, Figure 3.5: the line `d = -t-1` carries also the spurious label `d = t-1`.
+p. 4780: "`μ(m) = 0` if `k² ∣ m` for some `k ∈ ℕ`": `k > 1`. p. 4782: "eigenvalues of `f`": of `f_{*1}`. p. 4791: "if and only `t = 0`": "if" is missing.
+Language: p. 4781 "have also the homology", "many other"; p. 4783 "Let also be"; p. 4788 "states,the"; p. 4798 (TeX) "difficult too much"; p. 4800 "coordinates be integer"; p. 4801 "statement (a) and (b) are"; p. 4806 "LLibre"; references: "of a cycles", "Metematikerkongressen", "Kochi.".
+p. 4794: a comma is missing in "as in the above case for `2∣m`, `4∤m` and `m ≠ 2` we obtain".
+p. 4799, after Cor. 4.4: no `Z_p`, `p` prime, contains `V`, which appears first in `Z_9`. p. 4804, Appendix: "`X` can be retracted to `Y`": `X ⊂ Y`, and `Y` retracts to `X`.
 p. 4788: "As the next theorem states": lemma; "with with". p. 4780: "tranversal". p. 4802: "one integer solution, which is `(ū, b₂) = (1,1)`": the unknowns of (13⁻) are `(a₃, v)`.
 p. 4801: "`l(f^{3^n}) = (λ₁^{3^n}+λ₂^{3^n}) - (λ₁^{3^{n-1}}+λ₂^{3^{n-1}})`" has the wrong sign. p. 4804, case (iii): "`m = 3` and `l(f^m) = 3`": the value is `-3`. p. 4804: for `(1,1)` the values of `τ_r` depend on `r` modulo 6, not 3.
 
@@ -71,7 +80,7 @@ p. 4801: "`l(f^{3^n}) = (λ₁^{3^n}+λ₂^{3^n}) - (λ₁^{3^{n-1}}+λ₂^{3^{n
 
 **N-15 (C, pp. 4782–4783).** "Corresponding to some `2×2` integral matrix": `t, d ∈ ℤ` follows from the Lefschetz–Hopf formula: `τ_1, τ_2, τ_4 ∈ ℤ` imply `t, d ∈ ℤ`. Lean: `trace_det_integers`.
 
-**N-16 (C).** Theorem B needs neither the manifold structure nor transversality: it holds for every continuous self-map of a space with the homology (1).
+**N-16 (C).** Theorem B needs neither the manifold structure nor transversality: it holds for every continuous self-map, of a space with the homology (1), for which `f_{*1}` has integral trace and determinant.
 
 **N-17 (C, p. 4798, Lemma 4.3(b)).** The roots in the formula for `z` may be chosen independently; then `w` is the product of the two chosen roots, one of the `p^{n-1}`-th roots of `y`.
 
@@ -91,3 +100,15 @@ p. 4801: "`l(f^{3^n}) = (λ₁^{3^n}+λ₂^{3^n}) - (λ₁^{3^{n-1}}+λ₂^{3^{n
 **N-23 (S, Theorem B(d)).** `2d = t(t-1)` and `4d ≤ t²` give `0 ≤ t ≤ 2`.
 
 **N-24 (S, p. 4801, Lemma 4.6 and Prop. 4.7).** Lemma 4.6 is used only for `t(t-1) = 2D^s` (elementary for `4 ∣ s`) and `t² - 1 = 3D^s`, `3 ∣ s`, which reduces to the cubic forms `a³ - 3b³`, `a³ - 6b³`, `a³ - 12b³`.
+
+## What the formalization assumes or leaves out
+
+**N-30 (assumption).** The Lefschetz–Hopf formula `L(g) = ∑_{g x = x} sign det(1 - dg(x))` is a hypothesis (`LefschetzHopf`), for the iterates `g = f^m`, `m ≥ 1`. It is used in Theorem A, Corollaries C and E, Prop. 2.1, Dold's congruence and
+`trace_det_integers`; not in Theorems B and D, the product formula (2), or the rational expression of `Z_f`. It is true for every `C¹` map of a compact `C¹` manifold into its interior with nondegenerate fixed points, for every model with corners.
+It is an equality for one map, and the deductions from it do not use that the charts are `C¹` compatible (`IsManifold I 1 M`), so this is not assumed in Theorem A; it is part of the definition of `ForcesPeriod`.
+Every pair `(t,d) ∈ ℤ²` is realized by a transversal map of a disc with two holes, so `ForcesPeriod` is not vacuous; this is not proved in Lean.
+
+**N-31 (assumption).** The rational expression of `Z_f` (p. 4785) is proved for spaces with finite dimensional homology that vanishes in high degrees. For compact manifolds this is automatic, but Mathlib does not have it.
+
+**N-32 (left out).** The Appendix; the list of surfaces on p. 4781 (see N-05); the existence of circle maps of each degree with a prescribed set of periods; Lemma 4.6 (quoted from [Mo]) in full generality (the two cases used are proved, N-24).
+Manifolds are in `Type` (universe 0).

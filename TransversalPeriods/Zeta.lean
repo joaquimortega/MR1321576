@@ -69,7 +69,7 @@ end EigenvalueSigns
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
+  {M : Type} [TopologicalSpace M] [ChartedSpace H M]
 
 /-- `u₊` and `u₋` are well defined on periodic orbits: the characteristic polynomial of `d(f^p)` is
 constant along an orbit of period `p`. -/
@@ -78,7 +78,9 @@ theorem charpoly_derivAt_apply {f : M → M} (hf : ContMDiff I I 1 f) {p : ℕ} 
     (derivAt I f^[p] (f x)).charpoly = (derivAt I f^[p] x).charpoly := by sorry
 
 /-- **Proposition 2.1** (Franks): `Z_f(t) = ∏_γ (1 - (-1)^{u₋(γ)} t^{p(γ)})^{(-1)^{u₊(γ)+u₋(γ)+1}}`,
-the product over the periodic orbits `γ`, with `x γ` any choice of a point in each orbit. -/
+the product over the periodic orbits `γ`, with `x γ` any choice of a point in each orbit.
+The convergence is that of the product topology; as the coefficients are integers, every coefficient
+of the partial products is eventually constant. -/
 theorem hasProd_lefschetzZeta [CompactSpace M] [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
     (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) (x : orbits f → M) (hx : ∀ γ, x γ ∈ γ.1) :
     HasProd (fun γ : orbits f =>

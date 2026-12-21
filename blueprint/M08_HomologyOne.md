@@ -1,6 +1,6 @@
 # M08 `HomologyOne.lean` — spaces with the homology (1)
 
-Paper p. 4785 (beginning of Section 3). **Depends on** Defs, M02, M03 (`exists_real_roots` is not needed).
+Paper p. 4785 (beginning of Section 3). **Depends on** Defs, M02.
 **Provides** `lefschetzNumber_eq`, `lefschetzPeriod_eq_P`, `exists_int_trace_det`, `realEigenvalues_iff`.
 
 * `iter_iter`: `ContinuousMap.ext`, `Function.iterate_mul`.
@@ -14,7 +14,8 @@ Paper p. 4785 (beginning of Section 3). **Depends on** Defs, M02, M03 (`exists_r
   A surjective linear map from a space of dimension 1 to a nontrivial one is injective
   (`finrank_eq_one_iff'`, or rank–nullity `LinearMap.finrank_range_add_finrank_ker`). `π ∘ f = π`, so `Φ ∘ f_{*0} = Φ`, hence
   `f_{*0} = id`. (Between `TopCat` objects of different types use the functor on morphisms
-  `TopCat.ofHom ⟨fun _ => PUnit.unit, _⟩`.) Alternatively use `TopCat.singularHomology₀ε` and its naturality, if in Mathlib.
+  `TopCat.ofHom ⟨fun _ => PUnit.unit, _⟩`.) `TopCat.singularHomology₀Iso` (`H_0(X) ≅ ∐_{ZerothHomotopy X} ℚ`) and
+  `singularHomology₀ε` (`Mathlib/AlgebraicTopology/SingularHomology/HomologyZero.lean`) give nonemptiness of `M` and `H_0(pt)` directly.
 * `lefschetzNumber_eq`: the summand vanishes for `k ≥ 2` (trace on a subsingleton module: `Subsingleton` of the endomorphisms, `map_zero`);
   `finsum_eq_sum_of_support_subset` with `{0, 1}`; for `k = 0` the trace of `1` is `finrank = 1` (`LinearMap.trace_one`).
 * `trace_pow_eq_tau`: choose a basis indexed by `Fin 2` (`Module.finBasisOfFinrankEq`), so `φ` is a `2×2` matrix `A`,

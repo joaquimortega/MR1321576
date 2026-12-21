@@ -29,6 +29,8 @@ The paper derives Theorem A from Franks' Proposition 2.1 and comparison of forma
 
 ## Derivatives at periodic points
 
+(The compatibility of the charts, `IsManifold I 1 M`, is not needed. The referee proved the chain rule and `derivAt_iterate_mul` in Lean along these lines.)
+
 `derivAt I g x` is `mfderiv I I g x` read in `E →ₗ E`; `TangentSpace I y` is by definition `E` for all `y`. All iterates of a `C¹` map are `C¹`
 (`ContMDiff.iterate`), hence `MDifferentiable` (`ContMDiff.mdifferentiable`, `one_ne_zero`).
 * `derivAt_comp` (new lemma): `derivAt I (g ∘ f) x = derivAt I g (f x) * derivAt I f x` (`mfderiv_comp`). Here `derivAt I f x` is used at a
@@ -37,7 +39,7 @@ The paper derives Theorem A from Franks' Proposition 2.1 and comparison of forma
 * `detOneSub_apply`: `f^[p] ∘ f = f ∘ f^[p]`. With `B = derivAt I f x`, `A = derivAt I f^[p] x`, `A' = derivAt I f^[p] (f x)`:
   `A' B = B A` (since `f^[p] x = x`). For `p = 0` both sides are `det 0`. For `p = q+1`: `A = C B` and `A' = B C` with
   `C = derivAt I f^[q] (f x)` (`f^[q+1] = f^[q] ∘ f` at `x`; `f^[q+1] = f ∘ f^[q]` at `f x`, and `f^[q](f x) = x`). So
-  `det(1 - BC) = det(1 - CB)` (`LinearMap.det_one_sub_mul_comm`, or via matrices `Matrix.det_one_sub_mul_comm`).
+  `det(1 - BC) = det(1 - CB)` (via matrices: `Matrix.det_one_sub_mul_comm`, `LinearMap.det_toMatrix`, `LinearMap.toMatrix_mul`).
 
 ## Finiteness
 
@@ -104,28 +106,28 @@ def perPts (f : M → M) (m : ℕ) : Set M := {x | minimalPeriod f x = m}
 theorem mem_periods_iff {f : M → M} {m : ℕ} : m ∈ periods f ↔ 0 < m ∧ (perPts f m).Nonempty
 
 /-- Chain rule at a periodic point: `d(f^{pj})(x) = (d(f^p)(x))^j` if `f^p(x) = x`. -/
-theorem derivAt_iterate_mul [IsManifold I 1 M] {f : M → M} (hf : ContMDiff I I 1 f) {p : ℕ}
+theorem derivAt_iterate_mul {f : M → M} (hf : ContMDiff I I 1 f) {p : ℕ}
     {x : M} (hx : f^[p] x = x) (j : ℕ) :
     derivAt I f^[p * j] x = derivAt I f^[p] x ^ j
 
 /-- `det (1 - d(f^p))` is constant along a periodic orbit. -/
-theorem detOneSub_apply [IsManifold I 1 M] [FiniteDimensional ℝ E] {f : M → M}
+theorem detOneSub_apply [FiniteDimensional ℝ E] {f : M → M}
     (hf : ContMDiff I I 1 f) {p : ℕ} {x : M} (hx : f^[p] x = x) :
     detOneSub I f^[p] (f x) = detOneSub I f^[p] x
 
-/-- A nondegenerate fixed point in the interior is isolated in the set of fixed points. -/
-theorem eventually_ne_of_detOneSub_ne_zero [IsManifold I 1 M] [FiniteDimensional ℝ E]
+/-- A nondegenerate fixed point is isolated in the set of fixed points. -/
+theorem eventually_ne_of_detOneSub_ne_zero [FiniteDimensional ℝ E]
     {g : M → M} (hg : ContMDiff I I 1 g) {x : M} (hx : g x = x) (hd : detOneSub I g x ≠ 0) :
     ∀ᶠ y in nhdsWithin x {x}ᶜ, g y ≠ y
 
 /-- "Since `M` is compact, the cardinal of `Fix(f^m)` is finite" (p. 4780). -/
-theorem finite_fixedPoints_iterate [IsManifold I 1 M] [FiniteDimensional ℝ E] [CompactSpace M]
+theorem finite_fixedPoints_iterate [FiniteDimensional ℝ E] [CompactSpace M]
     [T2Space M] {f : M → M} (hf : IsTransversal I f) {m : ℕ} (hm : 0 < m) :
     (fixedPoints f^[m]).Finite
 
 /-- The formula for `l(f^m)`: only the points of period `m`, and of period `m/2` if `m` is even,
 contribute. -/
-theorem lefschetzPeriod_eq_sum [IsManifold I 1 M] [FiniteDimensional ℝ E] [CompactSpace M]
+theorem lefschetzPeriod_eq_sum [FiniteDimensional ℝ E] [CompactSpace M]
     [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
     (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m) :
     lefschetzPeriod f m =
@@ -139,19 +141,19 @@ theorem dvd_finsum_perPts {f : M → M} {p : ℕ} (hp : 0 < p) (hfin : (perPts f
     {s : M → ℤ} (hs : ∀ x ∈ perPts f p, s (f x) = s x) : (p : ℤ) ∣ ∑ᶠ x ∈ perPts f p, s x
 
 /-- **Theorem A**, both parts. -/
-theorem mem_periods_of_lefschetzPeriod_ne_zero [IsManifold I 1 M] [FiniteDimensional ℝ E]
+theorem mem_periods_of_lefschetzPeriod_ne_zero [FiniteDimensional ℝ E]
     [CompactSpace M] [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
     (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m)
     (h : lefschetzPeriod f m ≠ 0) :
     (Odd m → m ∈ periods f) ∧ (Even m → (({m / 2, m} : Set ℕ) ∩ periods f).Nonempty)
 
 /-- Dold's congruence for transversal maps (quoted on p. 4780): `m` divides `l(f^m)`. -/
-theorem dold_dvd [IsManifold I 1 M] [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M]
+theorem dold_dvd [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M]
     {f : C(M, M)} (hf : IsTransversal I f) (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m))
     {m : ℕ} (hm : 0 < m) : ∃ z : ℤ, lefschetzPeriod f m = (m * z : ℤ)
 
 /-- The Lefschetz numbers of the iterates of a transversal map are integers. -/
-theorem exists_int_lefschetzNumber [IsManifold I 1 M] [FiniteDimensional ℝ E] [CompactSpace M]
+theorem exists_int_lefschetzNumber [FiniteDimensional ℝ E] [CompactSpace M]
     [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
     (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m) :
     ∃ z : ℤ, lefschetzNumber (iter f m) = z
