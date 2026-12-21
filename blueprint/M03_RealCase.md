@@ -23,8 +23,7 @@
 * `region_of_even`. `Q_m x > 0` for `|x| > 1` (`Q_pos`, `Q_pos_of_lt_neg_one`). If `|b| > 1` then
   `|a| > 1` and the sum is positive. So `|b| ≤ 1`. If `|a| > 1.6`: `Q_m a ≥ Q_m |a|` (`a ≥ 0`:
   equality; `a < 0`: `4 ∣ m` evenness, or `m = 2n`: `Q_two_mul_le_Q_neg`) and
-  `Q_m |a| > Q_m 1.6 ≥ 2^ω ≥ |Q_m b|`, contradiction. (The paper writes `Q_m(λ₁) > 2^n` without
-  saying that for `λ₁ < -1.6` this uses Lemma 3.5(b).)
+  `Q_m |a| > Q_m 1.6 ≥ 2^ω ≥ |Q_m b|`, contradiction.
 * `P_eq_zero_iff_of_odd`. Cast to `ℝ` (`map_P (Int.castRingHom ℝ)`, `Int.cast_eq_zero`), roots `a, b`,
   `P_add_mul`: `P = 0 ⟺ Q a + Q b = 0`.
   (⇒) If `a ≥ 0`, `region_of_odd` with `|b| ≤ |a| = a`; if `a < 0`, apply it to `-a, -b` (`Q_neg_of_odd`).
@@ -57,7 +56,7 @@ theorem mem_of_small_roots {t d : ℤ} {a b : ℝ} (ha : |a| ≤ 8 / 5) (hb : |b
     (ht : (t : ℝ) = a + b) (hd : (d : ℝ) = a * b) :
     (t, d) ∈ ({(1, 0), (-1, 0), (2, 1), (-2, 1), (0, 0), (0, -1)} : Set (ℤ × ℤ))
 
-/-- For `m > 2` odd and `a > 0`, `|b| ≤ a`: if `Q_m(a) + Q_m(b) = 0` then `b = -a`, or `a ≤ 1.6`
+/-- For `m > 2` odd and `|b| ≤ a`: if `Q_m(a) + Q_m(b) = 0` then `b = -a`, or `a ≤ 1.6`
 and `|b| ≤ 1`. -/
 theorem region_of_odd {m : ℕ} (hm : Odd m) (h1 : m ≠ 1) {a b : ℝ} (hab : |b| ≤ a)
     (h : Q m a + Q m b = 0) : b = -a ∨ (a ≤ 8 / 5 ∧ |b| ≤ 1)

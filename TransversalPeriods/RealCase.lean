@@ -23,7 +23,7 @@ theorem mem_of_small_roots {t d : ℤ} {a b : ℝ} (ha : |a| ≤ 8 / 5) (hb : |b
     (ht : (t : ℝ) = a + b) (hd : (d : ℝ) = a * b) :
     (t, d) ∈ ({(1, 0), (-1, 0), (2, 1), (-2, 1), (0, 0), (0, -1)} : Set (ℤ × ℤ)) := by sorry
 
-/-- For `m > 2` odd and `a > 0`, `|b| ≤ a`: if `Q_m(a) + Q_m(b) = 0` then `b = -a`, or `a ≤ 1.6`
+/-- For `m > 2` odd and `|b| ≤ a`: if `Q_m(a) + Q_m(b) = 0` then `b = -a`, or `a ≤ 1.6`
 and `|b| ≤ 1`. -/
 theorem region_of_odd {m : ℕ} (hm : Odd m) (h1 : m ≠ 1) {a b : ℝ} (hab : |b| ≤ a)
     (h : Q m a + Q m b = 0) : b = -a ∨ (a ≤ 8 / 5 ∧ |b| ≤ 1) := by sorry

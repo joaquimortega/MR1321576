@@ -41,14 +41,15 @@ Suppose `y ≠ 0`, `z ≠ 0`, and choose a counterexample with `|x|` minimal (st
   `x ≥ 1`: if `x` odd, `x · ((x-1)/2) = y²`, coprime, nonnegative: `x = a²`, `(x-1)/2 = b²`. If `x`
   even, `(x/2)(x-1) = y²`: `x = 2b²`, `x-1 = a²`. `x ≤ 0`: apply this to `1-x ≥ 1`:
   `(1-x)(-x) = 2y²`. The sign of `a` is chosen so that `y = ab` (`y² = a²b²`, `sq_eq_sq_iff_abs_eq_abs`).
-  (`Int.sq_of_gcd_eq_one`/`Int.sq_of_isCoprime` give `± square`; use nonnegativity.)
+  (`Int.sq_of_gcd_eq_one`/`Int.sq_of_isCoprime` give the *first* factor as `± square`; apply
+  them to the product in the other order for the second factor; use nonnegativity.)
 * `sq_le_one_of_mul_pred_eq_two_fourth`: previous item with `y²` instead of `y`: `y² = ab`, so
-  `|a||b| = y²`, `a, b` coprime (`a² - 2b² = ±1`), `|a| = e²`, `|b| = f²`: `e⁴ - 2f⁴ = ±1` in the four cases. So `f = 0`, `y = 0`; or `f² = 1`
+  `|a||b| = y²`, `a, b` coprime (`a² - 2b² = ±1`), `|a| = e²`, `|b| = f²`: `e⁴ - 2f⁴ = ±1` in the four cases. By `fourth_sub_two_fourth`, `f = 0`, `y = 0`; or `f² = 1`
   and `e⁴ ∈ {1, 3}`, `e⁴ = 1`, so `y⁴ = e⁴f⁴ = 1`, `y² = 1`.
 
 ## `Z_2`, `P_4`, `Z_4`
 
-* `Z_two`: `P_2 = t - t² + 2d`. `P_four`: `P_prime_pow_eq` or `P_eq_neg_sum`, `simp [tau]`, `ring`.
+* `Z_two`: `P_2 = t - t² + 2d`. `P_four`: `P_prime_pow_eq` or `P_eq_neg_sum`, `simp [tau]`, `ring` (`simp` does not know `μ 4 = 0`; give it).
 * `Z_four`. (⊇) computation. (⊆) `P_4(t,d) = P_2(x, d²)`, `x = t² - 2d` (`P_prime_pow`, or `ring` from
   `P_four`), so `x(x-1) = 2d²` and `t² = x + 2d`. Take `a, b` with `d = ab`:
   1. `x = a²`, `a² - 2b² = 1`: `t² = a(a+2b)`, `a` odd, `IsCoprime a (a+2b)`. Changing the signs of `a`

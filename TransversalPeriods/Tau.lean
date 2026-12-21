@@ -122,7 +122,7 @@ theorem V_subset_Z {m : ℕ} (h9 : 9 ∣ m) (hm : Odd m) : V ⊆ Z m := by sorry
 `P_18(3, 3) = 39312`. -/
 theorem V_not_subset_Z_eighteen : ¬ V ⊆ Z 18 := by sorry
 
-/-- For no even multiple `m` of `9` is `V` contained in `Z_m`. -/
+/-- For no even `m ≠ 0` (in particular, for no even multiple of `9`) is `V` contained in `Z_m`. -/
 theorem V_not_subset_Z_of_even {m : ℕ} (hm : Even m) (h0 : m ≠ 0) : ¬ V ⊆ Z m := by sorry
 
 end TP

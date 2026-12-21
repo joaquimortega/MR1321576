@@ -16,8 +16,7 @@ Paper pp. 4796–4804 (Lemma 4.1, Lemma 4.3, Cor. 4.4, Lemma 4.5(c), Theorem D(a
 * `tau_neg`: two-step induction.
 * `dvd_tau_of_odd`: `τ_1 = t`; `τ_{r+2} = t τ_{r+1} - d τ_r`; induction on `k`, `r = 2k+1`.
 * `tau_mul`: cast to `ℂ` (injective, `map_tau (Int.castRingHom ℂ)`). Take a root `a` of `z² - tz + d`
-  (`IsAlgClosed.exists_pow_nat_eq` for the square root of `t²-4d`, or
-  `IsAlgClosed.exists_quadratic…`), `b = t - a`, so `t = a+b`, `d = ab`. Then
+  (`IsAlgClosed.exists_pow_nat_eq` for `s² = t²-4d`; `a = (t+s)/2`), `b = (t-s)/2`, so `t = a+b`, `d = ab`. Then
   `τ_{kr} = a^{kr}+b^{kr} = (a^k)^r + (b^k)^r = τ_r(a^k+b^k, a^k b^k)`. State the existence of `a, b`
   as a lemma `exists_complex_roots (t d : ℤ) : ∃ a b : ℂ, (t:ℂ) = a + b ∧ (d:ℂ) = a * b`.
 * `P_prime_pow`: `n = j+1`, `k = p^j`. The divisors `r` of `p^{j+1}` with `μ(p^{j+1}/r) ≠ 0` are
@@ -64,7 +63,7 @@ uniform.
   `τ_{3j}(3q,3q²) = τ_j(0, 27q⁶) = 0` for `j` odd.
 * `V_subset_Z`: `9 ∣ m`, `m` odd. If `μ(m/r) ≠ 0` then `9 ∤ m/r`, hence `3 ∣ r`
   (`m = r (m/r)`; if `3 ∤ r` then `9 ∣ m/r`), `r = 3j`, `j` odd: `τ_r = 0`. `m ≠ 1`.
-* `V_not_subset_Z_eighteen`: `P 18 3 3 = 39312`: `decide`/`simp` with `Nat.divisors` computed;
+* `V_not_subset_Z_eighteen`: `P 18 3 3 = 39312`: `by decide +kernel` works (plain `decide`/`simp` do not);
   `(3,3) = (3·1, 3·1²)`. It also follows from the next one.
 * `V_not_subset_Z_of_even`: `m = 2n`, `n ≥ 1`. Suppose `P_m(3q,3q²) = 0` for all `q ∈ ℤ`. In `ℤ[X]`,
   `F := P m (3X) (3X²)` then vanishes at all integers, so `F = 0` (`Polynomial.funext`/infinitely many
@@ -175,7 +174,7 @@ theorem V_subset_Z {m : ℕ} (h9 : 9 ∣ m) (hm : Odd m) : V ⊆ Z m
 `P_18(3, 3) = 39312`. -/
 theorem V_not_subset_Z_eighteen : ¬ V ⊆ Z 18
 
-/-- For no even multiple `m` of `9` is `V` contained in `Z_m`. -/
+/-- For no even `m ≠ 0` (in particular, for no even multiple of `9`) is `V` contained in `Z_m`. -/
 theorem V_not_subset_Z_of_even {m : ℕ} (hm : Even m) (h0 : m ≠ 0) : ¬ V ⊆ Z m
 
 ```

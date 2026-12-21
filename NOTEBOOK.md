@@ -30,7 +30,7 @@ surfaces). Not formalized.
 
 ## Gaps and errors in proofs
 
-**N-06 (P, p. 4785, (8) and p. 4803, proof of D(f)).** (8) `l(f^m) = -∑ μ(m/r) τ_r` holds only for `m > 1`; for `m = 1` there is an additional term `1`. So in the proof of D(f) the values "`l(f^m) = 1` if `m = 1`" (case (i)) is wrong: for `(t,d) = (-1,1)`,
+**N-06 (P, p. 4796, (8), and p. 4803, proof of D(f)).** (8) `l(f^m) = -∑ μ(m/r) τ_r` holds only for `m > 1` (as stated on p. 4786 for the same formula); for `m = 1` there is an additional term `1`. So in the proof of D(f), case (i), "`l(f^m) = 1` if `m = 1`" is wrong: for `(t,d) = (-1,1)`,
 `l(f) = 1 - t = 2`. In case (ii) `m = 1` does not occur, as `9 ∣ m`. The conclusion is not affected.
 
 **N-07 (P, p. 4803–4804, proof of D(f), `(1,1)`).** Left to the reader ("more cases"). The uniform argument: `τ_r(1,1) = 1 - 2[2∣r] - 3[3∣r] + 6[6∣r]`, and `∑_{r∣m} μ(m/r)[e∣r] = [m=e]`. It also gives the converse:
@@ -46,7 +46,7 @@ is fixed. Simpler: for fixed `D`, `x = τ_k(T, D)` is a monic polynomial equatio
 modulo 2, and `cos(…) ∈ ℚ` requires `s ≠ 0`. (iii) "For `d < 0`, one gets the same condition" is wrong: that condition would admit `(±3q, -3q²)` for `p = 3`, but `τ_3(3,-3) = 54 ≠ 0`. For `d < 0` the angles are `2kπ/N` and
 `(π+2kπ+2lπ)/N`, `N = p^{n-1}` odd, and reality forces `t = 0`; or: the eigenvalues are real and Theorem B applies. The conclusion of the lemma is right. See N-20 for a proof without angles.
 
-**N-11 (P, p. 4793, 4794, case `2 ∣ m`, `4 ∤ m`).** For `λ₁ < -1.6` the inequality `Q_m(λ₁) > 2^n` needs Lemma 3.5(b); in `R_2`, Prop. 3.4(c) is needed besides (a).
+**N-11 (P, p. 4793, case `2 ∣ m`, `4 ∤ m`, region `R_2`).** Only Prop. 3.4(a) is cited; Prop. 3.4(c) is needed when `λ₁` or `λ₂` is `< -1`.
 
 **N-12 (C, p. 4803, proof of D(e)).** "It is sure that `d > 1`": the points with `d ≤ 1` are excluded by Theorem B when `d ≤ 0`, or `d = 1` and `|t| ≥ 2`, and for `d = 1`, `|t| = 1` they are in the list. "The complex modulus of `d₀^{1/p^{n-1}}` is in `(1,2)`" then excludes integer `D`.
 
@@ -55,10 +55,15 @@ theorem does not apply: `x² - 5xy + 5y² = 1` has infinitely many solutions (`(
 
 **N-26 (P, p. 4798, same proof; TeX only).** `h(z)` is written as a monic polynomial. Its leading coefficient is `∑_s C(p, 2s) = 2^{p-1}`: all the terms `k = s` contribute, not only `s = 0`. Eisenstein's criterion still applies, as `p ∤ 2^{p-1}`.
 
+**N-27 (P, p. 4801, proof of Lemma 4.5).** "`P_{3^n}(3q,3q²) = 0` for all `q ∈ ℤ` and `n ∈ ℕ`" fails for `n = 1`: `P_3(3q,3q²) = 3q`. (10) covers the term `λ₁^{3^{n-1}} + λ₂^{3^{n-1}}` only for `n ≥ 2`, which is the range of Lemma 4.5(a).
+
+**N-28 (P, p. 4802, end of the proof of Prop. 4.8).** System (13⁻) has no solution: `a₃² = 1`, `v = ±1` give `a₃² + 2v ∈ {3, -1}`, not squares. The printed "it implies `(X,Y) = (4,3)`" is impossible in case (ii), where `Y = t²`. The conclusion is the same.
+
 ## Typos
 
 **N-13 (T).** p. 4783: "Theorem D will be proved in Section 3": Section 4. p. 4801, Prop. 4.7(b): `(t, t(t²-1)/3)`, `t ≡ 0,1 (mod 3)` should be `(t, (t²-1)/3)`, `t ≡ 1,2 (mod 3)` (compare its proof). p. 4794: "as in the above case for `2∣m`, `4∤m`": the above case is `4 ∣ m`.
 p. 4788: "As the next theorem states": lemma; "with with". p. 4780: "tranversal". p. 4802: "one integer solution, which is `(ū, b₂) = (1,1)`": the unknowns of (13⁻) are `(a₃, v)`.
+p. 4801: "`l(f^{3^n}) = (λ₁^{3^n}+λ₂^{3^n}) - (λ₁^{3^{n-1}}+λ₂^{3^{n-1}})`" has the wrong sign. p. 4804, case (iii): "`m = 3` and `l(f^m) = 3`": the value is `-3`. p. 4804: for `(1,1)` the values of `τ_r` depend on `r` modulo 6, not 3.
 
 **N-14 (C).** The offprint in `literature/` lacks p. 4798 (its place is taken by a second copy of p. 4788). That page (end of the proof of Prop. 4.2, Lemma 4.3) was read in the TeX file.
 
