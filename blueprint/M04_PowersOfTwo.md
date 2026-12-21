@@ -97,10 +97,6 @@ theorem sq_eq_one_of_fourth_add_one {u b : ℤ} (h : u ^ 4 + 1 = 2 * b ^ 2) : u 
 theorem fourth_sub_two_fourth {a b : ℤ} (h : a ^ 4 - 2 * b ^ 4 = 1 ∨ a ^ 4 - 2 * b ^ 4 = -1) :
     b = 0 ∨ b ^ 2 = 1
 
-/-- `w² = 1 + 8v⁴` implies `v = 0` or `v² = 1`. -/
-theorem sq_eq_one_add_eight_fourth {w v : ℤ} (h : w ^ 2 = 1 + 8 * v ^ 4) :
-    v = 0 ∨ v ^ 2 = 1
-
 /-- `x(x-1) = 2y²` parametrized: `x` and `x - 1` are, up to a common sign, a square and twice a
 square. -/
 theorem exists_of_mul_pred_eq_two_sq {x y : ℤ} (h : x * (x - 1) = 2 * y ^ 2) :
@@ -110,6 +106,10 @@ theorem exists_of_mul_pred_eq_two_sq {x y : ℤ} (h : x * (x - 1) = 2 * y ^ 2) :
 /-- `x(x-1) = 2y⁴` has only the solutions with `y ∈ {0, 1, -1}`. -/
 theorem sq_le_one_of_mul_pred_eq_two_fourth {x y : ℤ} (h : x * (x - 1) = 2 * y ^ 4) :
     y = 0 ∨ y ^ 2 = 1
+
+/-- `w² = 1 + 8v⁴` implies `v = 0` or `v² = 1`. -/
+theorem sq_eq_one_add_eight_fourth {w v : ℤ} (h : w ^ 2 = 1 + 8 * v ^ 4) :
+    v = 0 ∨ v ^ 2 = 1
 
 /-- Proposition 4.2(a): `Z_2 = {(t, t(t-1)/2)}`. -/
 theorem Z_two : Z 2 = {x | 2 * x.2 = x.1 * (x.1 - 1)}

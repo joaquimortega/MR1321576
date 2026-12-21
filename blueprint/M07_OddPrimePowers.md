@@ -83,13 +83,13 @@ noncomputable def G : ℕ → ℤ[X]
 /-- `G_k` is monic of degree `k`. -/
 theorem monic_G (k : ℕ) : (G k).Monic ∧ (G k).natDegree = k
 
-/-- `τ_{2k+1}(t, d) = t · H_k(t², d)`, `H_k` the homogenization of `G_k`. -/
-theorem tau_two_mul_add_one (k : ℕ) (t d : ℤ) :
-    tau (2 * k + 1) t d = t * homEval (G k) (t ^ 2) d
-
 /-- `τ_{2k+1}(t, 1) = t G_k(t²)` over any commutative ring. -/
 theorem tau_odd_one {R : Type*} [CommRing R] (t : R) (k : ℕ) :
     tau (2 * k + 1) t 1 = t * aeval (t ^ 2) (G k)
+
+/-- `τ_{2k+1}(t, d) = t · H_k(t², d)`, `H_k` the homogenization of `G_k`. -/
+theorem tau_two_mul_add_one (k : ℕ) (t d : ℤ) :
+    tau (2 * k + 1) t d = t * homEval (G k) (t ^ 2) d
 
 /-- For `p = 2k + 1` prime, `G_k` is irreducible (Eisenstein at `p`). -/
 theorem irreducible_G {k : ℕ} (hp : (2 * k + 1).Prime) : Irreducible (G k)

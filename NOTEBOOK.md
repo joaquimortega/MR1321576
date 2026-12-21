@@ -64,11 +64,16 @@ theorem does not apply: `x² - 5xy + 5y² = 1` has infinitely many solutions (`(
 `(t,d) = (3,1)` goes to `t' = √5`. So the integer points of `R_1` do not account for all integer pairs. Repair: list the integer points of the whole region `|λ₁| ≤ 1.6`, `|λ₂| ≤ 1`, exactly as in the case `4 ∤ m`: `(±1,0), (±2,1), (0,0), (0,-1)`.
 Lean: `mem_of_small_roots`. The conclusion is right.
 
+**N-33 (P, p. 4803, proof of Theorem D(d)).** The finiteness of `Z_{p^n} \ T` is deduced from Corollary 4.4 (finite fibres of `g_{p^n}`) alone. But `Z_p ∩ T` is infinite and each of its points has a fibre, so one also needs `g_{p^n}^{-1}(T) ∩ ℤ² = T`,
+that is Lemma 4.5(b). Lean: `finite_Z_prime_pow` uses `preimage_T`.
+
+**N-34 (P, p. 4803, proof of D(f), case (ii)).** "If `3² ∣ m`, `r` is always a multiple of 3": false for `r = 1`. It holds for the divisors `r` with `μ(m/r) ≠ 0`, the only ones that contribute.
+
 ## Typos
 
-**N-13 (T).** p. 4783: "Theorem D will be proved in Section 3": Section 4. p. 4801, Prop. 4.7(b): `(t, t(t²-1)/3)`, `t ≡ 0,1 (mod 3)` should be `(t, (t²-1)/3)`, `t ≡ 1,2 (mod 3)` (compare its proof). p. 4788, (6): the argument should be `x^{p₁}`: `P(x) = ∑ A_j(x) Q^{(j)}(x^{p₁})` (harmless at `x = 1`). p. 4793, Figure 3.5: the line `d = -t-1` carries also the spurious label `d = t-1`.
+**N-13 (T).** p. 4783: "Theorem D will be proved in Section 3": Section 4. p. 4801, Prop. 4.7(b): `(t, t(t²-1)/3)`, `t ≡ 0,1 (mod 3)` should be `(t, (t²-1)/3)`, `t ≡ 1,2 (mod 3)` (compare its proof). p. 4788, (6): the argument should be `x^{p₁}`: `P(x) = ∑ A_j(x) Q^{(j)}(x^{p₁})` (harmless at `x = 1`). p. 4793, Figure 3.5: the line `d = 1.6(t-1.6)` carries also the spurious label `d = t-1`.
 p. 4780: "`μ(m) = 0` if `k² ∣ m` for some `k ∈ ℕ`": `k > 1`. p. 4782: "eigenvalues of `f`": of `f_{*1}`. p. 4791: "if and only `t = 0`": "if" is missing.
-Language: p. 4781 "have also the homology", "many other"; p. 4783 "Let also be"; p. 4788 "states,the"; p. 4798 (TeX) "difficult too much"; p. 4800 "coordinates be integer"; p. 4801 "statement (a) and (b) are"; p. 4806 "LLibre"; references: "of a cycles", "Metematikerkongressen", "Kochi.".
+Language: p. 4781 "have also the homology", "many other"; p. 4783 "Let also be"; p. 4788 "states,the"; p. 4798 (TeX) "difficult too much"; p. 4800 "coordinates be integer"; p. 4801 "statement (a) and (b) are"; p. 4806 "LLibre"; references: "of a cycles", "continuous map mapping" ([S]), "Metematikerkongressen", "Kochi.".
 p. 4794: a comma is missing in "as in the above case for `2∣m`, `4∤m` and `m ≠ 2` we obtain".
 p. 4799, after Cor. 4.4: no `Z_p`, `p` prime, contains `V`, which appears first in `Z_9`. p. 4804, Appendix: "`X` can be retracted to `Y`": `X ⊂ Y`, and `Y` retracts to `X`.
 p. 4788: "As the next theorem states": lemma; "with with". p. 4780: "tranversal". p. 4802: "one integer solution, which is `(ū, b₂) = (1,1)`": the unknowns of (13⁻) are `(a₃, v)`.

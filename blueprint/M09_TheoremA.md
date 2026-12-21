@@ -105,6 +105,10 @@ def perPts (f : M → M) (m : ℕ) : Set M := {x | minimalPeriod f x = m}
 /-- `Per(f)` in terms of `minimalPeriod`. -/
 theorem mem_periods_iff {f : M → M} {m : ℕ} : m ∈ periods f ↔ 0 < m ∧ (perPts f m).Nonempty
 
+/-- Chain rule for `derivAt`; it holds at every point, fixed or not. -/
+theorem derivAt_comp {g f : M → M} (hg : ContMDiff I I 1 g) (hf : ContMDiff I I 1 f) (x : M) :
+    derivAt I (g ∘ f) x = derivAt I g (f x) * derivAt I f x
+
 /-- Chain rule at a periodic point: `d(f^{pj})(x) = (d(f^p)(x))^j` if `f^p(x) = x`. -/
 theorem derivAt_iterate_mul {f : M → M} (hf : ContMDiff I I 1 f) {p : ℕ}
     {x : M} (hx : f^[p] x = x) (j : ℕ) :
