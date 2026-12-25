@@ -3,13 +3,17 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.Tau
+module
+
+public import TransversalPeriods.Tau
 
 /-!
 # Real eigenvalues: the zeros of `P_m` with `4d ≤ t²` (Section 3, proof of Theorem B)
 
 See `blueprint/M03_RealCase.md`.
 -/
+
+public section
 
 namespace TP
 

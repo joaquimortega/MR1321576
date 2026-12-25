@@ -1,6 +1,6 @@
 # Formalization of Guillamon – Jarque – Llibre – Ortega – Torregrosa, *Periods for transversal maps via Lefschetz numbers for periodic points* (1995)
 
-A Lean 4 / Mathlib formalization of
+A Lean 4 formalization, on top of Mathlib and Tau Ceti, of
 
 > A. Guillamon, X. Jarque, J. Llibre, J. Ortega, J. Torregrosa, *Periods for transversal maps via
 > Lefschetz numbers for periodic points*, Trans. Amer. Math. Soc. **347** (1995), 4779–4806, MR1321576.
@@ -26,40 +26,43 @@ polynomial `P_m(t,d)` in the trace and the determinant of `f_{*1}`. Let `Z_m` be
 
 ## Results
 
-| Paper | Lean (namespace `TP`) | Assumes Lefschetz–Hopf |
-|---|---|---|
-| Theorem A | `theoremA` | yes |
-| `t, d ∈ ℤ` (p. 4782) | `trace_det_integers` | yes |
-| Theorem B | `theoremB` | no |
-| Corollary C | `corollaryC` | yes |
-| `l(f^m) = 0 ↔ (t,d) ∈ Z_m` | `lefschetzPeriod_eq_zero_iff` | no |
-| Theorem D(a) (corrected), and the printed form is false | `theoremD_a`, `theoremD_a_printed_false` | no |
-| Theorem D(b)–(f) | `theoremD_b`, …, `theoremD_f` | no |
-| Corollary E | `corollaryE` | yes |
-| The conjecture of p. 4784 is false; its corrected form for `m = 2^n` | `conjecture_printed_false`, `conjecture_two_pow` | no |
-| Inversion formula; Dold's congruence `m ∣ l(f^m)` | `lefschetzNumber_eq_sum`; `dold_dvd` | no; yes |
-| Relation (2); rational form of `Z_f` | `hasProd_zetaSeries`; `lefschetzZeta_mul_prod` | no |
-| Proposition 2.1 (Franks) | `hasProd_lefschetzZeta` | yes |
-| Circle maps (corrected) | `circle_eq_zero_iff` | no |
-| Thue's theorem (quoted in the paper) | `thue` | no |
+| Paper | Lean (namespace `TP`) |
+|---|---|
+| Lefschetz–Hopf formula (quoted in the paper) | `lefschetzHopf`, `IsTransversal.lefschetzHopf` |
+| Theorem A | `theoremA` |
+| `t, d ∈ ℤ` (p. 4782) | `trace_det_integers` |
+| Theorem B | `theoremB` |
+| Corollary C | `corollaryC` |
+| `l(f^m) = 0 ↔ (t,d) ∈ Z_m` | `lefschetzPeriod_eq_zero_iff` |
+| Theorem D(a) (corrected), and the printed form is false | `theoremD_a`, `theoremD_a_printed_false` |
+| Theorem D(b)–(f) | `theoremD_b`, …, `theoremD_f` |
+| Corollary E | `corollaryE` |
+| The conjecture of p. 4784 is false; its corrected form for `m = 2^n` | `conjecture_printed_false`, `conjecture_two_pow` |
+| Inversion formula; Dold's congruence `m ∣ l(f^m)` | `lefschetzNumber_eq_sum`; `dold_dvd` |
+| Relation (2); rational form of `Z_f` | `hasProd_zetaSeries`; `lefschetzZeta_mul_prod` |
+| Proposition 2.1 (Franks) | `hasProd_lefschetzZeta` |
+| Circle maps (corrected) | `circle_eq_zero_iff` |
+| Thue's theorem (quoted in the paper) | `thue` |
 
-**The one assumption.** The Lefschetz–Hopf formula `L(f^m) = ∑_{f^m x = x} sign det(1 - d(f^m)(x))` is an
-explicit hypothesis (`LefschetzHopf`), not an axiom, of the results marked "yes"; for Corollaries C and E it is
-inside the definition of `ForcesPeriod`. Mathlib has no fixed point theory. Everything else that the paper
-quotes and that is used here is proved: Thue's theorem, the squares among Lucas numbers (Cohn), the
-quartic equations behind `Z_4`, and the cases of [Mo, p. 265] that are needed.
+**No assumption is left.** The Lefschetz–Hopf formula `L(g) = ∑_{g x = x} sign det(1 - dg(x))`, which the paper
+quotes, is a theorem here (`lefschetzHopf`): `M` is a compact Hausdorff finite dimensional manifold, possibly with boundary and corners, and `g` a
+continuous map with its fixed points in the interior of `M`, differentiable there with `det(1 - dg(x)) ≠ 0`. The
+fixed point index of [Tau Ceti](https://github.com/TauCetiProject/TauCeti) is used; a few results that its pinned version does
+not have yet are vendored ([`VENDORED.md`](VENDORED.md)). Everything else that the paper quotes and that is used here is
+proved too: Thue's theorem, the squares among Lucas numbers (Cohn), the quartic equations behind `Z_4`, and the
+cases of [Mo, p. 265] that are needed.
 
 **Stronger than printed.** `Z_{2^n}` is determined for every `n ≥ 3` (nine points; the paper proves finiteness).
 Theorem D(f) has the converses. Theorem B needs neither the manifold structure nor transversality.
 
 **Not formalized.** The Appendix, the list of surfaces on p. 4781, the realization of circle maps with a given
 set of periods, and Lemma 4.6 in full generality. That every pair `(t,d)` is realized by a transversal map is
-true, but not proved in Lean.
+expected (N-30), but not proved in Lean.
 
 ## Errata
 
 [`NOTEBOOK.md`](NOTEBOOK.md) records every error, gap, misprint, clarification and simplification found
-(entries N-01–N-34). The main ones:
+(entries N-01–N-35). The main ones:
 
 - **Theorem D(a), third part:** `V ⊂ Z_m` holds for odd multiples of 9 and for no even `m` (`P_18(3,3) = 39312`) (N-01).
 - **The conjecture of p. 4784** fails for `m = 9` and for every even `m > 6`; the printed `Z_6` omits `(0,1)` and `(-1,1)` (N-02).
@@ -69,21 +72,20 @@ true, but not proved in Lean.
 
 ## Status
 
-- No `sorry`, `axiom`, `native_decide`, `set_option` or `nolint`; the 22 main theorems depend only on `propext`,
+- No `sorry`, `axiom`, `native_decide`, `set_option` or `nolint`; the 25 main theorems depend only on `propext`,
   `Classical.choice`, `Quot.sound`.
-- `lake build` gives 0 warnings with the Mathlib standard linter set; `#lint` gives 0 errors in 366 declarations.
+- `lake build` gives 0 warnings with the Mathlib standard linter set; `#lint` gives 0 errors in 400 declarations.
 - The main theorems are checked by [comparator](https://github.com/leanprover/comparator) against the
   self-contained `TPChallenge.lean` (log: `comparator/last_run.log`).
-- Quality pass with the Tau Ceti filters: `blueprint/QUALITY_PASS.md`. As in the companion projects, only
-  `Defs.lean` is a `module`.
+- Quality pass with the Tau Ceti filters: `blueprint/QUALITY_PASS.md`. All the files
+  are Lean `module`s.
 
 ## Building and checking
 
 ```sh
-lake exe cache get                      # Mathlib oleans (Lean v4.36.0 / Mathlib v4.36.0)
+lake exe cache get                      # Mathlib oleans (Lean v4.37.0-rc2)
 lake build TransversalPeriods
-python3 scripts/check_statements.py scaffold-reviewed .   # needs the tag scaffold-reviewed
-python3 scripts/make_challenge.py       # regenerates TPChallenge.lean and comparator/config.json
+python3 scripts/make_challenge.py comparator/challenge.json   # regenerates TPChallenge.lean and comparator/config.json
 lake comparator --config comparator/config.json           # see comparator/README.md
 ```
 
@@ -93,6 +95,8 @@ lake comparator --config comparator/config.json           # see comparator/READM
 |---|---|
 | `TransversalPeriods/Defs.lean` | All definitions used in the main statements (copied verbatim into `TPChallenge.lean`). |
 | `TransversalPeriods/*.lean` | Modules M01–M11; `Main.lean` has the theorems of the introduction. |
+| `TransversalPeriods/LefschetzHopf/*.lean` | Module M12: the Lefschetz–Hopf formula. |
+| `VENDORED.md` | The part taken from a newer version of Tau Ceti. |
 | `blueprint/` | One document per module: detailed proof, Lean statements, dependencies. |
 | `reviews/` | Independent referee reports on the blueprint and the statements. |
 | `comparator/`, `TPChallenge.lean`, `TPSolution.lean` | Self-contained file with the main results, and its check. |

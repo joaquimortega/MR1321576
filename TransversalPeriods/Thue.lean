@@ -3,7 +3,9 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.ThueApprox
+module
+
+public import TransversalPeriods.ThueApprox
 
 /-!
 # Thue's theorem on binary forms
@@ -12,6 +14,8 @@ The equation `H(x, y) = m`, `H` the homogenization of a monic irreducible `h ∈
 least `3` and `m ≠ 0`, has finitely many integer solutions.  See `blueprint/M05_Thue.md`.
 The file starts with the basic properties of `TP.homEval`, the homogenization `H`.
 -/
+
+public section
 
 namespace TP
 

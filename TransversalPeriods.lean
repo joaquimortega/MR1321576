@@ -3,7 +3,14 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.Main
+module
+
+public import TransversalPeriods.LefschetzHopf.Formula
+public import TransversalPeriods.LefschetzHopf.Homology
+public import TransversalPeriods.LefschetzHopf.LocalIndex
+public import TransversalPeriods.LefschetzHopf.ManifoldENR
+public import TransversalPeriods.LefschetzHopf.PolyhedraENR
+public import TransversalPeriods.Main
 
 /-!
 # Periods for transversal maps via Lefschetz numbers for periodic points

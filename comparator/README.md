@@ -11,34 +11,29 @@
 
 | File | Role |
 |---|---|
-| `../TPChallenge.lean` | **The self-contained file with the main results.** It imports only `Mathlib`, contains every definition used in the statements (a verbatim copy of `TransversalPeriods/Defs.lean`), and states the main theorems with `sorry`. Generated, do not edit. |
-| `statements.lean` | The main statements: docstring, name, binders and statement copied verbatim from the project by `../scripts/extract_statements.py`, proof `by sorry`. |
-| `../scripts/make_challenge.py` | Generates `TPChallenge.lean` and `config.json` from `Defs.lean` and `statements.lean`, after checking that every docstring + statement occurs verbatim in exactly one file of `TransversalPeriods/`. |
+| `../TPChallenge.lean` | **The self-contained file with the main results.** It imports only `Mathlib`, contains every definition used in the statements (copied verbatim from `TransversalPeriods/Defs.lean`), and states the main theorems with `sorry`. Generated, do not edit. |
+| `challenge.json` | The list of the main theorems. |
+| `../scripts/make_challenge.py` | Generates `TPChallenge.lean` and `config.json` from `challenge.json` and the sources. |
 | `../TPSolution.lean` | `import TransversalPeriods`: the project proves the theorems with the same names (namespace `TP`). |
 | `config.json` | The comparator configuration. |
 | `last_run.log` | The log of the last run. |
 
-The Lefschetz–Hopf formula appears in the statements as an explicit hypothesis (`LefschetzHopf`), inside
-the definition `ForcesPeriod` for Corollaries C and E. It is not an axiom, so comparator does not list it:
-read the statements.
+The statements have no hypothesis from the literature. The Lefschetz–Hopf formula, `TP.lefschetzHopf`, is one of the theorems.
 
 ## How to run
 
-From the repository root (Lean `v4.36.0`, Mathlib `v4.36.0`):
+From the repository root (Lean `v4.37.0-rc2`):
 
 ```sh
-python3 scripts/extract_statements.py      # comparator/statements.lean
-python3 scripts/make_challenge.py          # TPChallenge.lean and comparator/config.json
-COMPARATOR_BWRAP=$PWD/scripts/bwrap-pkgs lake comparator --config comparator/config.json
+python3 scripts/make_challenge.py comparator/challenge.json   # TPChallenge.lean and comparator/config.json
+lake comparator --config comparator/config.json
 ```
 
-`lake comparator` builds and exports `TPChallenge` and `TPSolution` inside a `bwrap` sandbox
-(bubblewrap must be installed) and runs the Lean kernel on the export. Here `.lake/packages` is a
-symlink to a shared prebuilt package directory outside the project, which would dangle inside the
-sandbox; `scripts/bwrap-pkgs` is a wrapper for `bwrap` that adds a read-only bind of the symlink
-target. Without such a symlink, plain `lake comparator --config comparator/config.json` suffices.
+`lake comparator` builds and exports `TPChallenge` and `TPSolution` inside a `bwrap` sandbox (bubblewrap must be installed) and runs the
+Lean kernel on the export. On the machine of the authors, `.lake/packages` has links to a shared package store, and `scripts/run_comparator.sh`
+is used: it binds the store in the sandbox, sets a memory cap and writes `last_run.log`.
 
-**Result (2026-12-22, final tree after the quality pass): all 22 theorems accepted.** `last_run.log` ends with:
+**Result (2026-12-25): all 25 theorems accepted.** `last_run.log` ends with:
 
 ```
 Running Lean default kernel on solution

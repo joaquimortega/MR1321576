@@ -75,7 +75,7 @@
 /-- The polynomials `G_k` with `τ_{2k+1}(t, 1) = t G_k(t²)`: `G_0 = 1`, `G_1 = X - 3`,
 `G_{k+2} = (X - 2) G_{k+1} - G_k`. For `p = 2k + 1` prime this is the polynomial `h` of the proof of
 Proposition 4.2(c), divided by `2^{p-1}`. -/
-noncomputable def G : ℕ → ℤ[X]
+@[expose] noncomputable def G : ℕ → ℤ[X]
   | 0 => 1
   | 1 => X - 3
   | k + 2 => (X - 2) * G (k + 1) - G k

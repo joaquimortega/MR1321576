@@ -108,11 +108,11 @@ the product over the periodic orbits `γ`, with `x γ` any choice of a point in 
 The convergence is that of the product topology; as the coefficients are integers, every coefficient
 of the partial products is eventually constant. -/
 theorem hasProd_lefschetzZeta [CompactSpace M] [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) (x : orbits f → M) (hx : ∀ γ, x γ ∈ γ.1) :
+    (x : orbits f → M) (hx : ∀ γ, x γ ∈ γ.val) :
     HasProd (fun γ : orbits f =>
-      powInt (1 - C ((-1) ^ uMinus (derivAt I f^[γ.1.ncard] (x γ))) * (X : ℚ⟦X⟧) ^ γ.1.ncard)
-        ((-1) ^ (uPlus (derivAt I f^[γ.1.ncard] (x γ)) +
-          uMinus (derivAt I f^[γ.1.ncard] (x γ)) + 1)))
+      powInt (1 - C ((-1) ^ uMinus (derivAt I f^[γ.val.ncard] (x γ))) * (X : ℚ⟦X⟧) ^ γ.val.ncard)
+        ((-1) ^ (uPlus (derivAt I f^[γ.val.ncard] (x γ)) +
+          uMinus (derivAt I f^[γ.val.ncard] (x γ)) + 1)))
       (lefschetzZeta f)
 
 ```

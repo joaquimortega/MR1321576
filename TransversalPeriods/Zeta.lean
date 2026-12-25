@@ -3,8 +3,10 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.HomologyOne
-import TransversalPeriods.TheoremA
+module
+
+public import TransversalPeriods.HomologyOne
+public import TransversalPeriods.TheoremA
 
 /-!
 # The Lefschetz zeta function (Section 2)
@@ -22,6 +24,8 @@ See `blueprint/M10_Zeta.md`.
 * `sign det (1 + A) = (-1)^{u₋(A)}` needs no parity argument: the factor without real roots is
   reflected, `(-1)^{deg q} q(-X)` being again monic without roots.
 -/
+
+public section
 
 namespace TP
 
@@ -689,31 +693,30 @@ private theorem sign_detOneSub_orbit {f : M → M} (hf : IsTransversal I f) {γ 
 
 /-- The Lefschetz–Hopf formula sorted by orbits. -/
 private theorem lefschetzNumber_eq_finsum_orbits [CompactSpace M] [T2Space M] {f : C(M, M)}
-    (hf : IsTransversal I f) (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ}
-    (hm : 0 < m) (v : orbits f → ℚ)
-    (hv : ∀ γ : orbits f, ¬ γ.1.ncard ∣ m → v γ = 0)
-    (hv' : ∀ γ : orbits f, γ.1.ncard ∣ m → ∀ y ∈ γ.1,
-      v γ = γ.1.ncard * ((SignType.sign (detOneSub I f^[m] y) : ℤ) : ℚ)) :
+    (hf : IsTransversal I f) {m : ℕ} (hm : 0 < m) (v : orbits f → ℚ)
+    (hv : ∀ γ : orbits f, ¬ γ.val.ncard ∣ m → v γ = 0)
+    (hv' : ∀ γ : orbits f, γ.val.ncard ∣ m → ∀ y ∈ γ.val,
+      v γ = γ.val.ncard * ((SignType.sign (detOneSub I f^[m] y) : ℤ) : ℚ)) :
     lefschetzNumber (iter f m) = ∑ᶠ γ, v γ := by
   have hfin : (fixedPoints f^[m]).Finite := finite_fixedPoints_iterate hf hm
-  set T : Set (orbits f) := {γ | γ.1.ncard ∣ m}
-  have hsub : ∀ γ ∈ T, γ.1 ⊆ fixedPoints f^[m] := fun γ hγ y hy =>
-    (orbit_isPeriodicPt_iff γ.2 hy m).mpr hγ
+  set T : Set (orbits f) := {γ | γ.val.ncard ∣ m}
+  have hsub : ∀ γ ∈ T, γ.val ⊆ fixedPoints f^[m] := fun γ hγ y hy =>
+    (orbit_isPeriodicPt_iff γ.property hy m).mpr hγ
   have hT : T.Finite :=
     Set.Finite.of_finite_image (f := Subtype.val)
       (hfin.finite_subsets.subset (Set.image_subset_iff.mpr hsub)) Subtype.val_injective.injOn
-  have hunion : fixedPoints f^[m] = ⋃ γ ∈ T, γ.1 := by
+  have hunion : fixedPoints f^[m] = ⋃ γ ∈ T, γ.val := by
     refine Set.Subset.antisymm (fun y hy => ?_) (Set.iUnion₂_subset hsub)
     have hγ : {z | ∃ k : ℕ, z = f^[k] y} ∈ orbits f :=
       ⟨y, mk_mem_periodicPts hm hy, rfl⟩
     have hyγ : y ∈ {z | ∃ k : ℕ, z = f^[k] y} := ⟨0, rfl⟩
     exact Set.mem_iUnion₂.mpr ⟨⟨_, hγ⟩, (orbit_isPeriodicPt_iff hγ hyγ m).mp hy, hyγ⟩
-  have hdisj : T.PairwiseDisjoint fun γ => γ.1 := by
+  have hdisj : T.PairwiseDisjoint fun γ => γ.val := by
     intro a _ b _ hab
     refine Set.disjoint_left.mpr fun y hya hyb => hab (Subtype.ext ?_)
-    rw [(orbit_spec a.2 hya).2.1, (orbit_spec b.2 hyb).2.1]
+    rw [(orbit_spec a.property hya).2.1, (orbit_spec b.property hyb).2.1]
   have hfix : fixedPoints (iter f m) = fixedPoints f^[m] := rfl
-  rw [hLH m hm, hfix, hunion,
+  rw [hf.lefschetzHopf hm, hfix, hunion,
     finsum_mem_biUnion hdisj hT fun γ hγ => hfin.subset (hsub γ hγ)]
   have hsupp : Function.support v ⊆ T := fun γ hγ => by
     by_contra h
@@ -721,12 +724,12 @@ private theorem lefschetzNumber_eq_finsum_orbits [CompactSpace M] [T2Space M] {f
   rw [← finsum_mem_univ v, finsum_mem_inter_support_eq' v Set.univ T
     fun γ hγ => iff_of_true (Set.mem_univ _) (hsupp hγ)]
   refine finsum_mem_congr rfl fun γ hγ => ?_
-  have hfinγ : γ.1.Finite := hfin.subset (hsub γ hγ)
-  obtain ⟨x, -, hx⟩ := γ.2
-  have hxγ : x ∈ γ.1 := by
+  have hfinγ : γ.val.Finite := hfin.subset (hsub γ hγ)
+  obtain ⟨x, -, hx⟩ := γ.property
+  have hxγ : x ∈ γ.val := by
     rw [hx]
     exact ⟨0, rfl⟩
-  have hconst : ∀ y ∈ γ.1, ((SignType.sign (detOneSub I (iter f m) y) : ℤ) : ℚ) =
+  have hconst : ∀ y ∈ γ.val, ((SignType.sign (detOneSub I (iter f m) y) : ℤ) : ℚ) =
       ((SignType.sign (detOneSub I f^[m] x) : ℤ) : ℚ) := by
     intro y hy
     obtain ⟨j, hj⟩ := id hγ
@@ -734,7 +737,8 @@ private theorem lefschetzNumber_eq_finsum_orbits [CompactSpace M] [T2Space M] {f
       rw [h, mul_zero] at hj
       omega
     change ((SignType.sign (detOneSub I f^[m] y) : ℤ) : ℚ) = _
-    rw [hj, sign_detOneSub_orbit hf γ.2 hxγ hy hj0, sign_detOneSub_orbit hf γ.2 hxγ hxγ hj0]
+    rw [hj, sign_detOneSub_orbit hf γ.property hxγ hy hj0,
+      sign_detOneSub_orbit hf γ.property hxγ hxγ hj0]
   rw [finsum_mem_congr rfl hconst, hv' γ hγ x hxγ, finsum_mem_eq_finite_toFinset_sum _ hfinγ,
     Finset.sum_const, nsmul_eq_mul, Set.ncard_eq_toFinset_card _ hfinγ]
 
@@ -759,32 +763,32 @@ the product over the periodic orbits `γ`, with `x γ` any choice of a point in 
 The convergence is that of the product topology; as the coefficients are integers, every coefficient
 of the partial products is eventually constant. -/
 theorem hasProd_lefschetzZeta [CompactSpace M] [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) (x : orbits f → M) (hx : ∀ γ, x γ ∈ γ.1) :
+    (x : orbits f → M) (hx : ∀ γ, x γ ∈ γ.val) :
     HasProd (fun γ : orbits f =>
-      powInt (1 - C ((-1) ^ uMinus (derivAt I f^[γ.1.ncard] (x γ))) * (X : ℚ⟦X⟧) ^ γ.1.ncard)
-        ((-1) ^ (uPlus (derivAt I f^[γ.1.ncard] (x γ)) +
-          uMinus (derivAt I f^[γ.1.ncard] (x γ)) + 1)))
+      powInt (1 - C ((-1) ^ uMinus (derivAt I f^[γ.val.ncard] (x γ))) * (X : ℚ⟦X⟧) ^ γ.val.ncard)
+        ((-1) ^ (uPlus (derivAt I f^[γ.val.ncard] (x γ)) +
+          uMinus (derivAt I f^[γ.val.ncard] (x γ)) + 1)))
       (lefschetzZeta f) := by
-  set u : orbits f → ℕ → ℚ := fun γ m => if γ.1.ncard ∣ m then
-    (-1) ^ (uPlus (derivAt I f^[γ.1.ncard] (x γ)) + uMinus (derivAt I f^[γ.1.ncard] (x γ))) *
-      ((γ.1.ncard : ℚ) * ((-1) ^ uMinus (derivAt I f^[γ.1.ncard] (x γ))) ^ (m / γ.1.ncard))
+  set u : orbits f → ℕ → ℚ := fun γ m => if γ.val.ncard ∣ m then
+    (-1) ^ (uPlus (derivAt I f^[γ.val.ncard] (x γ)) + uMinus (derivAt I f^[γ.val.ncard] (x γ))) *
+      ((γ.val.ncard : ℚ) * ((-1) ^ uMinus (derivAt I f^[γ.val.ncard] (x γ))) ^ (m / γ.val.ncard))
     else 0
   have hfac : ∀ γ : orbits f,
-      powInt (1 - C ((-1) ^ uMinus (derivAt I f^[γ.1.ncard] (x γ))) * (X : ℚ⟦X⟧) ^ γ.1.ncard)
-        ((-1) ^ (uPlus (derivAt I f^[γ.1.ncard] (x γ)) +
-          uMinus (derivAt I f^[γ.1.ncard] (x γ)) + 1)) = zetaSeries (u γ) := fun γ =>
-    (zetaSeries_orbit_factor (orbit_ncard_pos γ.2 (hx γ)) _ _).symm
+      powInt (1 - C ((-1) ^ uMinus (derivAt I f^[γ.val.ncard] (x γ))) * (X : ℚ⟦X⟧) ^ γ.val.ncard)
+        ((-1) ^ (uPlus (derivAt I f^[γ.val.ncard] (x γ)) +
+          uMinus (derivAt I f^[γ.val.ncard] (x γ)) + 1)) = zetaSeries (u γ) := fun γ =>
+    (zetaSeries_orbit_factor (orbit_ncard_pos γ.property (hx γ)) _ _).symm
   have hsum : lefschetzZeta f = zetaSeries fun m => ∑ᶠ γ, u γ m := by
     refine zetaSeries_congr fun m hm => ?_
-    refine lefschetzNumber_eq_finsum_orbits hf hLH hm (fun γ => u γ m)
+    refine lefschetzNumber_eq_finsum_orbits hf hm (fun γ => u γ m)
       (fun γ h => ite_eq_right h) fun γ h y hy => ?_
     obtain ⟨j, hj⟩ := id h
     have hj0 : 0 < j := Nat.pos_of_ne_zero fun h0 => by
       rw [h0, mul_zero] at hj
       omega
-    have hdiv : m / γ.1.ncard = j := by
-      rw [hj, Nat.mul_div_cancel_left _ (orbit_ncard_pos γ.2 (hx γ))]
-    have hs := sign_detOneSub_orbit hf γ.2 (hx γ) hy hj0
+    have hdiv : m / γ.val.ncard = j := by
+      rw [hj, Nat.mul_div_cancel_left _ (orbit_ncard_pos γ.property (hx γ))]
+    have hs := sign_detOneSub_orbit hf γ.property (hx γ) hy hj0
     rw [← hj] at hs
     simp only [u]
     rw [ite_eq_left h, hs, hdiv]
@@ -797,9 +801,9 @@ theorem hasProd_lefschetzZeta [CompactSpace M] [T2Space M] {f : C(M, M)} (hf : I
   refine Set.Finite.of_finite_image (f := Subtype.val) (hfin.finite_subsets.subset ?_)
     Subtype.val_injective.injOn
   rintro _ ⟨γ, ⟨r, hr, hrd, h⟩, rfl⟩ y hy
-  have hdvd : γ.1.ncard ∣ r := by
+  have hdvd : γ.val.ncard ∣ r := by
     by_contra h'
     exact h (ite_eq_right h')
-  exact Set.mem_biUnion ⟨hr, hrd⟩ ((orbit_isPeriodicPt_iff γ.2 hy r).mpr hdvd)
+  exact Set.mem_biUnion ⟨hr, hrd⟩ ((orbit_isPeriodicPt_iff γ.property hy r).mpr hdvd)
 
 end TP

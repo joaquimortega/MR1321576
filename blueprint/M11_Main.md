@@ -24,18 +24,15 @@
 
 ```lean
 /-- **Theorem A.** Let `f` be a transversal map of a compact manifold with `l(f^m) ≠ 0`, `m ≥ 1`.
-(a) If `m` is odd then `m ∈ Per(f)`.  (b) If `m` is even then `{m/2, m} ∩ Per(f) ≠ ∅`.
-The Lefschetz–Hopf formula for the iterates of `f` is assumed. -/
-theorem theoremA {f : C(M, M)} (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m)
+(a) If `m` is odd then `m ∈ Per(f)`.  (b) If `m` is even then `{m/2, m} ∩ Per(f) ≠ ∅`. -/
+theorem theoremA {f : C(M, M)} (hf : IsTransversal I f) {m : ℕ} (hm : 0 < m)
     (h : lefschetzPeriod f m ≠ 0) :
     (Odd m → m ∈ periods f) ∧ (Even m → (({m / 2, m} : Set ℕ) ∩ periods f).Nonempty)
 
 /-- For a transversal map of a manifold with the homology (1), the trace and the determinant of
 `f_{*1}` are integers; so the hypotheses `trace = t`, `det = d` with `t, d ∈ ℤ` below are no
 restriction. -/
-theorem trace_det_integers {f : C(M, M)} (hM : HasHomologyOne M) (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) :
+theorem trace_det_integers {f : C(M, M)} (hM : HasHomologyOne M) (hf : IsTransversal I f) :
     ∃ t d : ℤ, LinearMap.trace ℚ (Homology M 1) (homologyMap f 1) = t ∧
       LinearMap.det (homologyMap f 1) = d
 

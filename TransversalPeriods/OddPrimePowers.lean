@@ -3,9 +3,11 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.Lucas
-import TransversalPeriods.PowersOfTwo
-import TransversalPeriods.Thue
+module
+
+public import TransversalPeriods.Lucas
+public import TransversalPeriods.PowersOfTwo
+public import TransversalPeriods.Thue
 
 /-!
 # Powers of odd primes (Propositions 4.2, 4.7(b), Lemma 4.5, Theorem D(c), (d), (e))
@@ -22,6 +24,8 @@ See `blueprint/M07_OddPrimePowers.md`.
   are stated with `(2a, b)`, a solution of `x³ - 12 y³ = ∓4`, and `t = 6b³ ∓ 1`.
 -/
 
+public section
+
 namespace TP
 
 open Polynomial
@@ -29,7 +33,7 @@ open Polynomial
 /-- The polynomials `G_k` with `τ_{2k+1}(t, 1) = t G_k(t²)`: `G_0 = 1`, `G_1 = X - 3`,
 `G_{k+2} = (X - 2) G_{k+1} - G_k`. For `p = 2k + 1` prime this is the polynomial `h` of the proof of
 Proposition 4.2(c), divided by `2^{p-1}`. -/
-noncomputable def G : ℕ → ℤ[X]
+@[expose] noncomputable def G : ℕ → ℤ[X]
   | 0 => 1
   | 1 => X - 3
   | k + 2 => (X - 2) * G (k + 1) - G k

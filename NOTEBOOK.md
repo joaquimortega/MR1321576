@@ -106,14 +106,18 @@ p. 4801: "`l(f^{3^n}) = (λ₁^{3^n}+λ₂^{3^n}) - (λ₁^{3^{n-1}}+λ₂^{3^{n
 
 **N-24 (S, p. 4801, Lemma 4.6 and Prop. 4.7).** Lemma 4.6 is used only for `t(t-1) = 2D^s` (elementary for `4 ∣ s`) and `t² - 1 = 3D^s`, `3 ∣ s`, which reduces to the cubic forms `a³ - 3b³`, `a³ - 6b³`, `a³ - 12b³`.
 
-## What the formalization assumes or leaves out
+## What the formalization proves from the literature or leaves out
 
-**N-30 (assumption).** The Lefschetz–Hopf formula `L(g) = ∑_{g x = x} sign det(1 - dg(x))` is a hypothesis (`LefschetzHopf`), for the iterates `g = f^m`, `m ≥ 1`. It is used in Theorem A, Corollaries C and E, Prop. 2.1, Dold's congruence and
-`trace_det_integers`; not in Theorems B and D, the product formula (2), or the rational expression of `Z_f`. It is true for every `C¹` map of a compact `C¹` manifold into its interior with nondegenerate fixed points, for every model with corners.
-It is an equality for one map, and the deductions from it do not use that the charts are `C¹` compatible (`IsManifold I 1 M`), so this is not assumed in Theorem A; it is part of the definition of `ForcesPeriod`.
-Every pair `(t,d) ∈ ℤ²` is realized by a transversal map of a disc with two holes, so `ForcesPeriod` is not vacuous; this is not proved in Lean.
+**N-30 (C; quoted in the paper, now proved).** The Lefschetz–Hopf formula `L(g) = ∑_{g x = x} sign det(1 - dg(x))` was a hypothesis of the first version of the formalization, for the iterates `g = f^m`; now it is
+the theorem `lefschetzHopf`, and Theorem A, Corollaries C and E, Prop. 2.1, Dold's congruence and `trace_det_integers` have no hypothesis from the literature. It holds for every compact Hausdorff `M` with charts in a finite dimensional model with corners and every
+continuous `g` whose fixed points are in the interior, with `g` differentiable there and `det(1 - dg(x)) ≠ 0`. The charts need not be `C¹` compatible, so `IsManifold I 1 M` is not assumed in Theorem A; it is part of the definition of `ForcesPeriod`.
+Every pair `(t,d) ∈ ℤ²` should be realized by a transversal map of a disc with two holes (a self-map with the given action on `H_1`, made transversal by a small perturbation), so `ForcesPeriod` is not vacuous; this is not proved in Lean.
 
-**N-31 (assumption).** The rational expression of `Z_f` (p. 4785) is proved for spaces with finite dimensional homology that vanishes in high degrees. For compact manifolds this is automatic, but Mathlib does not have it.
+**N-31 (C).** The rational expression of `Z_f` (p. 4785) is proved for spaces with finite dimensional homology that vanishes in high degrees. Compact manifolds have both properties: `finite_homology`, `exists_subsingleton_homology`.
+
+**N-35 (S, Lefschetz–Hopf for manifolds with boundary).** The route through Euclidean neighbourhood retracts is classical (Hanner, Dold). Other proofs treat a manifold with boundary through its double or a collar, and a `C¹` manifold through a compatible `C^∞` structure and a tubular neighbourhood. None is needed here. The model
+`H` of a manifold with corners is a retract of the vector space `E`, so chart domains have the neighbourhood extension property (Tietze), it passes to finite unions of open sets (Hanner), and `M` embeds in a Euclidean space. So `M` itself, boundary
+included, is a compact Euclidean neighbourhood retract, for which Lefschetz number and fixed point index agree (Dold). Differentiability is used only at the fixed points, which are in the interior. Lean: `isEuclideanNeighborhoodRetract_of_compactSpace`.
 
 **N-32 (left out).** The Appendix; the list of surfaces on p. 4781 (see N-05); the existence of circle maps of each degree with a prescribed set of periods; Lemma 4.6 (quoted from [Mo]) in full generality (the two cases used are proved, N-24).
 Manifolds are in `Type` (universe 0).

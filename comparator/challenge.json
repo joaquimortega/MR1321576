@@ -1,0 +1,32 @@
+{
+ "root": "TransversalPeriods",
+ "challenge": "TPChallenge",
+ "solution": "TPSolution",
+ "theorems": [
+  "TP.lefschetzHopf",
+  "TP.theoremA",
+  "TP.trace_det_integers",
+  "TP.theoremB",
+  "TP.corollaryC",
+  "TP.lefschetzPeriod_eq_zero_iff",
+  "TP.theoremD_a",
+  "TP.theoremD_a_printed_false",
+  "TP.theoremD_b",
+  "TP.theoremD_c",
+  "TP.theoremD_d",
+  "TP.theoremD_e",
+  "TP.theoremD_f",
+  "TP.corollaryE",
+  "TP.conjecture_printed_false",
+  "TP.conjecture_two_pow",
+  "TP.lefschetzNumber_eq_sum",
+  "TP.dold_dvd",
+  "TP.hasProd_zetaSeries",
+  "TP.exists_subsingleton_homology",
+  "TP.finite_homology",
+  "TP.lefschetzZeta_mul_prod",
+  "TP.hasProd_lefschetzZeta",
+  "TP.circle_eq_zero_iff",
+  "TP.thue"
+ ]
+}

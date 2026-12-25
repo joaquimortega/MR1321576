@@ -3,7 +3,9 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.Tau
+module
+
+public import TransversalPeriods.Tau
 
 /-!
 # Lefschetz numbers of maps of spaces with the homology (1)
@@ -11,6 +13,8 @@ import TransversalPeriods.Tau
 `L(f^m) = 1 - (λ₁^m + λ₂^m)`, hence `l(f^m) = P_m(t, d)`; integrality of `t` and `d`.
 See `blueprint/M08_HomologyOne.md`.
 -/
+
+public section
 
 namespace TP
 

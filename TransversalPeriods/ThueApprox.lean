@@ -3,7 +3,9 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.Defs
+module
+
+public import TransversalPeriods.Defs
 
 /-!
 # Thue's theorem on the approximation of algebraic integers
@@ -12,6 +14,8 @@ If `α` is a root of a monic irreducible `h ∈ ℤ[X]` of degree `n ≥ 3`, the
 finitely many coprime pairs `(p, q)`, `q > 0`, satisfy `|p - α q| ≤ C / q^{n-1}`.
 See `blueprint/M05_Thue.md`.
 -/
+
+public section
 
 namespace TP
 
@@ -152,9 +156,9 @@ private lemma norm_auxMatrix_le {h : ℤ[X]} (hm : h.Monic) (h0 : h.natDegree �
   intro e s
   have hz : |auxMatrix h l N e s| ≤ (2 * H) ^ N := by
     rcases s with i | i
-    · exact key i e.1 _ _ i.2 (by omega)
+    · exact key i e.1 _ _ i.isLt (by omega)
     · simp only [auxMatrix, Matrix.of_apply, Sum.elim_inr, abs_neg]
-      exact key i e.1 _ _ i.2 (by omega)
+      exact key i e.1 _ _ i.isLt (by omega)
   rw [Int.norm_eq_abs]
   exact_mod_cast hz
 
@@ -303,8 +307,8 @@ theorem exists_aux_polynomials {h : ℤ[X]} (hm : h.Monic) (h0 : h.natDegree ≠
   have ht' : (Sum.elim (fun i : Fin N => a i) fun i : Fin N => b i) = t := by
     funext s
     rcases s with i | i
-    · exact dite_eq_left i.2
-    · exact dite_eq_left i.2
+    · exact dite_eq_left i.isLt
+    · exact dite_eq_left i.isLt
   have hNpos : 0 < N := Nat.mul_pos (Nat.mul_pos three_pos (Nat.pos_of_ne_zero h0))
     (Nat.pos_of_ne_zero hl)
   have hdeg : ∀ c : ℕ → ℤ, (∑ i ∈ Finset.range N, monomial i (c i)).natDegree < N := by
@@ -336,7 +340,7 @@ theorem exists_aux_polynomials {h : ℤ[X]} (hm : h.Monic) (h0 : h.natDegree ≠
       ∀ i : Fin N, c i = 0 := by
     intro c hc i
     have := hcoeff c i
-    rwa [hc, coeff_zero, ite_eq_left i.2, eq_comm] at this
+    rwa [hc, coeff_zero, ite_eq_left i.isLt, eq_comm] at this
   rcases s with i | i
   · exact key a hcon.1 i
   · exact key b hcon.2 i
@@ -877,7 +881,7 @@ private lemma lower_bound {F : ℤ[X]} {N : ℕ} (hF : F.natDegree ≤ N) {p q :
   have key : ∀ (K : Type) [Field K] [CharZero K],
       (z : K) = (q : K) ^ N * (F.map (Int.castRingHom K)).eval ((p : K) / q) := by
     intro K _ _
-    have hq' : (q : K) ≠ 0 := Int.cast_ne_zero.mpr hq.ne'
+    have _ : (q : K) ≠ 0 := Int.cast_ne_zero.mpr hq.ne'
     rw [eval_eq_sum_range' (n := N + 1) (natDegree_map_le.trans_lt (by omega)), Finset.mul_sum,
       hz, Int.cast_sum]
     refine Finset.sum_congr rfl fun i hi => ?_

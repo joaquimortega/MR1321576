@@ -3,7 +3,9 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.Defs
+module
+
+public import TransversalPeriods.Defs
 
 /-!
 # The polynomials `Q_m` (Section 3, Lemmas 3.1–3.6 and Proposition 3.4)
@@ -18,6 +20,8 @@ See `blueprint/M01_QPoly.md`.
   squarefree divisor of `n²` divides `n`.
 * In Lemma 3.6(c) the case `rad m = 2` is treated separately (NOTEBOOK N-08).
 -/
+
+public section
 
 namespace TP
 

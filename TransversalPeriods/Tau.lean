@@ -3,7 +3,9 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.QPoly
+module
+
+public import TransversalPeriods.QPoly
 
 /-!
 # The polynomials `τ_r` and `P_m` (Section 4: Lemmas 4.1, 4.3, Corollary 4.4; Theorem D(a), (f))
@@ -15,6 +17,8 @@ See `blueprint/M02_Tau.md`.
 * The periodic formulas for `τ_r(0, 1)`, `τ_r(1, 1)`, `τ_r(-1, 1)` hold for all `r`, including
   `r = 0`, so they are proved by a single two-step induction.
 -/
+
+public section
 
 namespace TP
 

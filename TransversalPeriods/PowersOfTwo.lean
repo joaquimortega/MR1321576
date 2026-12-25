@@ -3,7 +3,9 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.RealCase
+module
+
+public import TransversalPeriods.RealCase
 
 /-!
 # Powers of two: `Z_2`, `Z_4`, `Z_{2^n}` (Propositions 4.2(a), 4.7(a), 4.8, Theorem D(b))
@@ -16,6 +18,8 @@ quoted in the paper, and determines `Z_{2^n}` for all `n ≥ 3`.  See `blueprint
 `sq_eq_one_add_eight_fourth` is placed after `sq_le_one_of_mul_pred_eq_two_fourth`, which its proof
 uses.
 -/
+
+public section
 
 namespace TP
 

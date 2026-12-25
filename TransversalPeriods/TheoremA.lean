@@ -3,7 +3,10 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.Tau
+module
+
+public import TransversalPeriods.LefschetzHopf.Formula
+public import TransversalPeriods.Tau
 
 /-!
 # Theorem A: Lefschetz numbers of period `m` and periodic points
@@ -21,6 +24,8 @@ The proof goes directly from the Lefschetz–Hopf formula for the iterates to a 
 * `mem_periods_iff` and `dvd_finsum_perPts` use no topology on `M`; they come before the
   manifold variables.
 -/
+
+public section
 
 namespace TP
 
@@ -188,7 +193,7 @@ section PeriodicPoints
 variable {M : Type}
 
 /-- The points of minimal period `m`. -/
-def perPts (f : M → M) (m : ℕ) : Set M := {x | minimalPeriod f x = m}
+@[expose] def perPts (f : M → M) (m : ℕ) : Set M := {x | minimalPeriod f x = m}
 
 /-- `Per(f)` in terms of `minimalPeriod`. -/
 theorem mem_periods_iff {f : M → M} {m : ℕ} : m ∈ periods f ↔ 0 < m ∧ (perPts f m).Nonempty := by
@@ -409,9 +414,8 @@ private theorem sign_detOneSub_iterate [FiniteDimensional ℝ E] {f : M → M}
     ring
 
 /-- `l(f^m)` as a sum over `Fix(f^m)`, sorted by the minimal period. -/
-private theorem lefschetzPeriod_eq_sum_fix [FiniteDimensional ℝ E] {f : C(M, M)}
-    (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m)
+private theorem lefschetzPeriod_eq_sum_fix [FiniteDimensional ℝ E] [CompactSpace M]
+    [T2Space M] {f : C(M, M)} (hf : IsTransversal I f) {m : ℕ} (hm : 0 < m)
     (S : Finset M) (hS : ∀ x, x ∈ S ↔ x ∈ fixedPoints f^[m]) :
     lefschetzPeriod f m = ((∑ x ∈ S,
       ((SignType.sign (LinearMap.det (1 - derivAt I f^[minimalPeriod f x] x)) : ℤ) *
@@ -429,7 +433,7 @@ private theorem lefschetzPeriod_eq_sum_fix [FiniteDimensional ℝ E] {f : C(M, M
       rw [Finset.coe_filter]
       refine ⟨fun h => ⟨(hS x).mpr ?_, h⟩, fun h => h.2⟩
       exact IsPeriodicPt.trans_dvd (f := f) h (Nat.dvd_of_mem_divisors hr)
-    rw [hLH r hr0, hset, finsum_mem_coe_finset, ← Finset.sum_filter, Int.cast_sum]
+    rw [hf.lefschetzHopf hr0, hset, finsum_mem_coe_finset, ← Finset.sum_filter, Int.cast_sum]
     rfl
   unfold lefschetzPeriod
   rw [← Nat.sum_div_divisors]
@@ -455,8 +459,7 @@ private theorem lefschetzPeriod_eq_sum_fix [FiniteDimensional ℝ E] {f : C(M, M
 /-- The formula for `l(f^m)`: only the points of period `m`, and of period `m/2` if `m` is even,
 contribute. -/
 theorem lefschetzPeriod_eq_sum [FiniteDimensional ℝ E] [CompactSpace M]
-    [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m) :
+    [T2Space M] {f : C(M, M)} (hf : IsTransversal I f) {m : ℕ} (hm : 0 < m) :
     lefschetzPeriod f m =
       ((∑ᶠ x ∈ perPts f m, (SignType.sign (detOneSub I f^[m] x) : ℤ) +
         if Even m then ∑ᶠ x ∈ perPts f (m / 2), ((SignType.sign (detOneSub I f^[m] x) : ℤ) -
@@ -477,7 +480,7 @@ theorem lefschetzPeriod_eq_sum [FiniteDimensional ℝ E] [CompactSpace M]
       derivAt I f^[m] x = derivAt I f^[minimalPeriod f x] x ^ j := by
     intro x j h
     rw [← derivAt_iterate_mul hf.contMDiff (isPeriodicPt_minimalPeriod f x), h]
-  rw [lefschetzPeriod_eq_sum_fix hf hLH hm S hS, Finset.sum_add_distrib]
+  rw [lefschetzPeriod_eq_sum_fix hf hm S hS, Finset.sum_add_distrib]
   congr 2
   · rw [hper m dvd_rfl, Finset.sum_filter]
     refine Finset.sum_congr rfl fun x _ => ?_
@@ -497,11 +500,10 @@ theorem lefschetzPeriod_eq_sum [FiniteDimensional ℝ E] [CompactSpace M]
 
 /-- **Theorem A**, both parts. -/
 theorem mem_periods_of_lefschetzPeriod_ne_zero [FiniteDimensional ℝ E]
-    [CompactSpace M] [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m)
+    [CompactSpace M] [T2Space M] {f : C(M, M)} (hf : IsTransversal I f) {m : ℕ} (hm : 0 < m)
     (h : lefschetzPeriod f m ≠ 0) :
     (Odd m → m ∈ periods f) ∧ (Even m → (({m / 2, m} : Set ℕ) ∩ periods f).Nonempty) := by
-  rw [lefschetzPeriod_eq_sum hf hLH hm] at h
+  rw [lefschetzPeriod_eq_sum hf hm] at h
   have hzero : ∀ k, 0 < k → k ∉ periods f → perPts f k = ∅ := fun k hk hn =>
     Set.not_nonempty_iff_eq_empty.mp fun hne => hn (mem_periods_iff.mpr ⟨hk, hne⟩)
   constructor
@@ -522,13 +524,13 @@ theorem mem_periods_of_lefschetzPeriod_ne_zero [FiniteDimensional ℝ E]
 
 /-- Dold's congruence for transversal maps (quoted on p. 4780): `m` divides `l(f^m)`. -/
 theorem dold_dvd [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M]
-    {f : C(M, M)} (hf : IsTransversal I f) (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m))
+    {f : C(M, M)} (hf : IsTransversal I f)
     {m : ℕ} (hm : 0 < m) : ∃ z : ℤ, lefschetzPeriod f m = (m * z : ℤ) := by
   suffices h : (m : ℤ) ∣ ∑ᶠ x ∈ perPts f m, (SignType.sign (detOneSub I f^[m] x) : ℤ) +
       if Even m then ∑ᶠ x ∈ perPts f (m / 2), ((SignType.sign (detOneSub I f^[m] x) : ℤ) -
         (SignType.sign (detOneSub I f^[m / 2] x) : ℤ)) else 0 by
     obtain ⟨z, hz⟩ := h
-    exact ⟨z, by rw [lefschetzPeriod_eq_sum hf hLH hm, hz]⟩
+    exact ⟨z, by rw [lefschetzPeriod_eq_sum hf hm, hz]⟩
   have hfix : ∀ k, k ∣ m → ∀ x ∈ perPts f k, f^[m] x = x := fun k hk x hx =>
     isPeriodicPt_iff_minimalPeriod_dvd.mpr ((dvd_of_eq hx).trans hk)
   have hfin : ∀ k, k ∣ m → (perPts f k).Finite := fun k hk =>
@@ -569,11 +571,10 @@ theorem dold_dvd [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M]
 
 /-- The Lefschetz numbers of the iterates of a transversal map are integers. -/
 theorem exists_int_lefschetzNumber [FiniteDimensional ℝ E] [CompactSpace M]
-    [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m) :
+    [T2Space M] {f : C(M, M)} (hf : IsTransversal I f) {m : ℕ} (hm : 0 < m) :
     ∃ z : ℤ, lefschetzNumber (iter f m) = z := by
   have hfin : (fixedPoints (iter f m)).Finite := finite_fixedPoints_iterate hf hm
   refine ⟨∑ x ∈ hfin.toFinset, (SignType.sign (detOneSub I (iter f m) x) : ℤ), ?_⟩
-  rw [hLH m hm, finsum_mem_eq_finite_toFinset_sum _ hfin, Int.cast_sum]
+  rw [hf.lefschetzHopf hm, finsum_mem_eq_finite_toFinset_sum _ hfin, Int.cast_sum]
 
 end TP

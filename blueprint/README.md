@@ -1,7 +1,7 @@
 # Blueprint
 
 Formalization of Guillamon–Jarque–Llibre–Ortega–Torregrosa, *Periods for transversal maps via Lefschetz numbers for periodic
-points*, Trans. AMS 347 (1995). Lean `v4.36.0`, Mathlib `v4.36.0`. The scanned journal PDF `literature/1995TAMS.pdf` is authoritative.
+points*, Trans. AMS 347 (1995). Lean `v4.37.0-rc2`, with Mathlib, Tau Ceti and AnalysisToolkit `v0.4.0`. The scanned journal PDF `literature/1995TAMS.pdf` is authoritative.
 The TeX `literature/lef5.tex` is an earlier version (no Appendix, some different numbers). **The scan lacks p. 4798**
 (PDF page 21 repeats p. 4788), so for that page the TeX is the only source.
 
@@ -18,15 +18,15 @@ The TeX `literature/lef5.tex` is an earlier version (no Appendix, some different
 | M06 | `Lucas` | Cohn's theorem, `Z_5` | M02 |
 | M07 | `OddPrimePowers` | Lemma 4.5, Prop. 4.2, 4.7(b), Theorem D(c)–(e) | M02, M03, M05, M06 |
 | M08 | `HomologyOne` | `l(f^m) = P_m(t,d)`, integrality | M02 |
-| M09 | `TheoremA` | Theorem A, Dold's congruence | M02 |
+| M09 | `TheoremA` | Theorem A, Dold's congruence | M02, M12 |
 | M10 | `Zeta` | Prop. 2.1, (2), rational zeta function | M08, M09 |
+| M12 | `LefschetzHopf/` | the Lefschetz–Hopf formula; ENRs; finite homology | Defs |
 | M11 | `Main` | Theorems A, B, D, Corollaries C, E, refutations | all |
 
 ## 2. Design decisions
 
-1. **What is assumed.** The Lefschetz–Hopf trace formula (`TP.LefschetzHopf`) for the iterates of the map. The paper uses it through Franks'
-   Prop. 2.1. Mathlib has singular homology but no fixed point theory. It is an explicit hypothesis of each result on periods, never an axiom.
-   Nothing else quoted from the literature is assumed: Thue, Cohn, Ljunggren's cases and Niven's theorem are proved or avoided.
+1. **Nothing from the literature is assumed.** The Lefschetz–Hopf trace formula, which the paper uses through Franks' Prop. 2.1, was a hypothesis of the first
+   version; it is now proved (M12), from the fixed point index of Tau Ceti. Thue, Cohn, Ljunggren's cases and Niven's theorem are proved or avoided.
 2. **Homology** is Mathlib's singular homology with `ℚ` coefficients. `L(f)` is a `finsum` over all degrees.
 3. **Integrality** of `t, d` ("corresponding to some `2×2` integral matrix") is derived (`trace_det_integers`), not assumed.
 4. **Corollaries** are stated with `ForcesPeriod t d A`, which quantifies over all manifolds and maps, so that "except for a finite number of
@@ -39,6 +39,6 @@ The TeX `literature/lef5.tex` is an earlier version (no Appendix, some different
 
 ## 3. Pinned statements
 
-All statements in the scaffold (tag `scaffold-reviewed`) are frozen; `python3 scripts/check_statements.py scaffold-reviewed` checks it.
+The statements of the scaffold (tag `scaffold-reviewed`) were frozen. The only later change is that the hypothesis `LefschetzHopf` was removed (M12).
 The main results are those of `Main.lean`, `Zeta.lean` (`hasProd_lefschetzZeta`, `hasProd_zetaSeries`, `lefschetzZeta_mul_prod`), `TheoremA.lean`
 (`dold_dvd`, `finite_fixedPoints_iterate`) and `Thue.lean` (`thue`).

@@ -3,7 +3,9 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.Tau
+module
+
+public import TransversalPeriods.Tau
 
 /-!
 # Squares in the Lucas sequence and `Z_5` (Proposition 4.2(c), second part)
@@ -11,6 +13,8 @@ import TransversalPeriods.Tau
 Cohn's theorem that `t⁴ + 4 = 5b²` only for `t² ∈ {1, 4}`.  The Lucas numbers are
 `τ_n(1, -1)`.  See `blueprint/M06_Lucas.md`.
 -/
+
+public section
 
 namespace TP
 

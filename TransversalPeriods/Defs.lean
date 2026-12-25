@@ -22,14 +22,13 @@ by `lake comparator`), so it must stay free of project imports.
 
 * `H_k(M; ℚ)` is Mathlib's singular homology with coefficients `ℚ` (`TP.Homology`).
 * The Lefschetz number is `L(f) = ∑ (-1)^k trace (f_{*k})`, a `finsum` over all `k : ℕ`; for a
-  compact manifold of dimension `n` the terms with `k > n` vanish.
+  compact manifold only finitely many terms are nonzero (`TP.exists_subsingleton_homology`).
 * `TP.lefschetzPeriod f m` is the paper's `l(f^m) = ∑_{r ∣ m} μ(r) L(f^{m/r})`.
 * `TP.P m t d` is the paper's `P_m(t, d)`: `l(f^m)` as a polynomial in the trace `t` and the
   determinant `d` of `f_{*1}`, for `M` with the homology (1).  It is defined over every commutative
   ring, so that it can be evaluated at integers and at the variables of a polynomial ring.
-* The Lefschetz–Hopf trace formula, which the paper uses through Franks' Proposition 2.1, is not in
-  Mathlib.  It is the hypothesis `TP.LefschetzHopf`, stated for one map; the results on periods
-  assume it for the iterates of the map under study.
+* `TP.LefschetzHopf` is the statement of the Lefschetz–Hopf trace formula for one map, which the
+  paper uses through Franks' Proposition 2.1.  It is a theorem, `TP.lefschetzHopf`.
 -/
 
 @[expose] public noncomputable section
@@ -114,9 +113,8 @@ structure IsTransversal (f : M → M) : Prop where
 
 /-- The **Lefschetz–Hopf trace formula** for one map `g`: `L(g) = ∑_{g x = x} sign det (1 - dg(x))`.
 It holds for every `C¹` map `g` of a compact manifold into its interior with
-`det (1 - dg(x)) ≠ 0` at all fixed points.  Mathlib has no fixed point theory; this is the only
-result that the formalization assumes.  (That the charts of `M` are `C¹` compatible is needed for
-the truth of the formula, not for the deductions from it; see NOTEBOOK N-30.) -/
+`det (1 - dg(x)) ≠ 0` at all fixed points.  `TP.lefschetzHopf` proves it for continuous `g` that
+are differentiable at the fixed points, all of them in the interior. -/
 def LefschetzHopf (g : C(M, M)) : Prop :=
   lefschetzNumber g = ∑ᶠ x ∈ fixedPoints g, ((SignType.sign (detOneSub I g x) : ℤ) : ℚ)
 
@@ -164,14 +162,14 @@ def conjecturedZ (m : ℕ) : Set (ℤ × ℤ) :=
 /-! ### Forced periods -/
 
 /-- `ForcesPeriod t d A`: every transversal map `f : M → M` of a compact `C¹` manifold `M` with the
-rational homology (1), for whose iterates the Lefschetz–Hopf formula holds and such that `f_{*1}`
-has trace `t` and determinant `d`, has a periodic point with period in `A`. -/
+rational homology (1), such that `f_{*1}` has trace `t` and determinant `d`, has a periodic point
+with period in `A`. -/
 def ForcesPeriod (t d : ℤ) (A : Set ℕ) : Prop :=
   ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (H : Type) [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     (M : Type) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] [CompactSpace M]
     [T2Space M] (f : C(M, M)),
-    HasHomologyOne M → IsTransversal I f → (∀ m, 0 < m → LefschetzHopf I (iter f m)) →
+    HasHomologyOne M → IsTransversal I f →
     LinearMap.trace ℚ (Homology M 1) (homologyMap f 1) = t →
     LinearMap.det (homologyMap f 1) = d →
     (A ∩ periods f).Nonempty

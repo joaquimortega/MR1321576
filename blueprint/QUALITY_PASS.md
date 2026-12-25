@@ -91,3 +91,13 @@ no header; it was left as it was.
 Blueprint: M02, M03, M05 and M09 got a short "Quality pass" note (their bodies were not
 rewritten); `STATUS.md` now marks the implementation as done. Its other unchecked items are the
 coordinator's and were not examined.
+
+## Update of December 2026: Lean v4.37.0-rc2 and the Lefschetz–Hopf formula
+
+The numbers above are those of the first version (Lean v4.36.0). Since then:
+
+* New files `LefschetzHopf/{ManifoldENR,PolyhedraENR,LocalIndex,Formula,Homology}.lean` (M12); the hypothesis `LefschetzHopf` was removed from all the theorems.
+* All the files are Lean `module`s; two definitions, `G` and `perPts`, are `@[expose]`.
+* Linters of the new version: `Fin` and `Subtype` projections by name (`isLt`, `val`, `property`) in `ThueApprox` and `Zeta`.
+* `PolyhedraENR.lean` is vendored from Tau Ceti; its statements are not changed.
+* `#lint in TransversalPeriods`: 0 errors in 400 declarations, 14 linters. Build without warnings.

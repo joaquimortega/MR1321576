@@ -8,7 +8,7 @@ Paper pp. 4780, 4784–4785. **Depends on** Defs, M02 (`sum_moebius_dvd`). **Pro
 congruence, finiteness of `Fix(f^m)`.
 
 The paper derives Theorem A from Franks' Proposition 2.1 and comparison of formal products. Here Theorem A follows directly from
-`L(f^m) = ∑_{x ∈ Fix f^m} sign det(1 - df^m(x))` (hypothesis `LefschetzHopf`) by Möbius inversion. Prop. 2.1 is proved in M10.
+`L(f^m) = ∑_{x ∈ Fix f^m} sign det(1 - df^m(x))` (`IsTransversal.lefschetzHopf`, M12) by Möbius inversion. Prop. 2.1 is proved in M10.
 
 ## Linear algebra
 
@@ -104,7 +104,7 @@ theorem sign_det_one_sub_pow_of_even (A : E →ₗ[ℝ] E) {k : ℕ} (hk : Even 
     SignType.sign (LinearMap.det (1 - A ^ k)) = SignType.sign (LinearMap.det (1 - A ^ 2))
 
 /-- The points of minimal period `m`. -/
-def perPts (f : M → M) (m : ℕ) : Set M := {x | minimalPeriod f x = m}
+@[expose] def perPts (f : M → M) (m : ℕ) : Set M := {x | minimalPeriod f x = m}
 
 /-- `Per(f)` in terms of `minimalPeriod`. -/
 theorem mem_periods_iff {f : M → M} {m : ℕ} : m ∈ periods f ↔ 0 < m ∧ (perPts f m).Nonempty
@@ -147,8 +147,7 @@ theorem finite_fixedPoints_iterate [FiniteDimensional ℝ E] [CompactSpace M]
 /-- The formula for `l(f^m)`: only the points of period `m`, and of period `m/2` if `m` is even,
 contribute. -/
 theorem lefschetzPeriod_eq_sum [FiniteDimensional ℝ E] [CompactSpace M]
-    [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m) :
+    [T2Space M] {f : C(M, M)} (hf : IsTransversal I f) {m : ℕ} (hm : 0 < m) :
     lefschetzPeriod f m =
       ((∑ᶠ x ∈ perPts f m, (SignType.sign (detOneSub I f^[m] x) : ℤ) +
         if Even m then ∑ᶠ x ∈ perPts f (m / 2), ((SignType.sign (detOneSub I f^[m] x) : ℤ) -
@@ -156,20 +155,18 @@ theorem lefschetzPeriod_eq_sum [FiniteDimensional ℝ E] [CompactSpace M]
 
 /-- **Theorem A**, both parts. -/
 theorem mem_periods_of_lefschetzPeriod_ne_zero [FiniteDimensional ℝ E]
-    [CompactSpace M] [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m)
+    [CompactSpace M] [T2Space M] {f : C(M, M)} (hf : IsTransversal I f) {m : ℕ} (hm : 0 < m)
     (h : lefschetzPeriod f m ≠ 0) :
     (Odd m → m ∈ periods f) ∧ (Even m → (({m / 2, m} : Set ℕ) ∩ periods f).Nonempty)
 
 /-- Dold's congruence for transversal maps (quoted on p. 4780): `m` divides `l(f^m)`. -/
 theorem dold_dvd [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M]
-    {f : C(M, M)} (hf : IsTransversal I f) (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m))
+    {f : C(M, M)} (hf : IsTransversal I f)
     {m : ℕ} (hm : 0 < m) : ∃ z : ℤ, lefschetzPeriod f m = (m * z : ℤ)
 
 /-- The Lefschetz numbers of the iterates of a transversal map are integers. -/
 theorem exists_int_lefschetzNumber [FiniteDimensional ℝ E] [CompactSpace M]
-    [T2Space M] {f : C(M, M)} (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m) :
+    [T2Space M] {f : C(M, M)} (hf : IsTransversal I f) {m : ℕ} (hm : 0 < m) :
     ∃ z : ℤ, lefschetzNumber (iter f m) = z
 
 ```

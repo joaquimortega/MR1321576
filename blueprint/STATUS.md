@@ -5,3 +5,4 @@
 - [x] implementation (Sonnet agents, worktrees ../wt-tp/*)
 - [x] corrected paper `fixed/` (paper.tex, paper_red.tex; only paper.pdf committed)
 - [x] comparator, formalization.yaml, README, quality pass, private GitHub repo
+- [x] December 2026: Lean v4.37.0-rc2; the Lefschetz–Hopf formula proved (M12) and its hypothesis removed; review rv4

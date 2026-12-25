@@ -3,8 +3,10 @@ Copyright (c) 2026 Joaquim Ortega-Cerdà. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joaquim Ortega-Cerdà
 -/
-import TransversalPeriods.OddPrimePowers
-import TransversalPeriods.Zeta
+module
+
+public import TransversalPeriods.OddPrimePowers
+public import TransversalPeriods.Zeta
 
 /-!
 # Main theorems: Theorems A, B, D and Corollaries C, E
@@ -19,6 +21,8 @@ See `blueprint/M11_Main.md`.  Corrected statements: Theorem D(a) (third part: `m
   Each part of Corollary E is a separate private lemma.
 -/
 
+public section
+
 namespace TP
 
 open Function Manifold
@@ -31,22 +35,19 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   [T2Space M]
 
 /-- **Theorem A.** Let `f` be a transversal map of a compact manifold with `l(f^m) ≠ 0`, `m ≥ 1`.
-(a) If `m` is odd then `m ∈ Per(f)`.  (b) If `m` is even then `{m/2, m} ∩ Per(f) ≠ ∅`.
-The Lefschetz–Hopf formula for the iterates of `f` is assumed. -/
-theorem theoremA {f : C(M, M)} (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) {m : ℕ} (hm : 0 < m)
+(a) If `m` is odd then `m ∈ Per(f)`.  (b) If `m` is even then `{m/2, m} ∩ Per(f) ≠ ∅`. -/
+theorem theoremA {f : C(M, M)} (hf : IsTransversal I f) {m : ℕ} (hm : 0 < m)
     (h : lefschetzPeriod f m ≠ 0) :
     (Odd m → m ∈ periods f) ∧ (Even m → (({m / 2, m} : Set ℕ) ∩ periods f).Nonempty) :=
-  mem_periods_of_lefschetzPeriod_ne_zero hf hLH hm h
+  mem_periods_of_lefschetzPeriod_ne_zero hf hm h
 
 /-- For a transversal map of a manifold with the homology (1), the trace and the determinant of
 `f_{*1}` are integers; so the hypotheses `trace = t`, `det = d` with `t, d ∈ ℤ` below are no
 restriction. -/
-theorem trace_det_integers {f : C(M, M)} (hM : HasHomologyOne M) (hf : IsTransversal I f)
-    (hLH : ∀ m, 0 < m → LefschetzHopf I (iter f m)) :
+theorem trace_det_integers {f : C(M, M)} (hM : HasHomologyOne M) (hf : IsTransversal I f) :
     ∃ t d : ℤ, LinearMap.trace ℚ (Homology M 1) (homologyMap f 1) = t ∧
       LinearMap.det (homologyMap f 1) = d :=
-  exists_int_trace_det hM f fun _ hm => exists_int_lefschetzNumber hf hLH hm
+  exists_int_trace_det hM f fun _ hm => exists_int_lefschetzNumber hf hm
 
 end TheoremA
 
@@ -64,8 +65,8 @@ theorem lefschetzPeriod_eq_zero_iff {M : Type} [TopologicalSpace M] (hM : HasHom
 /-- A larger set of periods is forced too. -/
 theorem ForcesPeriod.mono {t d : ℤ} {A B : Set ℕ} (h : ForcesPeriod t d A) (hAB : A ⊆ B) :
     ForcesPeriod t d B := by
-  intro E _ _ _ H _ I M _ _ _ _ _ f hM hf hLH ht hd
-  exact (h E H I M f hM hf hLH ht hd).mono (Set.inter_subset_inter_left _ hAB)
+  intro E _ _ _ H _ I M _ _ _ _ _ f hM hf ht hd
+  exact (h E H I M f hM hf ht hd).mono (Set.inter_subset_inter_left _ hAB)
 
 /-- Theorem A for a manifold with the homology (1): `P_m(t, d) ≠ 0` forces `m` or `m/2`. -/
 theorem forcesPeriod_of_not_mem_Z {t d : ℤ} {m : ℕ} (hm : 0 < m) (h : (t, d) ∉ Z m) :
@@ -77,10 +78,10 @@ theorem forcesPeriod_of_not_mem_Z {t d : ℤ} {m : ℕ} (hm : 0 < m) (h : (t, d)
     rw [lefschetzPeriod_eq_P hM f ht hd, Int.cast_ne_zero]
     exact h
   constructor
-  · intro ho E _ _ _ H _ I M _ _ _ _ _ f hM hf hLH ht hd
-    exact ⟨m, rfl, (theoremA hf hLH hm (key M hM f ht hd)).1 ho⟩
-  · intro he E _ _ _ H _ I M _ _ _ _ _ f hM hf hLH ht hd
-    exact (theoremA hf hLH hm (key M hM f ht hd)).2 he
+  · intro ho E _ _ _ H _ I M _ _ _ _ _ f hM hf ht hd
+    exact ⟨m, rfl, (theoremA hf hm (key M hM f ht hd)).1 ho⟩
+  · intro he E _ _ _ H _ I M _ _ _ _ _ f hM hf ht hd
+    exact (theoremA hf hm (key M hM f ht hd)).2 he
 
 private theorem forcesPeriod_of_odd {t d : ℤ} {m : ℕ} (ho : Odd m) (h : (t, d) ∉ Z m) :
     ForcesPeriod t d {m} :=
