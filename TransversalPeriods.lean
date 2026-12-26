@@ -11,6 +11,11 @@ public import TransversalPeriods.LefschetzHopf.LocalIndex
 public import TransversalPeriods.LefschetzHopf.ManifoldENR
 public import TransversalPeriods.LefschetzHopf.PolyhedraENR
 public import TransversalPeriods.Main
+public import TransversalPeriods.Appendix.Handlebody
+public import TransversalPeriods.CircleMaps.Main
+public import TransversalPeriods.Mordell.Main
+public import TransversalPeriods.Realization.Main
+public import TransversalPeriods.Surfaces.Main
 
 /-!
 # Periods for transversal maps via Lefschetz numbers for periodic points

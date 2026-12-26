@@ -36,7 +36,8 @@ ALIGN = [
     ("Corollary E (p. 4783)", ["corollaryE"], None),
     ("Conjecture (p. 4784)", ["conjecture_printed_false", "conjecture_two_pow"],
      "the printed conjecture is false; corrected value for powers of two (NOTEBOOK N-02)"),
-    ("Circle maps (p. 4781)", ["circle_eq_zero_iff"], "corrected for degrees -1, -2 (NOTEBOOK N-04)"),
+    ("Circle maps (p. 4781)", ["circle_eq_zero_iff", "exists_circle_map"],
+     "corrected for degrees -1, -2; maps with the printed sets of periods exist (NOTEBOOK N-04)"),
     ("Inversion formula, Dold's congruence (p. 4780)", ["lefschetzNumber_eq_sum", "dold_dvd"], None),
     ("Proposition 2.1 (Franks, p. 4785)", ["hasProd_lefschetzZeta"], None),
     ("Relation (2) and the rational form of Z_f (p. 4785)",
@@ -51,6 +52,16 @@ ALIGN = [
      "Z_4 by an elementary descent (NOTEBOOK N-18)"),
     ("Thue's theorem (quoted, p. 4798)", ["thue"],
      "proved here for monic irreducible forms of degree ≥ 3"),
+    ("Appendix (pp. 4804–4805)", ["hasHomologyOne_compl_figureEight", "hasHomologyOne_compl_handlebody"],
+     "for every embedding (of the closed solid), without Alexander duality; that X is a manifold is not proved (NOTEBOOK N-36, N-37)"),
+    ("List of surfaces (p. 4781)",
+     ["hasHomologyOne_surfaces", "finrank_homology_rp2_three_holes", "exists_disjointDiscs_surfaces"],
+     "corrected: the projective plane with 2 holes, not 3 (NOTEBOOK N-05); completeness not proved"),
+    ("Lemma 4.6 (quoted, p. 4801)", ["finite_quadratic_eq_mul_pow"],
+     "proved here in full generality (NOTEBOOK N-39)"),
+    ("Realization of every pair (t,d) (not in the paper)",
+     ["exists_isTransversal_toMatrix", "exists_isTransversal_trace_det"],
+     "so the statements on forced periods are not vacuous (NOTEBOOK N-38)"),
 ]
 
 decl_files: dict[str, str] = {}

@@ -9,7 +9,7 @@ The TeX `literature/lef5.tex` is an earlier version (no Appendix, some different
 
 | Doc | Lean file(s) | Content | Depends on |
 |---|---|---|---|
-| — | `Defs.lean` | all statement-level definitions (imports only Mathlib) | — |
+| — | `Defs.lean` | the definitions of the paper (imports only Mathlib); those of M14–M17 are in their files | — |
 | M01 | `QPoly` | `Q_m`: Lemmas 3.1–3.6, Prop. 3.4 | Defs |
 | M02 | `Tau` | `τ_r`, `P_m`, Lemmas 4.1, 4.3, Cor. 4.4, Theorem D(a), (f) | M01 |
 | M03 | `RealCase` | arithmetic form of Theorem B; circle maps | M01, M02 |
@@ -21,6 +21,12 @@ The TeX `literature/lef5.tex` is an earlier version (no Appendix, some different
 | M09 | `TheoremA` | Theorem A, Dold's congruence | M02, M12 |
 | M10 | `Zeta` | Prop. 2.1, (2), rational zeta function | M08, M09 |
 | M12 | `LefschetzHopf/` | the Lefschetz–Hopf formula; ENRs; finite homology | Defs |
+| M13 | `Topology/OpenCover` | Mayer–Vietoris for two open sets with acyclic union | M08 |
+| M14 | `Planar/Gauge`, `Appendix/` | the Appendix: complements in `S³` of `S¹ ∨ S¹` and of a solid double torus | M13 |
+| M15 | `Realization/`, `Topology/CircleDegree` | every integer matrix is realized by a transversal map | M11, M13, M14 |
+| M16 | `Surfaces/` | the list of surfaces on p. 4781 (corrected) | M13, `Topology/CircleDegree` |
+| M17 | `CircleMaps/` | circle maps of every degree with the sets of periods on p. 4781 | M15 |
+| M18 | `Mordell/` | Lemma 4.6 (Mordell) | — |
 | M11 | `Main` | Theorems A, B, D, Corollaries C, E, refutations | all |
 
 ## 2. Design decisions
@@ -33,12 +39,12 @@ The TeX `literature/lef5.tex` is an earlier version (no Appendix, some different
    pairs `(t,d)`" is uniform in the map.
 5. **`P_m`** is defined over any commutative ring. This gives both the function on `ℤ²` and the polynomial (Lemma 4.1).
 6. **Corrections** (NOTEBOOK): Theorem D(a) part 3 needs `m` odd; Lemma 4.1(b) needs `m ≠ 1`; the conjecture on p. 4784 is false.
-7. **Out of scope**: the Appendix (homology of a knotted handlebody complement; an example), the list of surfaces on p. 4781, and
-   Lemma 4.6 in full generality (quoted from Mordell; the two cases used are proved: `sq_le_one_of_mul_pred_eq_two_fourth`,
-   `finite_sq_sub_one_eq_three_cube`).
+7. **Out of scope**: that the list of surfaces on p. 4781 is complete (classification of compact surfaces), and the products with acyclic
+   manifolds.
 
 ## 3. Pinned statements
 
 The statements of the scaffold (tag `scaffold-reviewed`) were frozen. The only later change is that the hypothesis `LefschetzHopf` was removed (M12).
-The main results are those of `Main.lean`, `Zeta.lean` (`hasProd_lefschetzZeta`, `hasProd_zetaSeries`, `lefschetzZeta_mul_prod`), `TheoremA.lean`
-(`dold_dvd`, `finite_fixedPoints_iterate`) and `Thue.lean` (`thue`).
+The statements of M13–M18 were reviewed and frozen in the same way (reviews/rv5). The main results are those of `Main.lean`, `Zeta.lean` (`hasProd_lefschetzZeta`, `hasProd_zetaSeries`, `lefschetzZeta_mul_prod`), `TheoremA.lean`
+(`dold_dvd`, `finite_fixedPoints_iterate`) and `Thue.lean` (`thue`), and
+those of `Appendix/`, `Realization/Main`, `Surfaces/Main`, `CircleMaps/Main`, `Mordell/Main`.

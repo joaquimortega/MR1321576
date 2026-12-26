@@ -24,9 +24,10 @@ Lean: `X_dvd_P_iff`.
 **N-04 (E, p. 4781, the sets `L_D` for circle maps).** With `L(g^m) = 1 - D^m`: for `D = -1`, `l(g²) = L(g²) - L(g) = 0 - 2 ≠ 0`, so `{m : l(g^m) ≠ 0} = {1, 2}`, not `{1}`;
 for `D = -2`, `l(g²) = -3 - 3 = -6 ≠ 0`, so the set is `ℕ`, not `ℕ ∖ {2}`. The printed sets are the minimal sets of periods in degree `D`, which for these two degrees differ from
 `{m : l(g^m) ≠ 0}`. (Theorem A is still optimal: for even `m` it gives only `{m/2, m} ∩ Per ≠ ∅`.) Lean: `circle_eq_zero_iff`.
+The paper adds that for every `D` there is a transversal map of degree `D` with `Per(f) = L_D`, and quotes [ALM]. With the printed sets this is right, also for `D = -1, -2`; Lean: `exists_circle_map`, with the maps `z ↦ z^D` (`|D| ≥ 2`), a rotation, a constant, and `z ↦ (2+z)/(1+2z)` for `D = -1`. That every map of degree `D` has at least these periods is not proved.
 
 **N-05 (E, p. 4781, the list of surfaces).** "The real projective plane with 3 holes" has `H_1 ≈ ℚ³` (Euler characteristic `1 - 3 = -2`). It should be **2 holes** (`χ = -1`, as for the other four
-surfaces). Not formalized.
+surfaces). Lean: `hasHomologyOne_surfaces` (the corrected list, for all choices of the discs), `finrank_homology_rp2_three_holes` (the printed surface has `dim H_1 = 3`), `exists_disjointDiscs_surfaces` (the discs exist). Only the homology is proved, not that the spaces with holes are manifolds with boundary. That these are the only surfaces with the homology (1) needs the classification of compact surfaces, which is not in Mathlib; not proved.
 
 ## Gaps and errors in proofs
 
@@ -106,12 +107,35 @@ p. 4801: "`l(f^{3^n}) = (λ₁^{3^n}+λ₂^{3^n}) - (λ₁^{3^{n-1}}+λ₂^{3^{n
 
 **N-24 (S, p. 4801, Lemma 4.6 and Prop. 4.7).** Lemma 4.6 is used only for `t(t-1) = 2D^s` (elementary for `4 ∣ s`) and `t² - 1 = 3D^s`, `3 ∣ s`, which reduces to the cubic forms `a³ - 3b³`, `a³ - 6b³`, `a³ - 12b³`.
 
+**N-36 (S, Appendix, pp. 4804–4805).** Alexander duality is not needed. If `W = K₁ ∪ K₂` with two circles that meet in one point, then `S³ ∖ K_i` has the homology of a circle, knotted or not (Hatcher, Prop. 2B.1: the complement of an embedded arc is acyclic), the union
+of the two complements is `S³` without a point, and Mayer–Vietoris gives `H_1(S³ ∖ W) ≈ ℚ²` and nothing in higher degrees. So the comparison with the unknotted `W*` is not needed either. Lean: `hasHomologyOne_compl_figureEight`, for every `W ⊂ S³` homeomorphic to `S¹ ∨ S¹`.
+
+**N-37 (C, Appendix).** "`V` is the connected sum of two open solid tori, one of them knotted": in Lean `V = h(int H)`, `H = (disc with two holes) × [-1,1]` and `h : H → S³` any embedding, so either torus, or both, can be knotted. `X = S³ ∖ V` is a deformation retract of `S³ ∖ h(core)`; the corrected direction
+is the one of N-13 (`X ⊂ Y`, `Y` retracts to `X`). No tameness of `h` is needed for the homology. The paper calls `X` a compact manifold: for a smooth `h` it is a topological manifold with boundary, for some wild `h` it is not; Lean proves only that `X` is compact and has the homology (1).
+Lean: `hasHomologyOne_compl_handlebody`.
+
+**N-38 (S, realization; the paper does not discuss it).** The statements "every transversal map with `t`, `d` has such periods" would be empty if no map had these `t`, `d`. Every integer matrix `A` is the action on `H_1` of a transversal map of the disc with two holes `P`,
+for one structure of manifold and one basis of `H_1` that do not depend on `A`. No perturbation is needed. The map is explicit: `f = ℬ - 𝒜`, where `𝒜`, `ℬ` turn on the unit circle as functions of `Im z` in two disjoint ranges of heights, so that one of them is always `1` and `f(P)` is in the figure eight.
+The derivative of `f` has rank `≤ 1`, and at the points of a periodic orbit the vertical derivative is `0` or has absolute value `> 1`, so `det(1 - df^m) = 1 - ∏ ≠ 0`. Lean: `exists_isTransversal_toMatrix`, `exists_isTransversal_trace_det`, `ForcesPeriod.nonempty`.
+
+**N-39 (S, Lemma 4.6; quoted from [Mo, p. 265], now proved).** `αt² + βt + γ = δD^s` with `αδ(β² - 4αγ) ≠ 0`, `s ≥ 3`. With `y = 2αt + β`, `a = β² - 4αγ`, `k = 4αδ` it is `y² - a = kD^s`. If `a` is a square, both factors `y ± c` are `s`-th powers up to finitely many rational factors, which gives binomial
+Thue equations. If not, in `K = ℚ(√a)` one has `N^s(y + √a) = μξ^s` with finitely many `μ` (finiteness of the Selmer group `K(S,s)`), and the coefficient of `√a` is a Thue equation for a form of degree `s` without squared factors. No bound for the solutions, because Thue's theorem is proved through Roth's.
+Lean: `finite_quadratic_eq_mul_pow`. The proofs of Prop. 4.7 do not use it: the two cases needed there have more elementary proofs (N-24).
+
+**N-40 (P, pp. 4804–4805, Appendix).** "Since `H_q(S³, S³∖W) ≃ H_q(S³, S³∖W*)` it follows that `S³∖W` has the same homology groups as `S³∖W*`": the exact sequence gives this for `q = 0, 1`, but for the others only `dim H_2(S³∖W) = dim H_3(S³∖W)`.
+One also needs `H_3(S³∖W) = 0`, which is true because `S³∖W` is an open proper subset of `S³`. Also, `H_q(S³, S³∖W)` is isomorphic to `Ȟ^{3-q}(W)`, not to `Ȟ^q(W)` (the displayed formula is right). The conclusion is correct; the Lean proof does not use this argument (N-36).
+
+**N-41 (T).** p. 4784, Figure 1.3: the exceptional points `(0,d)`, `d > 0`, of Corollary E are not marked (`T` contains all the `(0,d)`; only those with `d ≤ 0` are marked). pp. 4781, 4804: "the connected sum of two open solid tori": the interior of the *boundary* connected sum of two solid tori.
+p. 4781: "eventually knotted": "possibly knotted". pp. 4796, 4801: "sum of factors": "sum of terms".
+
+**N-42 (P, p. 4801, proof of Prop. 4.7).** Lemma 4.6 gives finitely many pairs `(t,D)`, but the statement is about the pairs `(T,D)` with `g_{p^n}(T,D) = (t,D^{p^{n-1}})`. One needs also that the fibres of `g_{p^n}` are finite (Corollary 4.4), as in N-33.
+
 ## What the formalization proves from the literature or leaves out
 
 **N-30 (C; quoted in the paper, now proved).** The Lefschetz–Hopf formula `L(g) = ∑_{g x = x} sign det(1 - dg(x))` was a hypothesis of the first version of the formalization, for the iterates `g = f^m`; now it is
 the theorem `lefschetzHopf`, and Theorem A, Corollaries C and E, Prop. 2.1, Dold's congruence and `trace_det_integers` have no hypothesis from the literature. It holds for every compact Hausdorff `M` with charts in a finite dimensional model with corners and every
 continuous `g` whose fixed points are in the interior, with `g` differentiable there and `det(1 - dg(x)) ≠ 0`. The charts need not be `C¹` compatible, so `IsManifold I 1 M` is not assumed in Theorem A; it is part of the definition of `ForcesPeriod`.
-Every pair `(t,d) ∈ ℤ²` should be realized by a transversal map of a disc with two holes (a self-map with the given action on `H_1`, made transversal by a small perturbation), so `ForcesPeriod` is not vacuous; this is not proved in Lean.
+`ForcesPeriod` is not vacuous for any `(t,d)`: see N-38.
 
 **N-31 (C).** The rational expression of `Z_f` (p. 4785) is proved for spaces with finite dimensional homology that vanishes in high degrees. Compact manifolds have both properties: `finite_homology`, `exists_subsingleton_homology`.
 
@@ -119,5 +143,5 @@ Every pair `(t,d) ∈ ℤ²` should be realized by a transversal map of a disc w
 `H` of a manifold with corners is a retract of the vector space `E`, so chart domains have the neighbourhood extension property (Tietze), it passes to finite unions of open sets (Hanner), and `M` embeds in a Euclidean space. So `M` itself, boundary
 included, is a compact Euclidean neighbourhood retract, for which Lefschetz number and fixed point index agree (Dold). Differentiability is used only at the fixed points, which are in the interior. Lean: `isEuclideanNeighborhoodRetract_of_compactSpace`.
 
-**N-32 (left out).** The Appendix; the list of surfaces on p. 4781 (see N-05); the existence of circle maps of each degree with a prescribed set of periods; Lemma 4.6 (quoted from [Mo]) in full generality (the two cases used are proved, N-24).
+**N-32 (left out).** That the list of surfaces on p. 4781 is complete (see N-05); the products of the surfaces with acyclic manifolds (p. 4781, an example). (Lemma 4.6 was in this list; now it is proved, N-39.)
 Manifolds are in `Type` (universe 0).

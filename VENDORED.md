@@ -15,3 +15,9 @@ The file can be deleted when the project moves to a newer Tau Ceti.
 
 `TransversalPeriods/LefschetzHopf/LocalIndex.lean` is written for this project, but its proofs follow
 `TauCeti/Geometry/Manifold/FixedPointIndex/Basic.lean`, which treats manifolds without boundary.
+
+Two proofs of the modules M13–M18 follow files of Tau Ceti (version `b1f62893`, Apache 2.0, copyright of the Tau Ceti contributors):
+
+* `TransversalPeriods/Mordell/Square.lean` follows `TauCeti/NumberTheory/SuperellipticEquation/WorkedExamples.lean`;
+* the passage to the subspace `A ∪ B` in `TransversalPeriods/Topology/OpenCover.lean` follows
+  `TauCeti/AlgebraicTopology/Singular/MayerVietoris/Reduced.lean`.

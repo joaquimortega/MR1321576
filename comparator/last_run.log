@@ -1,36 +1,45 @@
 Resolving dependencies
 Building TPChallenge
 ⚠ [18399/18401] Replayed TPChallenge
-warning: TPChallenge.lean:216:8: declaration uses `sorry`
-warning: TPChallenge.lean:247:8: declaration uses `sorry`
-warning: TPChallenge.lean:251:8: declaration uses `sorry`
-warning: TPChallenge.lean:275:8: declaration uses `sorry`
-warning: TPChallenge.lean:300:8: declaration uses `sorry`
-warning: TPChallenge.lean:328:8: declaration uses `sorry`
-warning: TPChallenge.lean:355:8: declaration uses `sorry`
-warning: TPChallenge.lean:361:8: declaration uses `sorry`
-warning: TPChallenge.lean:370:8: declaration uses `sorry`
-warning: TPChallenge.lean:385:8: declaration uses `sorry`
-warning: TPChallenge.lean:422:8: declaration uses `sorry`
-warning: TPChallenge.lean:430:8: declaration uses `sorry`
-warning: TPChallenge.lean:439:8: declaration uses `sorry`
-warning: TPChallenge.lean:449:8: declaration uses `sorry`
-warning: TPChallenge.lean:463:8: declaration uses `sorry`
-warning: TPChallenge.lean:473:8: declaration uses `sorry`
-warning: TPChallenge.lean:479:8: declaration uses `sorry`
-warning: TPChallenge.lean:484:8: declaration uses `sorry`
-warning: TPChallenge.lean:491:8: declaration uses `sorry`
-warning: TPChallenge.lean:496:8: declaration uses `sorry`
-warning: TPChallenge.lean:502:8: declaration uses `sorry`
-warning: TPChallenge.lean:507:8: declaration uses `sorry`
-warning: TPChallenge.lean:512:8: declaration uses `sorry`
-warning: TPChallenge.lean:534:8: declaration uses `sorry`
-warning: TPChallenge.lean:540:8: declaration uses `sorry`
+warning: TPChallenge.lean:229:8: declaration uses `sorry`
+warning: TPChallenge.lean:260:8: declaration uses `sorry`
+warning: TPChallenge.lean:264:8: declaration uses `sorry`
+warning: TPChallenge.lean:288:8: declaration uses `sorry`
+warning: TPChallenge.lean:313:8: declaration uses `sorry`
+warning: TPChallenge.lean:341:8: declaration uses `sorry`
+warning: TPChallenge.lean:368:8: declaration uses `sorry`
+warning: TPChallenge.lean:374:8: declaration uses `sorry`
+warning: TPChallenge.lean:383:8: declaration uses `sorry`
+warning: TPChallenge.lean:398:8: declaration uses `sorry`
+warning: TPChallenge.lean:435:8: declaration uses `sorry`
+warning: TPChallenge.lean:443:8: declaration uses `sorry`
+warning: TPChallenge.lean:452:8: declaration uses `sorry`
+warning: TPChallenge.lean:462:8: declaration uses `sorry`
+warning: TPChallenge.lean:476:8: declaration uses `sorry`
+warning: TPChallenge.lean:486:8: declaration uses `sorry`
+warning: TPChallenge.lean:492:8: declaration uses `sorry`
+warning: TPChallenge.lean:497:8: declaration uses `sorry`
+warning: TPChallenge.lean:504:8: declaration uses `sorry`
+warning: TPChallenge.lean:509:8: declaration uses `sorry`
+warning: TPChallenge.lean:515:8: declaration uses `sorry`
+warning: TPChallenge.lean:520:8: declaration uses `sorry`
+warning: TPChallenge.lean:525:8: declaration uses `sorry`
+warning: TPChallenge.lean:547:8: declaration uses `sorry`
+warning: TPChallenge.lean:553:8: declaration uses `sorry`
+warning: TPChallenge.lean:611:8: declaration uses `sorry`
+warning: TPChallenge.lean:641:8: declaration uses `sorry`
+warning: TPChallenge.lean:676:8: declaration uses `sorry`
+warning: TPChallenge.lean:701:8: declaration uses `sorry`
+warning: TPChallenge.lean:788:8: declaration uses `sorry`
+warning: TPChallenge.lean:802:8: declaration uses `sorry`
+warning: TPChallenge.lean:924:8: declaration uses `sorry`
+warning: TPChallenge.lean:937:8: declaration uses `sorry`
+warning: TPChallenge.lean:943:8: declaration uses `sorry`
 Build completed successfully (18401 jobs).
-Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, TP.lefschetzHopf, TP.theoremA, TP.trace_det_integers, TP.theoremB, TP.corollaryC, TP.lefschetzPeriod_eq_zero_iff, TP.theoremD_a, TP.theoremD_a_printed_false, TP.theoremD_b, TP.theoremD_c, TP.theoremD_d, TP.theoremD_e, TP.theoremD_f, TP.corollaryE, TP.conjecture_printed_false, TP.conjecture_two_pow, TP.lefschetzNumber_eq_sum, TP.dold_dvd, TP.hasProd_zetaSeries, TP.exists_subsingleton_homology, TP.finite_homology, TP.lefschetzZeta_mul_prod, TP.hasProd_lefschetzZeta, TP.circle_eq_zero_iff, TP.thue, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from TPChallenge
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, TP.lefschetzHopf, TP.theoremA, TP.trace_det_integers, TP.theoremB, TP.corollaryC, TP.lefschetzPeriod_eq_zero_iff, TP.theoremD_a, TP.theoremD_a_printed_false, TP.theoremD_b, TP.theoremD_c, TP.theoremD_d, TP.theoremD_e, TP.theoremD_f, TP.corollaryE, TP.conjecture_printed_false, TP.conjecture_two_pow, TP.lefschetzNumber_eq_sum, TP.dold_dvd, TP.hasProd_zetaSeries, TP.exists_subsingleton_homology, TP.finite_homology, TP.lefschetzZeta_mul_prod, TP.hasProd_lefschetzZeta, TP.circle_eq_zero_iff, TP.thue, TP.hasHomologyOne_compl_figureEight, TP.hasHomologyOne_compl_handlebody, TP.exists_isTransversal_toMatrix, TP.exists_isTransversal_trace_det, TP.hasHomologyOne_surfaces, TP.finrank_homology_rp2_three_holes, TP.exists_disjointDiscs_surfaces, TP.exists_circle_map, TP.finite_quadratic_eq_mul_pow, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from TPChallenge
 Building TPSolution
-Build completed successfully (21328 jobs).
-Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, TP.lefschetzHopf, TP.theoremA, TP.trace_det_integers, TP.theoremB, TP.corollaryC, TP.lefschetzPeriod_eq_zero_iff, TP.theoremD_a, TP.theoremD_a_printed_false, TP.theoremD_b, TP.theoremD_c, TP.theoremD_d, TP.theoremD_e, TP.theoremD_f, TP.corollaryE, TP.conjecture_printed_false, TP.conjecture_two_pow, TP.lefschetzNumber_eq_sum, TP.dold_dvd, TP.hasProd_zetaSeries, TP.exists_subsingleton_homology, TP.finite_homology, TP.lefschetzZeta_mul_prod, TP.hasProd_lefschetzZeta, TP.circle_eq_zero_iff, TP.thue, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from TPSolution
+Build completed successfully (23192 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, TP.lefschetzHopf, TP.theoremA, TP.trace_det_integers, TP.theoremB, TP.corollaryC, TP.lefschetzPeriod_eq_zero_iff, TP.theoremD_a, TP.theoremD_a_printed_false, TP.theoremD_b, TP.theoremD_c, TP.theoremD_d, TP.theoremD_e, TP.theoremD_f, TP.corollaryE, TP.conjecture_printed_false, TP.conjecture_two_pow, TP.lefschetzNumber_eq_sum, TP.dold_dvd, TP.hasProd_zetaSeries, TP.exists_subsingleton_homology, TP.finite_homology, TP.lefschetzZeta_mul_prod, TP.hasProd_lefschetzZeta, TP.circle_eq_zero_iff, TP.thue, TP.hasHomologyOne_compl_figureEight, TP.hasHomologyOne_compl_handlebody, TP.exists_isTransversal_toMatrix, TP.exists_isTransversal_trace_det, TP.hasHomologyOne_surfaces, TP.finrank_homology_rp2_three_holes, TP.exists_disjointDiscs_surfaces, TP.exists_circle_map, TP.finite_quadratic_eq_mul_pow, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from TPSolution
 Running Lean default kernel on solution
 Lean default kernel accepts the solution
 Your solution is okay!

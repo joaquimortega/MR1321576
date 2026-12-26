@@ -101,3 +101,8 @@ The numbers above are those of the first version (Lean v4.36.0). Since then:
 * Linters of the new version: `Fin` and `Subtype` projections by name (`isLt`, `val`, `property`) in `ThueApprox` and `Zeta`.
 * `PolyhedraENR.lean` is vendored from Tau Ceti; its statements are not changed.
 * `#lint in TransversalPeriods`: 0 errors in 400 declarations, 14 linters. Build without warnings.
+
+## The files of M13–M18 (26 December 2026)
+
+A shorter pass on the 20 new files, after the review rv6: lemmas repeated in two files merged, private copies of Tau Ceti lemmas replaced
+(except `direction` in `Realization/Action`, which is `ContinuousMap.normalizeToCircle` of Tau Ceti), no unused private lemma, proofs of at most 62 lines, no `set_option` or `nolint`; no warning in the build, `#lint` without errors.

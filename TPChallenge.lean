@@ -12,10 +12,23 @@ definitions (a hint for the unfolding, which is not part of their meaning), and 
 -/
 
 namespace AbstractSimplicialComplex end AbstractSimplicialComplex
+namespace AlgebraicTopology end AlgebraicTopology
+namespace CategoryTheory end CategoryTheory
+namespace CategoryTheory.Limits end CategoryTheory.Limits
+namespace ContDiff end ContDiff
+namespace EuclideanGeometry end EuclideanGeometry
+namespace Filter end Filter
 namespace Function end Function
+namespace Limits end Limits
 namespace Manifold end Manifold
+namespace Metric end Metric
+namespace Module end Module
 namespace Polynomial end Polynomial
 namespace PowerSeries end PowerSeries
+namespace Set end Set
+namespace TauCeti end TauCeti
+namespace Topology end Topology
+namespace unitInterval end unitInterval
 
 run_cmd do
   let source := `TransversalPeriods.Defs
@@ -539,6 +552,400 @@ theorem conjecture_printed_false : Z 9 ≠ conjecturedZ 9 ∧
 /-- For powers of two the conjecture of p. 4784 is true once `(0, 1)` is added. -/
 theorem conjecture_two_pow {n : ℕ} (hn : 3 ≤ n) :
     Z (2 ^ n) = conjecturedZ (2 ^ n) ∪ {(0, 1)} := by
+  sorry
+
+end TP
+
+end
+
+end
+
+run_cmd do
+  let source := `TransversalPeriods.Planar.Gauge
+  Lean.modifyEnv fun env ↦ (Lean.Meta.auxLemmasExt.setState env {}).setMainModule source
+  modify fun s ↦ { s with auxDeclNGen := .ofPrefix (Lean.mkPrivateName s.env .anonymous) }
+
+section
+
+public section
+
+namespace TP
+
+open Set
+
+/-- The figure eight `S¹ ∨ S¹` in the plane: the union of the circles of radius `1` about `1` and
+`-1`, which meet at `0`. -/
+@[expose] def figureEight : Set ℂ := {z | ‖z - 1‖ = 1 ∨ ‖z + 1‖ = 1}
+
+/-- The closed disc with two holes: the disc of radius `3` about `0` without the open discs of
+radius `1 / 2` about `1` and `-1`. -/
+@[expose] def holedDisc : Set ℂ := {z | ‖z‖ ≤ 3 ∧ 1 / 2 ≤ ‖z - 1‖ ∧ 1 / 2 ≤ ‖z + 1‖}
+
+/-- The closed solid double torus `(disc with two holes) × [-1, 1] ⊆ ℂ × ℝ`. -/
+@[expose] def solidDoubleTorus : Set (ℂ × ℝ) := holedDisc ×ˢ Icc (-1) 1
+
+end TP
+
+end
+
+end
+
+run_cmd do
+  let source := `TransversalPeriods.Appendix.Wedge
+  Lean.modifyEnv fun env ↦ (Lean.Meta.auxLemmasExt.setState env {}).setMainModule source
+  modify fun s ↦ { s with auxDeclNGen := .ofPrefix (Lean.mkPrivateName s.env .anonymous) }
+
+section
+
+public section
+
+namespace TP
+
+open Metric Set CategoryTheory Limits TauCeti
+
+/-- The sphere `S³`. -/
+abbrev Sphere3 : Type := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
+
+/-- **Appendix**, the space `S³ ∖ W`.  If `W ⊆ S³` is homeomorphic to `S¹ ∨ S¹`, with any of the
+circles knotted, then `S³ ∖ W` has the rational homology (1): the homology does not see the knot. -/
+theorem hasHomologyOne_compl_figureEight (W : Set Sphere3) (hW : Nonempty (W ≃ₜ figureEight)) :
+    HasHomologyOne ↥Wᶜ := by
+  sorry
+
+end TP
+
+end
+
+end
+
+run_cmd do
+  let source := `TransversalPeriods.Appendix.Handlebody
+  Lean.modifyEnv fun env ↦ (Lean.Meta.auxLemmasExt.setState env {}).setMainModule source
+  modify fun s ↦ { s with auxDeclNGen := .ofPrefix (Lean.mkPrivateName s.env .anonymous) }
+
+section
+
+public section
+
+namespace TP
+
+open Set Filter Topology Module
+
+open scoped unitInterval
+
+/-- **Appendix**, the space `X = S³ ∖ V`.  `solidDoubleTorus` is the closed solid double torus
+`(disc with two holes) × [-1, 1] ⊆ ℂ × ℝ`, that is, two solid tori joined along a disc of their
+boundaries, and `V = h(interior)` for any embedding `h` of it in `S³`: either torus, or both, can be
+knotted.  Then `X` is compact and has the rational homology (1).  That `X` is a topological manifold
+with boundary (true for smooth `h`, false for some wild `h`) is not part of the statement. -/
+theorem hasHomologyOne_compl_handlebody (h : solidDoubleTorus → Sphere3) (hc : Continuous h)
+    (hi : Function.Injective h) :
+    IsCompact (h '' {x | (x : ℂ × ℝ) ∈ interior solidDoubleTorus})ᶜ ∧
+      HasHomologyOne ↥(h '' {x | (x : ℂ × ℝ) ∈ interior solidDoubleTorus})ᶜ := by
+  sorry
+
+end TP
+
+end
+
+end
+
+run_cmd do
+  let source := `TransversalPeriods.CircleMaps.Main
+  Lean.modifyEnv fun env ↦ (Lean.Meta.auxLemmasExt.setState env {}).setMainModule source
+  modify fun s ↦ { s with auxDeclNGen := .ofPrefix (Lean.mkPrivateName s.env .anonymous) }
+
+section
+
+public section
+
+namespace TP
+
+open Manifold
+
+/-- The set `L_D` printed on p. 4781 of the paper: `∅` for `D = 1`, `{1}` for `D = 0, -1`, the
+positive integers without `2` for `D = -2`, and all the positive integers in the other cases. -/
+@[expose] def circlePeriods (D : ℤ) : Set ℕ :=
+  {m | 0 < m ∧ D ≠ 1 ∧ (D = 0 ∨ D = -1 → m = 1) ∧ (D = -2 → m ≠ 2)}
+
+/-- **Circle maps, p. 4781.**  For every `D` there is a transversal map `g` of the circle of degree
+`D`, that is, with `g_{*1} = D` on `H_1(S¹; ℚ) ≈ ℚ`, such that `Per(g)` is the set `L_D` printed in
+the paper.  The paper quotes this existence from the literature.  Other maps of degree `D` can have
+more periods.  For `D = -1` and `D = -2` the printed `L_D` is not the set `{m | l(g^m) ≠ 0}`
+(`TP.circle_eq_zero_iff`, NOTEBOOK N-04). -/
+theorem exists_circle_map (D : ℤ) : ∃ g : C(Circle, Circle), IsTransversal (𝓡 1) g ∧
+    homologyMap g 1 = (D : ℚ) • LinearMap.id ∧ periods g = circlePeriods D := by
+  sorry
+
+end TP
+
+end
+
+end
+
+run_cmd do
+  let source := `TransversalPeriods.Mordell.Main
+  Lean.modifyEnv fun env ↦ (Lean.Meta.auxLemmasExt.setState env {}).setMainModule source
+  modify fun s ↦ { s with auxDeclNGen := .ofPrefix (Lean.mkPrivateName s.env .anonymous) }
+
+section
+
+public section
+
+namespace TP
+
+/-- **Lemma 4.6** (Mordell).  If `α`, `β`, `γ`, `δ` are integers with `α δ ≠ 0` and
+`β² - 4 α γ ≠ 0`, and `s ≥ 3`, then the equation `α t² + β t + γ = δ D ^ s` has finitely many
+integer solutions `(t, D)`.  The proof rests on the theorems of Thue and Roth, so it gives no bound
+for the solutions. -/
+theorem finite_quadratic_eq_mul_pow {α β γ δ : ℤ} (hαδ : α * δ ≠ 0)
+    (hΔ : β ^ 2 - 4 * α * γ ≠ 0) {s : ℕ} (hs : 3 ≤ s) :
+    {p : ℤ × ℤ | α * p.1 ^ 2 + β * p.1 + γ = δ * p.2 ^ s}.Finite := by
+  sorry
+
+end TP
+
+end
+
+end
+
+run_cmd do
+  let source := `TransversalPeriods.Realization.Action
+  Lean.modifyEnv fun env ↦ (Lean.Meta.auxLemmasExt.setState env {}).setMainModule source
+  modify fun s ↦ { s with auxDeclNGen := .ofPrefix (Lean.mkPrivateName s.env .anonymous) }
+
+section
+
+public section
+
+namespace TP
+
+open Set CategoryTheory Limits TauCeti ComplexConjugate
+
+open scoped unitInterval
+
+theorem holeCircle_mem (i : Fin 2) (ζ : Circle) :
+    (if i = 0 then 1 else -1) + (ζ : ℂ) ∈ holedDisc := by
+  have h : ‖(ζ : ℂ)‖ = 1 := Circle.norm_coe ζ
+  have h2 : ‖(2 : ℂ)‖ = 2 := Complex.norm_ofNat 2
+  have h3 : ‖(1 : ℂ) + ζ‖ ≤ 2 := (norm_add_le _ _).trans (by rw [norm_one, h]; norm_num)
+  have h4 : ‖(-1 : ℂ) + ζ‖ ≤ 2 := (norm_add_le _ _).trans (by rw [norm_neg, norm_one, h]; norm_num)
+  have h5 : 1 ≤ ‖(2 : ℂ) + ζ‖ := by
+    have := norm_sub_norm_le (2 : ℂ) (-ζ)
+    rw [norm_neg, h, h2, sub_neg_eq_add] at this
+    linarith
+  have h6 : 1 ≤ ‖(-2 : ℂ) + ζ‖ := by
+    have := norm_sub_norm_le (2 : ℂ) ζ
+    rw [h, h2, norm_sub_rev, show (ζ : ℂ) - 2 = -2 + ζ by ring] at this
+    linarith
+  rw [holedDisc, mem_ofPred_eq]
+  split_ifs
+  · rw [add_sub_cancel_left, show (1 : ℂ) + ζ + 1 = 2 + ζ by ring, h]
+    exact ⟨by linarith, by norm_num, by linarith⟩
+  · rw [show (-1 : ℂ) + ζ - 1 = -2 + ζ by ring, show (-1 : ℂ) + ζ + 1 = ζ by ring, h]
+    exact ⟨by linarith, by linarith, by norm_num⟩
+
+/-- The circle of radius `1` about the hole at `1` (`i = 0`) or at `-1` (`i = 1`), counterclockwise,
+as a map into the disc with two holes. -/
+@[expose] def holeCircle (i : Fin 2) : C(Circle, holedDisc) where
+  toFun ζ := ⟨(if i = 0 then 1 else -1) + ζ, holeCircle_mem i ζ⟩
+  continuous_toFun := by fun_prop
+
+/-- The linear map `H_1(S¹; ℚ) → H_1(P; ℚ)` induced by `holeCircle i`, `P` the disc with two
+holes. -/
+@[expose] noncomputable def holeCircleMap (i : Fin 2) :
+    Homology Circle 1 →ₗ[ℚ] Homology holedDisc 1 :=
+  (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℚ) 1).obj (ModuleCat.of ℚ ℚ)).map
+    (TopCat.ofHom (holeCircle i))).hom
+
+end TP
+
+end
+
+end
+
+run_cmd do
+  let source := `TransversalPeriods.Realization.Main
+  Lean.modifyEnv fun env ↦ (Lean.Meta.auxLemmasExt.setState env {}).setMainModule source
+  modify fun s ↦ { s with auxDeclNGen := .ofPrefix (Lean.mkPrivateName s.env .anonymous) }
+
+section
+
+public section
+
+namespace TP
+
+open Manifold Set
+
+open scoped ContDiff
+
+/-- **Realization.**  The disc with two holes `P = holedDisc` has the homology (1), and it has a
+structure of `C^∞` manifold with boundary, for which the inclusion in `ℂ` is smooth with injective
+derivative, and a basis of `H_1(P; ℚ)`, such that **every** integer matrix `A` is the action on
+`H_1` of a transversal map `f : P → P`.  The structure and the basis are the same for all `A`.  The
+basis is given by the circles about the two holes and a class `g` of `H_1(S¹; ℚ)`; another `g`
+multiplies both vectors by the same number, so the matrix is the one in the integral basis. -/
+theorem exists_isTransversal_toMatrix :
+    HasHomologyOne holedDisc ∧
+    ∃ (_ : ChartedSpace (EuclideanHalfSpace 2) holedDisc) (_ : IsManifold (𝓡∂ 2) ∞ holedDisc)
+      (g : Homology Circle 1) (b : Module.Basis (Fin 2) ℚ (Homology holedDisc 1)),
+      ContMDiff (𝓡∂ 2) 𝓘(ℝ, ℂ) ∞ (Subtype.val : holedDisc → ℂ) ∧
+      (∀ x, Function.Injective (mfderiv (𝓡∂ 2) 𝓘(ℝ, ℂ) (Subtype.val : holedDisc → ℂ) x)) ∧
+      (∀ i, b i = holeCircleMap i g) ∧
+      ∀ A : Matrix (Fin 2) (Fin 2) ℤ, ∃ f : C(holedDisc, holedDisc),
+        IsTransversal (𝓡∂ 2) f ∧
+          LinearMap.toMatrix b b (homologyMap f 1) = A.map (Int.cast : ℤ → ℚ) := by
+  sorry
+
+/-- Every pair `(t, d)` of integers is the trace and the determinant of `f_{*1}` for a transversal
+map `f` of the disc with two holes. -/
+theorem exists_isTransversal_trace_det (t d : ℤ) :
+    ∃ (_ : ChartedSpace (EuclideanHalfSpace 2) holedDisc) (_ : IsManifold (𝓡∂ 2) ∞ holedDisc)
+      (f : C(holedDisc, holedDisc)), HasHomologyOne holedDisc ∧ IsTransversal (𝓡∂ 2) f ∧
+        LinearMap.trace ℚ (Homology holedDisc 1) (homologyMap f 1) = t ∧
+        LinearMap.det (homologyMap f 1) = d := by
+  sorry
+
+end TP
+
+end
+
+end
+
+run_cmd do
+  let source := `TransversalPeriods.Surfaces.Holes
+  Lean.modifyEnv fun env ↦ (Lean.Meta.auxLemmasExt.setState env {}).setMainModule source
+  modify fun s ↦ { s with auxDeclNGen := .ofPrefix (Lean.mkPrivateName s.env .anonymous) }
+
+section
+
+public section
+
+namespace TP
+
+open Function Metric Module Set Topology
+
+/-- The plane, as a Euclidean space. -/
+abbrev Plane : Type := EuclideanSpace ℝ (Fin 2)
+
+/-- The maps `e i : ℝ² → X` are open embeddings with pairwise disjoint images. -/
+structure DisjointDiscs {X : Type} [TopologicalSpace X] {k : ℕ} (e : Fin k → Plane → X) : Prop where
+  /-- Every `e i` is an open embedding. -/
+  isOpenEmbedding : ∀ i, IsOpenEmbedding (e i)
+  /-- The images are pairwise disjoint. -/
+  disjoint : Pairwise (Disjoint on fun i => range (e i))
+
+/-- The space `X` with `k` holes: `X` without the images of the open unit disc by the maps `e i`. -/
+@[expose] noncomputable def withHoles {X : Type} {k : ℕ} (e : Fin k → Plane → X) : Set X :=
+  (⋃ i, e i '' ball 0 1)ᶜ
+
+end TP
+
+end
+
+end
+
+run_cmd do
+  let source := `TransversalPeriods.Surfaces.Sum
+  Lean.modifyEnv fun env ↦ (Lean.Meta.auxLemmasExt.setState env {}).setMainModule source
+  modify fun s ↦ { s with auxDeclNGen := .ofPrefix (Lean.mkPrivateName s.env .anonymous) }
+
+section
+
+public section
+
+namespace TP
+
+open AlgebraicTopology CategoryTheory CategoryTheory.Limits EuclideanGeometry Function Module Set
+  TauCeti Topology
+
+variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- The gluing relation of the connected sum: for `v ≠ 0`, the point `e₁ v` of `X` is glued to the
+point `e₂ (v / ‖v‖²)` of `Y`. -/
+@[expose] def GlueRel (e₁ : Plane → X) (e₂ : Plane → Y)
+    (p q : {x : X // x ≠ e₁ 0} ⊕ {y : Y // y ≠ e₂ 0}) : Prop :=
+  ∃ (v : Plane) (x : {x : X // x ≠ e₁ 0}) (y : {y : Y // y ≠ e₂ 0}), v ≠ 0 ∧ p = .inl x ∧
+    q = .inr y ∧ e₁ v = x ∧ e₂ ((‖v‖ ^ 2)⁻¹ • v) = y
+
+/-- The connected sum of `X` and `Y` along the discs `e₁ : ℝ² → X` and `e₂ : ℝ² → Y`: the centres
+`e₁ 0`, `e₂ 0` are removed, and the punctured discs are glued by the inversion of `ℝ²` in the unit
+circle. -/
+@[expose] def ConnSum (e₁ : Plane → X) (e₂ : Plane → Y) : Type :=
+  Quot (GlueRel e₁ e₂)
+
+instance (e₁ : Plane → X) (e₂ : Plane → Y) : TopologicalSpace (ConnSum e₁ e₂) :=
+  inferInstanceAs (TopologicalSpace (Quot (GlueRel e₁ e₂)))
+
+section Cover
+
+variable {Z : Type} [TopologicalSpace Z] {U V : Set Z} (hU : IsOpen U) (hV : IsOpen V)
+  (hUV : U ∪ V = univ)
+
+local notation "vV" => ContinuousMap.subtypeVal V
+
+end Cover
+
+end TP
+
+end
+
+end
+
+run_cmd do
+  let source := `TransversalPeriods.Surfaces.Main
+  Lean.modifyEnv fun env ↦ (Lean.Meta.auxLemmasExt.setState env {}).setMainModule source
+  modify fun s ↦ { s with auxDeclNGen := .ofPrefix (Lean.mkPrivateName s.env .anonymous) }
+
+section
+
+public section
+
+namespace TP
+
+open Metric Module Topology
+
+open scoped LinearAlgebra.Projectivization
+
+/-- The sphere `S²`. -/
+abbrev Sphere2 : Type := sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+
+/-- The torus `S¹ × S¹`. -/
+abbrev Torus2 : Type := Circle × Circle
+
+/-- The real projective plane. -/
+abbrev RP2 : Type := ℙ ℝ (Fin 3 → ℝ)
+
+/-- **The list of surfaces on p. 4781, corrected** (NOTEBOOK N-05).  The following spaces have the
+rational homology (1): the sphere with 3 holes, the torus with 1 hole, the connected sum of three
+projective planes, the connected sum of two projective planes with 1 hole, and the projective plane
+with **2** holes (the paper says 3).  Only the homology is proved: neither that the spaces with
+holes are manifolds with boundary, nor that there are no other surfaces with this homology. -/
+theorem hasHomologyOne_surfaces :
+    (∀ e : Fin 3 → Plane → Sphere2, DisjointDiscs e → HasHomologyOne (withHoles e)) ∧
+    (∀ e : Fin 1 → Plane → Torus2, DisjointDiscs e → HasHomologyOne (withHoles e)) ∧
+    (∀ (e₁ e₂ e₄ : Plane → RP2) (e₃ : Plane → ConnSum e₁ e₂), IsOpenEmbedding e₁ →
+      IsOpenEmbedding e₂ → IsOpenEmbedding e₃ → IsOpenEmbedding e₄ →
+        HasHomologyOne (ConnSum e₃ e₄)) ∧
+    (∀ (e₁ e₂ : Plane → RP2) (e : Fin 1 → Plane → ConnSum e₁ e₂), IsOpenEmbedding e₁ →
+      IsOpenEmbedding e₂ → DisjointDiscs e → HasHomologyOne (withHoles e)) ∧
+    (∀ e : Fin 2 → Plane → RP2, DisjointDiscs e → HasHomologyOne (withHoles e)) := by
+  sorry
+
+/-- The projective plane with 3 holes, which is in the list of the paper, does not have the homology
+(1): the dimension of `H_1` is 3. -/
+theorem finrank_homology_rp2_three_holes (e : Fin 3 → Plane → RP2) (he : DisjointDiscs e) :
+    finrank ℚ (Homology (withHoles e) 1) = 3 ∧ ¬ HasHomologyOne (withHoles e) := by
+  sorry
+
+/-- The discs in `TP.hasHomologyOne_surfaces` and `TP.finrank_homology_rp2_three_holes` exist.  For
+`k = 1` this gives the discs of the connected sums, also `e₃` in the sum of three planes. -/
+theorem exists_disjointDiscs_surfaces (k : ℕ) :
+    (∃ e : Fin k → Plane → Sphere2, DisjointDiscs e) ∧
+    (∃ e : Fin k → Plane → Torus2, DisjointDiscs e) ∧
+    (∃ e : Fin k → Plane → RP2, DisjointDiscs e) ∧
+    ∀ e₁ e₂ : Plane → RP2, IsOpenEmbedding e₁ → IsOpenEmbedding e₂ →
+      ∃ e : Fin k → Plane → ConnSum e₁ e₂, DisjointDiscs e := by
   sorry
 
 end TP

@@ -27,6 +27,14 @@ project:
       - Thue's theorem, which the paper quotes, is proved for monic irreducible forms of degree ≥ 3.
       - The third part of Theorem D(a) as printed and the conjecture on p. 4784 are proved false; the
         corrected statements are proved (Theorem D(a)) or given for powers of two (the conjecture).
+      - Appendix: S³ minus an embedded S¹ ∨ S¹, and minus the interior of an embedded closed solid double
+        torus, knotted or not, has the homology (1).
+      - Every integer matrix, so every pair (t,d), is the action on H_1 of a transversal map of the disc
+        with two holes (not in the paper).
+      - The surfaces listed on p. 4781 have the homology (1), with 2 holes in the projective plane; with
+        the printed 3 holes it does not.
+      - For every degree D there is a transversal map of the circle with the set of periods of p. 4781.
+      - Lemma 4.6 (Mordell), which the paper quotes, in full generality.
 
     Nothing from the literature is assumed. The Lefschetz–Hopf formula
     L(g) = ∑_{g x = x} sign det(1 - dg(x)), which the paper quotes, is proved for compact manifolds with
@@ -50,7 +58,7 @@ sources:
       - "Joan Torregrosa"
     id: "Trans. Amer. Math. Soc. 347 (1995), 4779–4806; MR1321576"
     type: "article"
-    location: "§1 (Theorems A, B, D, Corollaries C, E, the conjecture, circle maps), §2 (zeta functions), §3 (the real case), §4 (the general case)"
+    location: "§1 (Theorems A, B, D, Corollaries C, E, the conjecture, circle maps, list of surfaces), §2 (zeta functions), §3 (the real case), §4 (the general case), Appendix"
     relationship: "formalizes"
     note: >-
       Errata, gaps and simplifications are recorded in NOTEBOOK.md; fixed/paper.pdf is a corrected
@@ -72,7 +80,7 @@ sources:
     type: "book"
     location: "Thue's theorem and Lemma 4.6"
     relationship: "background"
-    note: "Not assumed: Thue's theorem (TP.thue) and the cases of Lemma 4.6 that are used are proved."
+    note: "Not assumed: Thue's theorem (TP.thue) and Lemma 4.6 (TP.finite_quadratic_eq_mul_pow) are proved."
     author_endorsement: "n/a"
 
 classification:
@@ -83,11 +91,11 @@ status:
   scope: >-
     Theorems A, B, D, Corollaries C, E and the results of Sections 2–4 they rest on. No sorry, no axiom, no
     native_decide, and no result from the literature as a hypothesis: the Lefschetz–Hopf formula and
-    Thue's theorem are proved. Not formalized: the
-    Appendix, the list of surfaces on p. 4781, the realization of circle maps with a given set of
-    periods, Lemma 4.6 in full generality, and the existence of a transversal map for every (t,d).
-    About 7,200 lines (18 files); warning-free build with the Mathlib standard linter
-    set; #lint: 0 errors; 25 main theorems checked by lake comparator.
+    Thue's theorem are proved. The Appendix is proved
+    without Alexander duality. The list of surfaces on p. 4781 is proved in corrected form. Circle maps of every degree with the printed sets of
+    periods exist. Lemma 4.6 is proved in full generality. Every pair (t,d) is realized by a transversal map (N-38).
+    About 12,000 lines (38 files); warning-free build with the Mathlib standard linter
+    set; #lint: 0 errors; 34 main theorems checked by lake comparator.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -243,6 +251,60 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator/config.json"
       literature_dependencies: []
+    - declaration: "TP.hasHomologyOne_compl_figureEight"
+      file: "TransversalPeriods/Appendix/Wedge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "TP.hasHomologyOne_compl_handlebody"
+      file: "TransversalPeriods/Appendix/Handlebody.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "TP.exists_isTransversal_toMatrix"
+      file: "TransversalPeriods/Realization/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "TP.exists_isTransversal_trace_det"
+      file: "TransversalPeriods/Realization/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "TP.hasHomologyOne_surfaces"
+      file: "TransversalPeriods/Surfaces/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "TP.finrank_homology_rp2_three_holes"
+      file: "TransversalPeriods/Surfaces/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "TP.exists_disjointDiscs_surfaces"
+      file: "TransversalPeriods/Surfaces/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "TP.exists_circle_map"
+      file: "TransversalPeriods/CircleMaps/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "TP.finite_quadratic_eq_mul_pow"
+      file: "TransversalPeriods/Mordell/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
     # END main_results
 
 automation:
@@ -259,7 +321,7 @@ automation:
         statement had changed (scripts/check_statements.py). No Lean-specific plugins or retrieval
         tools were used.
       cost:
-        wall_time: "2026-12-21/22, one evening"
+        wall_time: "2026-12-21/22, one evening; the results added later (M13–M18): 2026-12-26, one night"
         hardware: "API-only models; local workstation (31 GB RAM) for Lean builds"
       prompting_notes: >-
         Instructions of the author: separate the material into modules; for each module a file with a
@@ -284,19 +346,23 @@ fidelity:
     1. The Lefschetz–Hopf formula, quoted in the paper, is proved (TP.lefschetzHopf, NOTEBOOK N-30, N-35), so no
        result has it as a hypothesis.
     2. Corrected statements: Theorem D(a), third part, for m odd (N-01; the printed form is refuted); the
-       sets of periods of circle maps of degree -1 and -2 (N-04); the conjecture (N-02).
+       sets {m : l(g^m) ≠ 0} for circle maps g of degree -1 and -2 (N-04); the conjecture (N-02).
     3. Homology is Mathlib's singular homology with coefficients ℚ. L(f) is the sum over all degrees,
        written as a finsum; for the spaces considered it has finitely many nonzero terms. Manifolds are
        in Type (universe 0), modelled on a finite dimensional real normed space with corners.
     4. ForcesPeriod t d A says: every transversal map f of every compact manifold with the homology (1),
        whose f_{*1} has trace t and determinant d, has a period in A. That such maps exist for every
-       (t,d) is expected (N-30) but not proved in Lean.
+       (t,d) is proved: TP.exists_isTransversal_trace_det (N-38).
     5. Theorem B needs neither the manifold structure nor transversality and is stated without them
        (N-16). The compatibility of the charts is not needed in Theorem A (N-30).
     6. The rational form of the zeta function is stated for spaces with finite dimensional homology that
        vanishes in high degrees; compact manifolds are proved to be such spaces (N-31).
-    7. Not formalized: the Appendix, the list of surfaces of p. 4781, the realization of circle maps, and
-       Lemma 4.6 in full generality (N-32).
+    7. Every integer matrix is the action on H_1 of a transversal map of the disc with two holes (N-38; not in the paper).
+       Appendix: proved for every embedding of the closed solid double torus, by Mayer–Vietoris instead of Alexander duality; that the space X is a
+       manifold with boundary is not proved (N-36, N-37). The list of surfaces of p. 4781 is
+       proved in corrected form (N-05), but not that it is complete. Circle maps of every degree with the printed sets
+       of periods exist (N-04). Lemma 4.6 is proved in
+       full generality (N-39). Not formalized: the products of the surfaces with acyclic manifolds (N-32).
     8. Different proofs (statements unaffected): Theorem A by Möbius inversion (N-21); Lemma 4.5 by the
        irreducibility of an Eisenstein polynomial instead of trigonometric identities (N-20);
        Proposition 4.8 by Fermat descent (N-18).
@@ -306,6 +372,7 @@ review:
   reviewers:
     - "Independent Claude agents: three adversarial referee reports on blueprint and scaffold (reviews/rv1–rv3)"
     - "One independent Claude agent: the statements about the Lefschetz–Hopf formula (reviews/rv4)"
+    - "Two independent Claude agents: the results added on 26 December 2026, plan and statements before the proofs (reviews/rv5), and the finished work (reviews/rv6)"
   notes: >-
     Before the implementation three referee agents checked the blueprint and the Lean statements against
     the printed paper (reviews/), with numerical tests of the arithmetic statements. After it, the axioms
@@ -387,10 +454,10 @@ alignment:
       status: "proved"
       note: "the printed conjecture is false; corrected value for powers of two (NOTEBOOK N-02)"
     - source: "Circle maps (p. 4781)"
-      lean: "TP.circle_eq_zero_iff"
-      module: "TransversalPeriods/RealCase.lean"
+      lean: "TP.circle_eq_zero_iff, TP.exists_circle_map"
+      module: "TransversalPeriods/CircleMaps/Main.lean, TransversalPeriods/RealCase.lean"
       status: "proved"
-      note: "corrected for degrees -1, -2 (NOTEBOOK N-04)"
+      note: "corrected for degrees -1, -2; maps with the printed sets of periods exist (NOTEBOOK N-04)"
     - source: "Inversion formula, Dold's congruence (p. 4780)"
       lean: "TP.lefschetzNumber_eq_sum, TP.dold_dvd"
       module: "TransversalPeriods/TheoremA.lean, TransversalPeriods/Zeta.lean"
@@ -422,9 +489,30 @@ alignment:
       module: "TransversalPeriods/Thue.lean"
       status: "proved"
       note: "proved here for monic irreducible forms of degree ≥ 3"
+    - source: "Appendix (pp. 4804–4805)"
+      lean: "TP.hasHomologyOne_compl_figureEight, TP.hasHomologyOne_compl_handlebody"
+      module: "TransversalPeriods/Appendix/Handlebody.lean, TransversalPeriods/Appendix/Wedge.lean"
+      status: "proved"
+      note: "for every embedding (of the closed solid), without Alexander duality; that X is a manifold is not proved (NOTEBOOK N-36, N-37)"
+    - source: "List of surfaces (p. 4781)"
+      lean: "TP.hasHomologyOne_surfaces, TP.finrank_homology_rp2_three_holes, TP.exists_disjointDiscs_surfaces"
+      module: "TransversalPeriods/Surfaces/Main.lean"
+      status: "proved"
+      note: "corrected: the projective plane with 2 holes, not 3 (NOTEBOOK N-05); completeness not proved"
+    - source: "Lemma 4.6 (quoted, p. 4801)"
+      lean: "TP.finite_quadratic_eq_mul_pow"
+      module: "TransversalPeriods/Mordell/Main.lean"
+      status: "proved"
+      note: "proved here in full generality (NOTEBOOK N-39)"
+    - source: "Realization of every pair (t,d) (not in the paper)"
+      lean: "TP.exists_isTransversal_toMatrix, TP.exists_isTransversal_trace_det"
+      module: "TransversalPeriods/Realization/Main.lean"
+      status: "proved"
+      note: "so the statements on forced periods are not vacuous (NOTEBOOK N-38)"
     # END alignment
 
 acknowledgements: >-
-  Built on Mathlib, in particular singular homology, manifolds and mfderiv, arithmetic functions and
+  Built on Mathlib and Tau Ceti (singular homology of spheres, Mayer–Vietoris, Jordan–Brouwer, degrees of circle
+  maps, connected sums, Roth's theorem, Selmer groups; see VENDORED.md); from Mathlib in particular singular homology, manifolds and mfderiv, arithmetic functions and
   Möbius inversion, Siegel's lemma, Eisenstein's criterion, Hasse derivatives, Fermat's theorem on
   Pythagorean triples and formal power series. Verification uses leanprover/comparator.
